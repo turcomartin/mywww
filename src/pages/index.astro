@@ -1,0 +1,101 @@
+---
+const projects = [
+  { number: '01', title: 'Field Notes', type: 'Digital publication', description: 'An editorial concept for collecting observations from everyday walks.' },
+  { number: '02', title: 'Common Ground', type: 'Visual identity', description: 'A visual identity concept for a neighborhood gathering space.' },
+];
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Selected work, a CV, and notes on making things." />
+  <title>Martín Rodríguez Turco — Portfolio, CV &amp; Blog</title>
+</head>
+<body>
+  <header>
+    <a class="wordmark" href="/">Studio Index</a>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#cv">CV</a><a href="#blog">Blog</a><a href="#about">About</a></nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="intro">
+      <div>
+        <p class="label">Portfolio · CV · Blog / Vol. 01</p>
+        <h1 id="intro">Martín<br /><em>Rodríguez Turco</em></h1>
+        <p class="lede">Senior AI Engineer in Buenos Aires. I take LLM and agent workflows from prototype to production.</p>
+        <a href="#work">Explore the work ↓</a>
+      </div>
+      <div class="print" aria-hidden="true"><span></span><span></span><span></span></div>
+    </section>
+    <section id="work">
+      <p class="label">01 / Portfolio</p>
+      <h2>Selected work</h2>
+      <p>Sample projects for this starter portfolio.</p>
+      {projects.map((project) => (
+        <article>
+          <span class="label">{project.number}</span>
+          <div><h3>{project.title}</h3><p>{project.description}</p></div>
+          <span class="label">{project.type}</span>
+        </article>
+      ))}
+    </section>
+    <section id="cv">
+      <p class="label">02 / Curriculum vitae</p>
+      <h2>Experience &amp; education</h2>
+      <article><span class="label">01</span><div><h3>Affineon Health</h3><p><strong>Senior AI Engineer</strong> · Nov 2024 – Present</p><p>Built AWS pipelines that process thousands of U.S. lab reports daily. Tripled LLM throughput, reducing average processing time from 150 to 50 seconds, and automated result routing to reduce manual clinician review by up to 80%.</p><p>Built infectious-disease triage for 100+ scenarios across 15+ diseases and a research agent that maps unstructured lab data to LOINC.</p></div></article>
+      <article><span class="label">02</span><div><h3>Aureum Technologies</h3><p><strong>Lead Agent Designer / Senior AI Engineer</strong> · Mar – Nov 2024</p><p>Designed enterprise retrieval-augmented generation on AWS for long-running agent sessions. Built a streaming vision-language pipeline and a health insurance document assistant.</p></div></article>
+      <article><span class="label">03</span><div><h3>Accenture – Liquid Studios</h3><p><strong>Specialist / Lead Innovation Engineer</strong> · May 2022 – Jun 2024</p><p>Led seven engineers delivering AI products for banking and oil and gas clients. Designed a serverless learning chatbot on Azure that served more than 1,500 users.</p></div></article>
+      <article><span class="label">04</span><div><h3>Seenka</h3><p><strong>Machine Learning Engineer</strong> · Jan 2021 – Feb 2022</p><p>Deployed computer vision services for real-time TV ad identification on GCP and reduced processing time by up to 60% through Kubernetes optimizations.</p></div></article>
+      <article><span class="label">05</span><div><h3>ITBA</h3><p><strong>Computer Engineering</strong> · 2016–2023 · One exam pending</p><p>Specialization in Signal Processing. Received the Best Electronics Engineer Final Project honor.</p></div></article>
+      <article><span class="label">06</span><div><h3>Skills</h3><p>Python, TypeScript, C# (.NET), SQL, LLMs, RAG, AI agents, LangChain, PyTorch, PostgreSQL, pgvector, Elasticsearch, AWS, Azure, GCP, Docker, Kubernetes, CI/CD, and OpenTelemetry.</p><p>Spanish (native) and English (professional).</p></div></article>
+    </section>
+    <section id="blog">
+      <p class="label">03 / Blog</p>
+      <h2>Notes in the margins</h2>
+      <p class="lede">Short pieces about projects and the decisions behind them.</p>
+      <article>
+        <span class="label">01</span>
+        <div><h3><a href="/blog/keeping-a-project-notebook/">Keeping a project notebook</a></h3><p>A sample post about recording decisions while the details are fresh.</p></div>
+      </article>
+    </section>
+    <section id="about">
+      <p class="label">04 / Profile</p>
+      <h2>Behind the work</h2>
+      <p class="lede">I build production AI systems, with recent work in clinical automation, document understanding, and agent workflows.</p>
+      <a href="https://www.linkedin.com/in/mrturco/">Find me on LinkedIn</a>
+    </section>
+  </main>
+  <footer><span class="label">Studio Index / End of volume</span><a href="#">Back to top ↑</a></footer>
+</body>
+</html>
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(body) { margin: 0 auto; max-width: 84rem; padding: 0 clamp(1.25rem, 5vw, 5rem); background: #f8f4e9; color: #22231e; font: 1rem/1.6 system-ui, sans-serif; }
+  a { color: inherit; text-underline-offset: .24em; }
+  a:hover { color: #9e311f; }
+  header, footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 0; }
+  header { border-bottom: 1px solid #aaa99e; }
+  nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+  .wordmark { font-weight: 750; text-decoration: none; }
+  .hero { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 3rem; }
+  section { padding: clamp(3rem, 7vw, 7rem) 0; border-bottom: 1px solid #aaa99e; }
+  h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; line-height: 1; margin: 0; }
+  h1 { font-size: clamp(2.75rem, 6.4vw, 7rem); letter-spacing: -.075em; }
+  h1 em { color: #9e311f; }
+  h2 { font-size: clamp(2.5rem, 5vw, 5rem); letter-spacing: -.05em; }
+  h3 { font-size: 2rem; }
+  .lede { max-width: 34ch; font-size: 1.2rem; }
+  .label { font: .75rem/1.5 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em; }
+  .print { aspect-ratio: 1; overflow: hidden; display: grid; place-items: center; background: #22231e; }
+  .print span { grid-area: 1 / 1; width: 66%; height: 66%; border-radius: 50%; border: clamp(12px, 3vw, 40px) solid #f0a065; transform: translateX(-15%); }
+  .print span:nth-child(2) { border-color: #bd452c; transform: translateX(15%); }
+  .print span:nth-child(3) { border-color: #f8f4e9; width: 28%; height: 28%; transform: none; }
+  article { display: grid; grid-template-columns: 3rem 1fr auto; gap: 1rem; border-top: 1px solid #aaa99e; padding: 1.5rem 0; }
+  article p { margin: .5rem 0 0; }
+  @media (max-width: 650px) {
+    header { flex-wrap: wrap; }
+    .hero { grid-template-columns: 1fr; }
+    .print { max-width: 24rem; }
+    article { grid-template-columns: 2rem 1fr; }
+    article > :last-child { grid-column: 2; }
+  }
+</style>
