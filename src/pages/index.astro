@@ -36,6 +36,9 @@ const skills = 'Python, TypeScript, C# (.NET), SQL, LLMs, RAG, AI agents, LangCh
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Selected work and experience from Martín Rodríguez Turco, AI engineer and founder of Cepstrum." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&display=swap" rel="stylesheet" />
     <title>Martín Rodríguez Turco | AI Engineer &amp; Founder</title>
   </head>
   <body>
@@ -95,7 +98,7 @@ const skills = 'Python, TypeScript, C# (.NET), SQL, LLMs, RAG, AI agents, LangCh
 
       <article class="project" aria-labelledby="cepstrum-title">
         <div class="project-visual">
-          <div class="project-visual__topline"><span>CEPSTRUM.APP</span><span>FOUNDER / PRODUCT</span></div>
+          <div class="project-visual__topline"><span class="cepstrum-wordmark">CEPSTRUM.APP</span><span>FOUNDER / PRODUCT</span></div>
           <div class="project-visual__scene" aria-hidden="true">
             <div class="scene-label scene-label--left">LIVE CAPTIONS<br />FOR EVERY MOMENT</div>
             <div class="scene-caption">
@@ -263,6 +266,7 @@ const skills = 'Python, TypeScript, C# (.NET), SQL, LLMs, RAG, AI agents, LangCh
   .project { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(18rem, .7fr); align-items: center; gap: clamp(2.5rem, 7vw, 7rem); }
   .project-visual { min-height: 25rem; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(137,157,198,.42); background: rgba(6,8,13,.82); }
   .project-visual__topline, .project-visual__foot { font-size: .61rem; color: #9aa5b5; }
+  .project-visual__topline .cepstrum-wordmark { font-family: 'Syne', 'Work Sans', sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .045em; color: #f1f3f5; }
   .project-visual__scene { position: relative; flex: 1; min-height: 19rem; margin-block: 1rem; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 55% 60%, rgba(36,60,132,.38), transparent 54%), linear-gradient(120deg, rgba(13,17,28,.2), rgba(17,24,42,.85)); }
   .project-visual__scene::before { content: ''; position: absolute; width: 80%; height: 1px; left: 10%; top: 25%; background: rgba(78,112,255,.42); box-shadow: 0 6.3rem rgba(78,112,255,.22), 0 12.6rem rgba(78,112,255,.18); }
   .scene-label { position: absolute; top: 1.1rem; left: 1.1rem; font-size: .57rem; line-height: 1.5; letter-spacing: .12em; color: #8d9ab0; }
