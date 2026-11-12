@@ -1,0 +1,147 @@
+<canvas class="meteor-canvas meteor-canvas--behind" data-meteor-canvas aria-hidden="true"></canvas>
+<canvas class="meteor-canvas meteor-canvas--front" data-meteor-canvas aria-hidden="true"></canvas>
+<button class="meteor-button" type="button" data-meteor-button aria-pressed="false">
+  <span class="meteor-icon" aria-hidden="true">✦</span>
+  <span class="meteor-label">Shooting stars</span>
+</button>
+<span class="meteor-status" data-meteor-status aria-live="polite"></span>
+
+<style>
+  .meteor-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .meteor-canvas--behind { z-index: 0; }
+  .meteor-canvas--front { z-index: 2; }
+  .meteor-button {
+    position: fixed; z-index: 5; top: auto; right: 1rem; bottom: 1rem;
+    display: flex; align-items: center; gap: .7rem; min-height: 3.25rem; padding: .75rem 1rem;
+    border: 1px solid rgba(168, 191, 237, .4); border-radius: 999px; color: #eef2fa;
+    background: rgba(9, 13, 23, .86); box-shadow: 0 8px 30px rgba(0,0,0,.35), inset 0 0 18px rgba(78,112,255,.08);
+    font: 600 .78rem/1 'Work Sans', sans-serif; letter-spacing: .02em; cursor: pointer; pointer-events: auto;
+    backdrop-filter: blur(12px); transition: border-color .2s, background .2s, transform .2s, box-shadow .2s;
+  }
+  .meteor-button:hover { transform: translateY(-2px); border-color: rgba(255,145,77,.8); background: rgba(19, 23, 35, .96); }
+  .meteor-button:focus-visible { outline: 2px solid #ff914d; outline-offset: 4px; }
+  .meteor-button[aria-pressed="true"] { color: #11131a; background: #ffb477; border-color: #ffb477; box-shadow: 0 0 28px rgba(255,145,77,.28); }
+  .meteor-icon { color: #ffad72; font-size: 1.1rem; line-height: 1; }
+  .meteor-button[aria-pressed="true"] .meteor-icon { color: #22242b; }
+  .meteor-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  @media (max-width: 640px) {
+    .meteor-button { width: 2.9rem; height: 2.9rem; min-height: 2.9rem; padding: 0; justify-content: center; right: .8rem; bottom: .8rem; }
+    .meteor-icon { font-size: 1.25rem; }
+    .meteor-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  }
+</style>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-meteor-button]');
+  const canvases = Array.from(document.querySelectorAll<HTMLCanvasElement>('[data-meteor-canvas]'));
+  const contexts = canvases.map((canvas) => canvas.getContext('2d'));
+  const status = document.querySelector<HTMLElement>('[data-meteor-status]');
+
+  if (button && canvases.length === 2) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let active = false;
+    let frame = 0;
+    let startedAt = 0;
+    const showerDuration = 12000;
+    let meteors: { x: number; y: number; length: number; speed: number; width: number; hue: number; delay: number; layer: number }[] = [];
+
+    const resize = () => {
+      const scale = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvases.forEach((canvas, index) => {
+        canvas.width = Math.floor(window.innerWidth * scale);
+        canvas.height = Math.floor(window.innerHeight * scale);
+        contexts[index]?.setTransform(scale, 0, 0, scale, 0, 0);
+      });
+    };
+
+    const makeMeteors = () => Array.from({ length: 72 }, () => ({
+      x: Math.random() * (window.innerWidth + 250),
+      y: Math.random() * window.innerHeight * .78 - 120,
+      length: 110 + Math.random() * 150,
+      speed: 6 + Math.random() * 9,
+      width: 1.4 + Math.random() * 1.8,
+      hue: Math.random() > .75 ? 28 : 205 + Math.random() * 30,
+      delay: Math.random() * (showerDuration - 2700),
+      layer: Math.random() < .55 ? 0 : 1,
+    }));
+
+    const draw = (now: number) => {
+      if (!contexts[0] || !contexts[1]) return;
+      const elapsed = now - startedAt;
+      contexts.forEach((context) => context?.clearRect(0, 0, window.innerWidth, window.innerHeight));
+      meteors.forEach((meteor) => {
+        const local = elapsed - meteor.delay;
+        if (local < 0 || local > 2700) return;
+        const context = contexts[meteor.layer];
+        if (!context) return;
+        const progress = local / 2700;
+        const x = meteor.x - progress * meteor.speed * 48;
+        const y = meteor.y + progress * meteor.speed * 36;
+        const alpha = Math.min(1, local / 220) * Math.min(1, (2700 - local) / 520);
+        const tailX = x + meteor.length;
+        const tailY = y - meteor.length * .72;
+        const gradient = context.createLinearGradient(x, y, tailX, tailY);
+        gradient.addColorStop(0, `hsla(${meteor.hue}, 100%, 88%, 0)`);
+        gradient.addColorStop(.55, `hsla(${meteor.hue}, 100%, 75%, ${alpha * .72})`);
+        gradient.addColorStop(.88, `hsla(${meteor.hue}, 100%, 88%, ${alpha})`);
+        gradient.addColorStop(1, `hsla(205, 100%, 98%, ${alpha})`);
+        context.beginPath();
+        context.moveTo(x, y);
+        context.lineTo(tailX, tailY);
+        context.strokeStyle = gradient;
+        context.lineWidth = meteor.width;
+        context.shadowColor = `hsla(${meteor.hue}, 100%, 80%, ${alpha})`;
+        context.shadowBlur = 24;
+        context.stroke();
+        context.beginPath();
+        context.arc(x, y, meteor.width * 1.15, 0, Math.PI * 2);
+        context.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+        context.shadowColor = `hsla(${meteor.hue}, 100%, 85%, ${alpha})`;
+        context.shadowBlur = 20;
+        context.fill();
+        context.shadowBlur = 0;
+      });
+      if (elapsed < showerDuration && active) frame = window.requestAnimationFrame(draw);
+      else finish();
+    };
+
+    const finish = () => {
+      active = false;
+      button.setAttribute('aria-pressed', 'false');
+      button.querySelector('.meteor-label')!.textContent = 'Shooting stars';
+      contexts.forEach((context) => context?.clearRect(0, 0, window.innerWidth, window.innerHeight));
+      if (status) status.textContent = 'Shooting stars finished.';
+      frame = 0;
+    };
+
+    button.addEventListener('click', () => {
+      if (active) {
+        active = false;
+        if (frame) window.cancelAnimationFrame(frame);
+        finish();
+        return;
+      }
+      resize();
+      meteors = makeMeteors();
+      startedAt = performance.now();
+      active = true;
+      button.setAttribute('aria-pressed', 'true');
+      button.querySelector('.meteor-label')!.textContent = 'Stop shower';
+      if (status) status.textContent = 'Shooting stars started.';
+      if (reducedMotion.matches) {
+        contexts.forEach((context) => {
+          context?.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          if (context) context.fillStyle = 'rgba(230,240,255,.9)';
+        });
+        meteors.slice(0, 12).forEach((meteor) => {
+          const context = contexts[meteor.layer];
+          context?.beginPath();
+          context?.arc(meteor.x % window.innerWidth, Math.abs(meteor.y) % window.innerHeight, 1.5, 0, Math.PI * 2);
+          context?.fill();
+        });
+        window.setTimeout(finish, showerDuration);
+      } else frame = window.requestAnimationFrame(draw);
+    });
+    window.addEventListener('resize', resize, { passive: true });
+  }
+</script>
