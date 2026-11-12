@@ -1,31 +1,31 @@
-<div class="fractal-field" aria-hidden="true">
-  <canvas class="fractal-field__canvas" data-mandelbrot></canvas>
+<div class="aurora-field" aria-hidden="true">
+  <canvas class="aurora-field__canvas" data-aurora></canvas>
 </div>
 
 <style>
-  .fractal-field {
+  .aurora-field {
     position: fixed;
     z-index: 0;
     inset: 0;
     overflow: hidden;
     pointer-events: none;
-    opacity: .78;
+    opacity: .82;
     contain: strict;
   }
 
-  .fractal-field__canvas {
+  .aurora-field__canvas {
     display: block;
     width: 100%;
     height: 100%;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .fractal-field { opacity: .64; }
+    .aurora-field { opacity: .66; }
   }
 </style>
 
 <script>
-  const canvas = document.querySelector<HTMLCanvasElement>('[data-mandelbrot]');
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-aurora]');
 
   if (canvas) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -55,45 +55,34 @@
       uniform float u_scroll;
 
       void main() {
-        float edge = min(v_uv.x, 1.0 - v_uv.x);
-        float side = step(0.5, v_uv.x);
         float aspect = u_resolution.x / u_resolution.y;
-        float sideWidth = mix(0.34, 0.42, smoothstep(0.4, 1.4, aspect));
-        float sideMask = 1.0 - smoothstep(sideWidth * 0.82, sideWidth, edge);
-        float innerFade = 1.0 - smoothstep(0.0, sideWidth * 0.88, edge);
-        float localX = clamp(edge / sideWidth, 0.0, 1.0);
-        float direction = mix(1.0, -1.0, side);
-        float drift = sin(u_time * 0.00012 + u_scroll * 0.9) * 0.055;
-        float zoom = 1.0 + (u_pointer.x - 0.5) * 0.08 + u_scroll * 0.025;
-        float real = mix(-1.82, 0.62, localX);
-        real = mix(real, -real - 1.20, side);
-        vec2 c = vec2(real * zoom + direction * drift, (v_uv.y - 0.5) * 2.8 * zoom);
-        c.y += (u_pointer.y - 0.5) * 0.06 + u_scroll * direction * 0.025;
-
-        vec2 z = vec2(0.0);
-        float iterations = 0.0;
-        float radiusSquared = 0.0;
-        for (int i = 0; i < 160; i++) {
-          if (radiusSquared > 256.0) break;
-          z = vec2(z.x * z.x - z.y * z.y, 2.0 * z.x * z.y) + c;
-          radiusSquared = dot(z, z);
-          iterations += 1.0;
-        }
-
-        float smoothIteration = iterations + 1.0 - log(log(max(length(z), 1.0001))) / log(2.0);
-        float band = abs(fract(smoothIteration * 0.24 + atan(z.y, z.x) * 0.025) - 0.5);
-        float contour = 1.0 - smoothstep(0.012, 0.042, band);
-        float glow = exp(-band * 10.0) * 0.30;
-        float warmCool = 0.5 + 0.5 * sin(smoothIteration * 0.25 + atan(z.y, z.x) * 0.08 + localX * 4.8 + u_time * 0.00009);
-        vec3 blue = vec3(0.28, 0.52, 1.0);
-        vec3 orange = vec3(1.0, 0.40, 0.13);
-        vec3 color = mix(blue, orange, smoothstep(0.48, 0.92, warmCool));
-        float inside = step(160.0, iterations);
-        float interiorGlow = smoothstep(-0.78, 0.94, real) * 0.42;
-        vec3 interior = mix(vec3(0.045, 0.12, 0.34), vec3(0.15, 0.32, 0.72), interiorGlow);
-        color = mix(color, interior, inside);
-        float alpha = mix(contour * 0.76 + glow, 0.82, inside) * sideMask * innerFade;
-        gl_FragColor = vec4(color, alpha);
+        float sideWidth = mix(0.30, 0.38, smoothstep(0.4, 1.4, aspect));
+        float edge = min(v_uv.x, 1.0 - v_uv.x);
+        float y = v_uv.y;
+        float time = u_time * 0.00012;
+        float pointerDrift = (u_pointer.y - 0.5) * 0.12;
+        float flow = y * 5.2 + time + u_scroll * 0.55 + pointerDrift;
+        float sway = sin(flow * 1.15) * 0.055 + sin(flow * 0.53 + 1.7) * 0.035;
+        float fold = sin(flow * 2.4 + sin(flow * 0.8) * 1.6);
+        float centerA = 0.085 + sway;
+        float centerB = 0.235 + sway * 1.35 + sin(flow * 0.72 + 2.1) * 0.035;
+        float ribbonA = exp(-pow((edge - centerA) / 0.092, 2.0));
+        float ribbonB = exp(-pow((edge - centerB) / 0.075, 2.0));
+        float curtains = ribbonA * 0.78 + ribbonB * 0.58;
+        float rays = 0.38 + 0.62 * pow(max(0.0, sin(y * 32.0 + fold * 2.0 + edge * 41.0)), 5.0);
+        float edgeFade = 1.0 - smoothstep(sideWidth * 0.72, sideWidth, edge);
+        float topBottomFade = smoothstep(0.0, 0.12, y) * (1.0 - smoothstep(0.82, 1.0, y));
+        float shimmer = 0.82 + 0.18 * sin(flow * 4.1 + edge * 18.0);
+        vec3 blue = vec3(0.08, 0.28, 0.96);
+        vec3 aurora = vec3(0.10, 0.88, 0.70);
+        vec3 warm = vec3(1.0, 0.34, 0.12);
+        float hue = 0.5 + 0.5 * sin(flow * 0.62 + edge * 8.0);
+        vec3 color = mix(blue, aurora, smoothstep(0.12, 0.82, hue));
+        color = mix(color, warm, smoothstep(0.88, 1.0, hue) * 0.62);
+        float alpha = curtains * rays * shimmer * edgeFade * topBottomFade * 0.62;
+        float haze = exp(-pow((edge - (0.16 + sway)) / 0.22, 2.0)) * edgeFade * 0.09;
+        color = mix(color, aurora, 0.28);
+        gl_FragColor = vec4(color, clamp(alpha + haze, 0.0, 0.78));
       }
     `;
 
@@ -102,48 +91,34 @@
       fallbackCanvas.className = canvas.className;
       const context = fallbackCanvas.getContext('2d');
       if (!context) return;
-      const scale = Math.min(.6, 720 / window.innerWidth, 900 / window.innerHeight);
-      const width = Math.max(180, Math.floor(window.innerWidth * scale));
-      const height = Math.max(240, Math.floor(window.innerHeight * scale));
-      const sideWidth = window.innerWidth < 640 ? .34 : .42;
-      const image = context.createImageData(width, height);
-      const pixels = image.data;
-
-      for (let y = 0; y < height; y += 1) {
-        for (let x = 0; x < width; x += 1) {
-          const unitX = x / width;
-          const edge = Math.min(unitX, 1 - unitX);
-          if (edge >= sideWidth) continue;
-          const localX = Math.min(edge / sideWidth, 1);
-          const right = unitX >= .5;
-          let real = -1.82 + localX * 2.44;
-          if (right) real = -real - 1.20;
-          const imaginary = (y / height - .5) * 2.8;
-          let zr = 0;
-          let zi = 0;
-          let count = 0;
-          while (zr * zr + zi * zi < 256 && count < 160) {
-            const nextReal = zr * zr - zi * zi + real;
-            zi = 2 * zr * zi + imaginary;
-            zr = nextReal;
-            count += 1;
-          }
-          const smoothCount = count + 1 - Math.log2(Math.max(1, Math.log2(Math.sqrt(zr * zr + zi * zi))));
-          const band = Math.abs((smoothCount * .24) % 1 - .5);
-          const inside = count >= 160;
-          const intensity = inside ? 215 : Math.max(0, 1 - band * 15) * 220;
-          const orange = Math.sin(smoothCount * .25 + localX * 4.8) > .25;
-          const offset = (y * width + x) * 4;
-          pixels[offset] = inside ? 38 : orange ? 255 : 72;
-          pixels[offset + 1] = inside ? 105 : orange ? 112 : 132;
-          pixels[offset + 2] = inside ? 220 : orange ? 50 : 255;
-          pixels[offset + 3] = intensity;
-        }
-      }
-
+      const width = window.innerWidth;
+      const height = window.innerHeight;
       fallbackCanvas.width = width;
       fallbackCanvas.height = height;
-      context.putImageData(image, 0, 0);
+      context.clearRect(0, 0, width, height);
+      for (const side of ['left', 'right'] as const) {
+        context.save();
+        if (side === 'right') {
+          context.translate(width, 0);
+          context.scale(-1, 1);
+        }
+        const gradient = context.createLinearGradient(0, 0, width * 0.36, 0);
+        gradient.addColorStop(0, 'rgba(24, 92, 255, 0)');
+        gradient.addColorStop(0.12, 'rgba(24, 92, 255, 0.22)');
+        gradient.addColorStop(0.30, 'rgba(24, 224, 186, 0.34)');
+        gradient.addColorStop(0.58, 'rgba(24, 224, 186, 0.12)');
+        gradient.addColorStop(1, 'rgba(24, 224, 186, 0)');
+        context.filter = 'blur(26px)';
+        context.fillStyle = gradient;
+        context.beginPath();
+        context.moveTo(0, 0);
+        context.bezierCurveTo(width * 0.18, height * 0.28, width * 0.02, height * 0.62, width * 0.20, height);
+        context.lineTo(width * 0.42, height);
+        context.bezierCurveTo(width * 0.20, height * 0.62, width * 0.34, height * 0.28, width * 0.19, 0);
+        context.closePath();
+        context.fill();
+        context.restore();
+      }
       canvas.replaceWith(fallbackCanvas);
     };
 
