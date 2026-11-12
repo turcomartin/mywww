@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-12T00:00:00Z",
+  "title": "Design System: Martín Rodríguez Turco Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "midnight": {
+        "role": "neutral",
+        "displayName": "Midnight Field",
+        "canonical": "#05070b"
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "canonical": "#4e70ff"
+      },
+      "orange": {
+        "role": "secondary",
+        "displayName": "Signal Orange",
+        "canonical": "#ff914d"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Name Display",
+        "purpose": "Large, tightly tracked hero identity statement."
+      },
+      "label": {
+        "displayName": "Field Readout",
+        "purpose": "Compact uppercase metadata, status, and coordinates."
+      }
+    },
+    "shadows": [
+      {
+        "name": "caption-lift",
+        "value": "0 24px 90px rgba(1,3,8,.35)",
+        "purpose": "Subtle atmospheric separation for the hero caption specimen."
+      },
+      {
+        "name": "specimen-lift",
+        "value": "0 16px 45px rgba(0,0,0,.38)",
+        "purpose": "Depth for a caption inset within the selected-work illustration."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": ".18s ease",
+        "purpose": "Short color and transform feedback on links and actions."
+      },
+      {
+        "name": "ambient-fractal",
+        "value": "subtle continuous drift; pointer and scroll response; static with prefers-reduced-motion",
+        "purpose": "Keep the edge field alive without distracting from reading; stop motion for reduced-motion preference."
+      }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "640px" },
+      { "name": "tablet", "value": "850px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action",
+      "kind": "custom",
+      "refersTo": "action-primary",
+      "description": "Filled orange action used for the primary next step.",
+      "html": "<a class=\"action action--primary\" href=\"#work\">Explore selected work <span aria-hidden=\"true\">↓</span></a>",
+      "css": ".action { min-height: 3.2rem; display: inline-flex; gap: 1.4rem; align-items: center; justify-content: space-between; padding: .75rem 1rem; font-size: .91rem; font-weight: 650; text-decoration: none; transition: transform .18s ease, background-color .18s ease, color .18s ease; } .action:hover { transform: translateY(-2px); } .action--primary { background: #ff914d; color: #101116; } .action--primary:hover { background: #ffad76; }"
+    },
+    {
+      "name": "Caption Specimen",
+      "kind": "custom",
+      "refersTo": "caption-panel",
+      "description": "Framed live-caption artifact used to make the product signal tangible.",
+      "html": "<div class=\"caption-stage\"><span class=\"caption-stage__tag\">ILLUSTRATIVE OUTPUT</span><p>Las grandes ideas<br>merecen ser<br><em>comprendidas.</em></p></div>",
+      "css": ".caption-stage { position: relative; padding: 1rem 1.1rem 1.1rem; border: 1px solid rgba(137,157,198,.4); background: rgba(5,7,11,.76); box-shadow: 0 24px 90px rgba(1,3,8,.35); transform: rotate(1.3deg); } .caption-stage__tag { color: #8491a4; font-size: .57rem; letter-spacing: .13em; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineering Field Atlas",
+    "overview": "This portfolio treats engineering work as connected systems to inspect: a signal enters, a product takes shape, and evidence is recorded in the field. Near-black space gives work room to read, while fine rules, coordinates, status marks, and compact annotations provide the language of a working atlas. Work Sans supplies a precise, contemporary voice. The identity belongs to Martín's portfolio and remains distinct from Cepstrum.app. Blue and orange are paired signals, and genuine Mandelbrot contours occupy the outer edges as a quiet, evolving field behind readable content.",
+    "keyCharacteristics": [
+      "Dark, spacious, editorial foundation.",
+      "Blue/orange signal accents used with restraint.",
+      "Technical annotations, rules, and evidence-led framing.",
+      "Fractal edge field as the signature ambient graphic."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Pair Rule",
+        "body": "Blue and orange identify meaningful states and navigation; keep long-form reading text neutral.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readout Rule",
+        "body": "Tight tracking and uppercase belong to short labels; keep prose in sentence case and comfortable line lengths.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do use #05070b as the page ground and Work Sans as the shared type family.",
+      "Do use #4e70ff and #ff914d for meaningful emphasis and system signals.",
+      "Do frame work with clear evidence labels, restrained rules, and generous negative space.",
+      "Do keep the fractal field behind content, subtle, and responsive to reduced-motion settings.",
+      "Do keep Cepstrum's own brand separate from the portfolio identity."
+    ],
+    "donts": [
+      "Don't turn the page into a generic grid of rounded cards.",
+      "Don't put bright fractal detail behind dense copy or compromise text contrast.",
+      "Don't use blue and orange as competing large-area fills.",
+      "Don't introduce a separate display or mono typeface without a system-level reason."
+    ]
+  }
+}
