@@ -29,7 +29,12 @@ const experience = [
   },
 ];
 
-const skills = 'Python, TypeScript, C# (.NET), SQL, LLMs, RAG, AI agents, LangChain, PyTorch, PostgreSQL, pgvector, Elasticsearch, AWS, Azure, GCP, Docker, Kubernetes, CI/CD, and OpenTelemetry.';
+const skillGroups = [
+  { label: 'Languages', items: 'Python, TypeScript, C# / .NET, SQL' },
+  { label: 'AI & machine learning', items: 'LLMs, RAG, AI agents, LangChain, PyTorch' },
+  { label: 'Data & search', items: 'PostgreSQL, pgvector, Elasticsearch' },
+  { label: 'Cloud & operations', items: 'AWS, Azure, GCP, Docker, Kubernetes, CI/CD, OpenTelemetry' },
+];
 ---
 
 <html lang="en">
@@ -40,6 +45,7 @@ const skills = 'Python, TypeScript, C# (.NET), SQL, LLMs, RAG, AI agents, LangCh
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet" />
     <title>Martín Rodríguez Turco | AI Engineer &amp; Founder</title>
   </head>
   <body>
@@ -147,9 +153,16 @@ const skills = 'Python, TypeScript, C# (.NET), SQL, LLMs, RAG, AI agents, LangCh
       </div>
 
       <div class="skills-row">
-        <span class="skills-label">Tools &amp; languages</span>
-        <p>{skills}</p>
-        <p class="language-note">Spanish (native) and English (professional).</p>
+        <span class="skills-label">Technical toolkit</span>
+        <div class="skills-groups">
+          {skillGroups.map((group) => (
+            <div class="skills-group">
+              <h4>{group.label}</h4>
+              <p>{group.items}</p>
+            </div>
+          ))}
+        </div>
+        <p class="language-note"><span>Spoken languages</span> Spanish (native) · English (professional)</p>
       </div>
     </section>
 
@@ -157,8 +170,8 @@ const skills = 'Python, TypeScript, C# (.NET), SQL, LLMs, RAG, AI agents, LangCh
       <div class="about-orbit" aria-hidden="true"><span></span><span></span><span></span><b>FIELD NOTES<br />34°S / 58°W</b></div>
       <div class="about-copy">
         <h2 id="about-title">A little about me<span class="accent-dot">.</span></h2>
-        <p class="about-lede">I build production AI systems, with recent work in clinical automation, document understanding, and agent workflows.</p>
-        <p>Based in Buenos Aires. I enjoy turning hard technical problems into tools people can rely on.</p>
+        <p class="about-lede">I’m drawn to high-impact problems and elegant solutions. I put myself in the user’s shoes, focusing on real value over shipping tickets or adding features for their own sake.</p>
+        <p>My work has helped women’s health centers reduce inbox volume by up to 80%, giving practitioners faster results and relief. Outside work, I make homemade bread with poolish, a slow craft that rewards learning its nuances.</p>
         <a class="action action--primary" href="https://www.linkedin.com/in/mrturco/" target="_blank" rel="noreferrer">Let’s talk on LinkedIn <span aria-hidden="true">↗</span></a>
       </div>
     </section>
@@ -299,10 +312,13 @@ const skills = 'Python, TypeScript, C# (.NET), SQL, LLMs, RAG, AI agents, LangCh
   .education-row h3 { margin: 0; font-size: 1.65rem; font-weight: 520; }
   .education-row p { margin: 0 0 .4rem; color: #b9c2ce; }
   .education-row strong { color: #f1f3f5; font-weight: 620; }
-  .skills-row { display: grid; grid-template-columns: 1fr 2fr; gap: .7rem 2rem; padding-top: 2rem; }
-  .skills-row p { margin: 0; color: #c2cbd6; line-height: 1.75; }
-  .skills-label { grid-row: span 2; }
-  .language-note { color: #8995a5 !important; font-size: .9rem; }
+  .skills-row { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem 2rem; padding-top: 2rem; font-family: 'Atkinson Hyperlegible', 'Work Sans', sans-serif; }
+  .skills-label { grid-row: span 2; color: #f1f3f5; font-size: 1.08rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+  .skills-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+  .skills-group h4 { margin: 0 0 .4rem; color: #fff; font-size: 1.02rem; font-weight: 700; }
+  .skills-group p { margin: 0; color: #d0d7e1; font-size: 1.05rem; line-height: 1.7; }
+  .language-note { grid-column: 2; margin: .4rem 0 0; color: #c2cbd6; font-size: 1rem; line-height: 1.7; }
+  .language-note span { margin-right: .6rem; color: #fff; font-weight: 700; }
 
   .about-section { display: grid; grid-template-columns: minmax(16rem, .8fr) minmax(0, 1fr); gap: clamp(3rem, 10vw, 10rem); align-items: center; min-height: 36rem; overflow: hidden; }
   .about-orbit { position: relative; width: min(100%, 24rem); aspect-ratio: 1; justify-self: center; display: grid; place-items: center; }
@@ -357,8 +373,10 @@ const skills = 'Python, TypeScript, C# (.NET), SQL, LLMs, RAG, AI agents, LangCh
     .experience-date { grid-row: 1; padding: 0; font-size: .72rem; }
     .experience-detail { font-size: .92rem; }
     .education-row { grid-template-columns: 1fr; gap: .8rem; }
-    .skills-row { grid-template-columns: 1fr; gap: .6rem; }
+    .skills-row { grid-template-columns: 1fr; gap: .8rem; }
     .skills-label { grid-row: auto; }
+    .skills-groups { grid-template-columns: 1fr; gap: 1rem; }
+    .language-note { grid-column: 1; }
     .about-section { grid-template-columns: 1fr; gap: 2rem; min-height: auto; }
     .about-orbit { width: min(64vw, 17rem); }
     .about-copy h2 { max-width: none; }
