@@ -2,6 +2,8 @@
 
 A 22-second Instagram Reel (1080 × 1920, 30 fps) with a keynote-style reveal of the portfolio site.
 
+![Six frames from the reel: intro, name reveal, statement, phone, desktop screens, end card](docs/preview.jpg)
+
 ## Commands
 
 ```sh
