@@ -1,0 +1,2 @@
+const fs=require('fs');const s=fs.readFileSync('src.html','utf8'),a=s.indexOf('const ECC='),b=s.indexOf('/* ---------- Drawing');const qr=new Function(s.slice(a,b)+';return qr')();
+const o=[];for(const len of[60,120,180,220,260,300,340,380,440,500,560,640]){const t='https://martinturco.com/arrive/#'.padEnd(len,'hotel+Miramar&t=Trattoria+');o.push([t,qr(t,'M')])}fs.writeFileSync('qrs.json',JSON.stringify(o));

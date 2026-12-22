@@ -1,0 +1,9 @@
+const fs=require('fs'),{JSDOM}=require('jsdom');const[,,W,dark,lang,out,hash]=process.argv,w=+W;
+const j=new JSDOM(fs.readFileSync('/home/claude/hotel/public/arrive/index.html','utf8').replace(/<link rel="stylesheet"[^>]*>/,''),{runScripts:'dangerously',url:'https://martinturco.com/arrive/'+hash,beforeParse(x){Object.defineProperty(x.navigator,'languages',{value:[lang]})}}),d=j.window.document;
+d.querySelectorAll('input').forEach(e=>{const x=d.createElement('div');x.className='I';x.textContent=e.value||e.placeholder||(e.type==='date'?'dd/mm/yyyy':'');e.replaceWith(x)});
+d.querySelectorAll('button').forEach(b=>{const x=d.createElement('div');for(const a of b.attributes)x.setAttribute(a.name,a.value);x.classList.add('btn');x.append(...b.childNodes);b.replaceWith(x)});
+d.querySelectorAll('script,link,[hidden]').forEach(e=>e.remove());
+let s='<!DOCTYPE html>'+d.documentElement.outerHTML;s=s.replace(/<style>[\s\S]*?<\/style>/,m=>m.replace(/\bbutton\b/g,'.btn')).replace(/light-dark\(([^,]+),([^)]+)\)/g,(_,a,b)=>dark==='1'?b:a).replace(/min\(50vw,400px\)/,Math.min(w/2,400)+'px').replace(/clamp\(38px,10vw,60px\)/,Math.max(38,Math.min(60,w/10))+'px');
+const vars=Object.fromEntries([...s.matchAll(/--(\w+):([^;}]+)[;}]/g)].map(m=>[m[1],m[2]]));s=s.replace(/var\(--(\w+)\)/g,(_,k)=>vars[k]);
+const F=(n,f,g)=>`@font-face{font-family:"${n}";font-weight:${g};src:url(file:///tmp/t/node_modules/@fontsource/${f}/files/${f}-latin-${g}-normal.woff)}`;
+s=s.replace('</style>',F('Federo','federo',400)+[400,500,600].map(g=>F('Figtree','figtree',g)).join('')+`@page{size:${w}px 2700px;margin:0}.I{display:block;margin-top:6px;border-radius:12px;border:1.5px solid ${vars.soft};background:${vars.card};padding:12px 14px;height:50px}#leave{display:inline-block;padding-top:11px}.lang .btn{padding-top:11px;text-align:center}</style>`);fs.writeFileSync(out+'.html',s);process.exit()
