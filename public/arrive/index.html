@@ -58,18 +58,6 @@ button.app{width:100%;background:var(--card);border-color:var(--line);color:var(
 .app small{font-size:14px;font-weight:500;text-align:end}
 .note{color:var(--soft);font-size:15px;margin:12px 0 0}
 #said{min-height:1.5em;font-weight:600;margin:10px 0 0}
-details{margin-top:36px;border-top:1.5px solid var(--line);padding-top:6px}
-summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
-summary::after{content:"+";margin-inline-start:auto;font-size:22px}details[open] summary::after{content:"–"}
-table{width:100%;border-collapse:collapse;margin:10px 0 14px}
-th{font-weight:600;font-size:14px;text-align:center;padding:6px 2px}tbody th{text-align:start;font-weight:500;font-size:15px}
-td{text-align:center;padding:0}tr+tr,tbody tr{border-top:1px solid var(--line)}
-td label{display:grid;place-items:center;min-height:46px;cursor:pointer}
-td input{width:24px;height:24px;accent-color:light-dark(#6a1a33,#f7b39b)}
-details button,.alt{padding:0 16px}
-.alt{display:inline-flex;align-items:center;min-height:44px;padding:0;color:var(--wine);font-weight:600}
-ul{padding-inline-start:20px;margin:8px 0}li+li{margin-top:6px}h3{font-size:16px;margin:22px 0 0}
-#qr{width:200px;padding:14px;background:#fff;border-radius:12px;margin:12px 0}#qr svg{display:block;width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -135,12 +123,6 @@ ul{padding-inline-start:20px;margin:8px 0}li+li{margin-top:6px}h3{font-size:16px
 <p id="said" role="status"></p>
 <p class="note" data-t="note"></p>
 </section>
-<details id="test"><summary data-t="test"></summary>
-<p data-t="tick"></p>
-<table><thead><tr><td></td><th scope="col">ChatGPT</th><th scope="col">Claude</th><th scope="col">Gemini</th></tr></thead><tbody id="ticks"></tbody></table>
-<button id="results" data-t="results"></button><p id="said2" role="status" class="note"></p>
-<a class="alt" id="alt" rel="noopener" data-t="alt"></a>
-<h3 data-t="right"></h3><ul id="key"></ul></details>
 </main>
 <script>
 {
@@ -149,8 +131,6 @@ en:{hello:c=>c?"Let’s plan your trip to "+c:"Let’s plan your trip",sub:"Tell
 ask:"What can we help you with?",many:"You start with everything. Tap what you don’t need, and we’ll take it out.",one:"You have 1 topic in your message.",more:n=>"You have "+n+" topics in your message.",keep:"Keep at least one, so your AI has something to answer.",message:"Here’s your message",what:"This is what your AI will read. You don’t have to change anything, just send it. If you’re curious, scroll to read it all.",copy:"Copy",open:"Where do you want to open it?",press:"It’s ready, just send it",paste:"Paste it, then send it",share:"Share it with another app",menu:"Pick one on your phone",
 note:"ChatGPT and Claude should open with your message already in the box. Gemini can’t take it from a link, so paste it there, or tap Share if you see it and look for Gemini. We copy your message every time you tap a button, just in case. One thing to know: if you’re signed out, ChatGPT may send it right away.",
 hold:"On Android, you can also press and hold your message. If you see Share or Ask Gemini, tap it.",copied:"Done! Your message is copied.",fail:"We couldn’t copy it. Press and hold your message to select it.",
-test:"Want to help us test it?",tick:"Send the same message in each app, then tick what worked for you.",rows:["The app opened, not the browser","My full message was there","It asked how many of us are going, or already knew","The guide was right"],results:"Copy my results",rescopied:"Done! Your results are copied.",resfail:"We couldn’t copy them. Could you try again?",yes:"yes",no:"no",alt:"Did ChatGPT open empty? Try this other link",right:"How do you know it’s a good answer?",
-key:["Your message is all there if it ends with “Do not guess.”","Your AI tells you in one line what it assumes about you, and asks only for what’s missing.","You get a first guide right away, with links for hours and prices.","It tells you when shops close while you’re there."],
 qs:[["Getting there","Arrival: the best way from the airport or station to my stay, and its price."],
 ["Getting around","Getting around: compare public transport with Uber or taxi, in price and time. Say which ride apps work there, which apps to install, which tickets to buy, and the official transport and tourism sites."],
 ["Food shopping","Shops: supermarkets near my stay, and when shops close on my dates."],
@@ -174,8 +154,6 @@ es:{hello:c=>c?"Preparemos tu viaje a "+c:"Preparemos tu viaje",sub:"Cuéntanos 
 ask:"¿En qué te ayudamos?",many:"Empiezas con todo elegido. Toca lo que no necesites y lo sacamos.",one:"Tienes 1 tema en tu mensaje.",more:n=>"Tienes "+n+" temas en tu mensaje.",keep:"Deja al menos uno, así tu IA tiene algo que responder.",message:"Este es tu mensaje",what:"Esto es lo que va a leer tu IA. No tienes que cambiar nada, solo enviarlo. Si te da curiosidad, desliza para leerlo todo.",copy:"Copiar",open:"¿Dónde quieres abrirlo?",press:"Ya está listo, envíalo",paste:"Pégalo y envíalo",share:"Compartirlo con otra app",menu:"Elígela en tu teléfono",
 note:"ChatGPT y Claude deberían abrirse con tu mensaje ya escrito. Gemini no puede recibirlo desde un enlace: pégalo ahí o, si ves Compartir, tócalo y busca Gemini. Copiamos tu mensaje cada vez que tocas un botón, por las dudas. Ten en cuenta que, si no iniciaste sesión, ChatGPT puede enviarlo enseguida.",
 hold:"En Android también puedes mantener apretado tu mensaje. Si ves Compartir o Preguntar a Gemini, tócalo.",copied:"¡Listo! Ya copiamos tu mensaje.",fail:"No pudimos copiarlo. Mantén apretado tu mensaje para seleccionarlo.",
-test:"¿Nos ayudas a probarlo?",tick:"Envía el mismo mensaje en cada app y marca lo que te funcionó.",rows:["Se abrió la app, no el navegador","Mi mensaje llegó completo","Me preguntó cuántos viajamos, o ya lo sabía","La guía fue correcta"],results:"Copiar mis resultados",rescopied:"¡Listo! Ya copiamos tus resultados.",resfail:"No pudimos copiarlos. ¿Pruebas otra vez?",yes:"sí",no:"no",alt:"¿ChatGPT se abrió vacío? Prueba este otro enlace",right:"¿Cómo sabes si la respuesta es buena?",
-key:["Tu mensaje está completo si termina con “No adivines.”","Tu IA te dice en una línea qué supone sobre ti, y pregunta solo lo que falta.","Te da una primera guía enseguida, con enlaces para horarios y precios.","Te dice cuándo cierran las tiendas mientras estás ahí."],
 qs:[["Cómo llegar","Llegada: cómo ir del aeropuerto o estación a mi alojamiento, y el precio."],
 ["Cómo moverte","Moverse: compara transporte público con Uber o taxi, en precio y tiempo. Di qué apps como Uber hay, qué otras instalar, qué boletos comprar y los sitios oficiales de transporte y turismo."],
 ["Comprar comida","Compras: supermercados cerca, y cuándo cierran las tiendas en mis fechas."],
@@ -195,12 +173,12 @@ Escribe una guía corta, para leer en el teléfono, con:
 ${q}
 
 Busca en la web datos actuales. Revisa clima, horarios y feriados de mis fechas. Pon enlaces a horarios y precios. Si no puedes confirmar algo, dilo. No adivines.`}};
-const $=i=>document.getElementById(i),apps=["ChatGPT","Claude","Gemini"];
+const $=i=>document.getElementById(i);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("arrive."+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("arrive."+k,JSON.stringify(v))}catch{}}};
 // The link can carry the place: #city=Rome&area=Trastevere. It stays in the browser: a server never sees it.
 // Anyone can write a link, so a place keeps only the characters of a place name, 40 at most, and reaches the page as text.
 const place=s=>[...String(s??"").normalize("NFC").replace(/[^\p{L}\p{M}\p{N} .,'’()\/-]/gu," ").replace(/\s+/g," ").trim()].slice(0,40).join("").trim();
-let lang="en",picks=T.en.qs.map((_,i)=>i),ticks=store.get("ticks",{}),text="";
+let lang="en",picks=T.en.qs.map((_,i)=>i),text="";
 // The guest's own languages, best first, from the browser. The link never sets a language, because people share links.
 const mine=[...(navigator.languages?.length?navigator.languages:[navigator.language])].filter(l=>/^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i.test(l)).slice(0,20);
 const base=l=>l.split("-")[0].toLowerCase(),known=l=>Object.hasOwn(T,l);
@@ -245,7 +223,6 @@ function message(){
   $("msg").textContent=text;fade();
   const e=encodeURIComponent(text);
   $("chatgpt").href=link("https://chatgpt.com/?q="+e,GPT);
-  $("alt").href=link("https://chatgpt.com/?prompt="+e,GPT);
   $("claude").href=link("https://claude.ai/new?q="+e,CLAUDE);
   $("gemini").href=link("https://gemini.google.com/app",GEMINI);
 }
@@ -264,9 +241,7 @@ function draw(){
     };
     return b}));
   show();
-  $("ticks").innerHTML=t.rows.map((r,i)=>`<tr><th scope="row">${r}</th>${apps.map((a,j)=>`<td><label><input type="checkbox" id="t${i}${j}" aria-label="${a}: ${r}"${ticks["t"+i+j]?" checked":""}></label></td>`).join("")}</tr>`).join("");
-  $("key").innerHTML=t.key.map(k=>`<li>${k}</li>`).join("");
-  $("said").textContent=$("said2").textContent="";
+  $("said").textContent="";
   message();
 }
 function oldCopy(s){const a=document.createElement("textarea");a.value=s;a.style.cssText="position:fixed;top:0;opacity:0";document.body.append(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch{}a.remove();return ok}
@@ -274,11 +249,9 @@ async function copy(s){try{await navigator.clipboard.writeText(s);return true}ca
 const say=ok=>$("said").textContent=ok?T[lang].copied:T[lang].fail;
 if(navigator.share){$("share").hidden=false;$("share").onclick=()=>navigator.share({text}).catch(e=>{if(e.name!=="AbortError")copy(text).then(say)})}
 $("copy").onclick=()=>copy(text).then(say);
-for(const i of["chatgpt","claude","gemini","alt"])$(i).addEventListener("click",()=>{copy(text).then(say)});
+for(const i of["chatgpt","claude","gemini"])$(i).addEventListener("click",()=>{copy(text).then(say)});
 for(const i of["city","area"])$(i).addEventListener("input",()=>{$("said").textContent="";message();writeLink()});
 for(const l of["en","es"])$(l).onclick=()=>{lang=l;store.set("lang",l);draw()};
-$("ticks").onchange=e=>{ticks[e.target.id]=e.target.checked;store.set("ticks",ticks)};
-$("results").onclick=()=>{const t=T[lang],s=apps.map((a,j)=>a+": "+t.rows.map((r,i)=>r+" "+(ticks["t"+i+j]?t.yes:t.no)).join("; ")).join("\n");copy(s).then(ok=>$("said2").textContent=ok?t.rescopied:t.resfail)};
 for(const i of["from","to"]){$(i).value=tab.get(i);$(i).addEventListener("input",()=>{tab.set(i,$(i).value);$("said").textContent="";message()})}
 $("msg").addEventListener("scroll",fade,{passive:true});addEventListener("resize",fade);
 addEventListener("hashchange",()=>{readLink();draw()});
