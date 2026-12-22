@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Arrive ready</title>
-<meta name="description" content="Pick what you want to know about a city. Your own AI app writes the arrival guide.">
+<title>Let’s plan your trip</title>
+<meta name="description" content="Tell us a little about your trip, and your own AI app writes your city guide.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&family=Figtree:wght@400;500;600&display=swap">
@@ -112,6 +112,7 @@ ul{padding-inline-start:20px;margin:8px 0}li+li{margin-top:6px}h3{font-size:16px
 <main>
 <section class="place"><h2 data-t="where"></h2>
 <label class="f" for="city"><b data-t="city"></b><input id="city" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next"></label>
+<p class="note" style="margin:-6px 0 0" data-t="nocity"></p>
 <label class="f" for="area"><b data-t="area"></b> <span data-t="optional"></span><input id="area" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label>
 <fieldset><legend><b data-t="dates"></b> <span data-t="optional"></span></legend>
 <div class="dates"><label class="f" for="from"><b data-t="from"></b><input id="from" type="date"></label>
@@ -139,18 +140,18 @@ ul{padding-inline-start:20px;margin:8px 0}li+li{margin-top:6px}h3{font-size:16px
 <script>
 {
 const T={
-en:{hello:c=>c?"Welcome to "+c:"Arrive ready",sub:"Pick what you want to know. Your own AI app writes the guide, with today’s information.",where:"Where are you going?",city:"City",area:"Area or hotel",optional:"(optional)",hintCity:"Empty: your AI asks you",hintArea:"For example, the old town",dates:"Dates",from:"Arrival",to:"Departure",lookup:"Empty: your AI looks in your email and calendar, if you connected them. If it finds nothing, it asks you.",wrong:"The departure is before the arrival, so the message leaves it out.",
-ask:"What do you need?",many:"Untick what you do not need. It all goes into one message.",one:"1 topic in your message.",more:n=>n+" topics in your message.",keep:"Keep at least one topic.",message:"Your message",copy:"Copy",open:"Open it in",press:"Check it, then send",paste:"Paste it, then send",share:"Share to an app",menu:"Your phone shows the list",
-note:"ChatGPT and Claude should open with the message in the box. Gemini does not accept it from a link: use Share if Gemini is on the list, or paste it. Every button also copies the message. If you are signed out, ChatGPT may send it at once.",
-hold:"On Android: press and hold the message, then tap Share or Ask Gemini, if your phone shows them.",copied:"Message copied.",fail:"Copy did not work. Press and hold the message to select it.",
-test:"Phone test",tick:"Try the same message in each app. Tick what worked.",rows:["The app opened, not the browser","The full message arrived","It asked how many people, or already knew","The guide was right"],results:"Copy my results",rescopied:"Results copied.",resfail:"Copy did not work.",yes:"yes",no:"no",alt:"ChatGPT opened empty? Try the second link",right:"What a good answer does",
-key:["The message is complete if it ends with “Do not guess.”","It says in one line what it assumes: dates, people and tastes. It asks only for what is missing.","It gives a first guide at once, with links for hours and prices.","It says when shops close on your dates."],
-qs:[["Arrive","Arrival: the way from the airport or station to my stay, with tickets and the transport app."],
-["Shops","Shops: supermarkets near my stay, and when shops close on my dates."],
-["See and do","See and do: the best sights, and what to book ahead."],
-["Eat","Eat: typical dishes, and places near me that are open."],
-["Plan my days","Day plan: a simple plan for each day."],
-["Leave","Departure: the way back to the airport or station, and when to leave."]],
+en:{hello:c=>c?"Let’s plan your trip to "+c:"Let’s plan your trip",sub:"Tell us a little about it, and your own AI app writes your city guide, with today’s information.",where:"Where are you going?",city:"Which city?",nocity:"Not decided yet? Leave it empty and your AI will look for it or ask you.",area:"Where are you staying?",optional:"(optional)",hintCity:"Rome, for example",hintArea:"A hotel or a neighborhood",dates:"When are you going?",from:"You arrive on",to:"You leave on",lookup:"Fill these in, or leave them empty and let your AI find your dates in your calendar or inbox, if you’ve connected them. If it can’t find them, it will ask you.",wrong:"It looks like you leave before you arrive. Could you check the dates? For now, your message leaves out the day you leave.",
+ask:"What can we help you with?",many:"You start with everything. Tap what you don’t need, and we’ll take it out.",one:"You have 1 topic in your message.",more:n=>"You have "+n+" topics in your message.",keep:"Keep at least one, so your AI has something to answer.",message:"Here’s your message",copy:"Copy",open:"Where do you want to open it?",press:"Read it, then send it",paste:"Paste it, then send it",share:"Share it with another app",menu:"Pick one on your phone",
+note:"ChatGPT and Claude should open with your message already in the box. Gemini can’t take it from a link, so paste it there, or tap Share if you see it and look for Gemini. We copy your message every time you tap a button, just in case. One thing to know: if you’re signed out, ChatGPT may send it right away.",
+hold:"On Android, you can also press and hold your message. If you see Share or Ask Gemini, tap it.",copied:"Done! Your message is copied.",fail:"We couldn’t copy it. Press and hold your message to select it.",
+test:"Want to help us test it?",tick:"Send the same message in each app, then tick what worked for you.",rows:["The app opened, not the browser","My full message was there","It asked how many of us are going, or already knew","The guide was right"],results:"Copy my results",rescopied:"Done! Your results are copied.",resfail:"We couldn’t copy them. Could you try again?",yes:"yes",no:"no",alt:"Did ChatGPT open empty? Try this other link",right:"How do you know it’s a good answer?",
+key:["Your message is all there if it ends with “Do not guess.”","Your AI tells you in one line what it assumes about you, and asks only for what’s missing.","You get a first guide right away, with links for hours and prices.","It tells you when shops close while you’re there."],
+qs:[["Getting there","Arrival: the way from the airport or station to my stay, with tickets and the transport app."],
+["Food shopping","Shops: supermarkets near my stay, and when shops close on my dates."],
+["What to see and do","See and do: the best sights, and what to book ahead."],
+["Where to eat","Eat: typical dishes, and places near me that are open."],
+["A plan for each day","Day plan: a simple plan for each day."],
+["Getting back","Departure: the way back to the airport or station, and when to leave."]],
 when:(f,t)=>f&&t?`I arrive on ${f} and leave on ${t}.`:f?`I arrive on ${f}. Look for my departure date in my connected email and calendar, or ask me.`:t?`I leave on ${t}. Look for my arrival date in my connected email and calendar, or ask me.`:"Look for my travel dates in my connected email and calendar. If you do not find them, ask me.",
 place:(c,a)=>(c?"City: "+c+".":"City: take it from my email, calendar or our chats, or ask me.")+(a?" My stay is near: "+a+".":""),
 build:(p,w,known,q,d)=>`You are my city concierge. ${p} Today is ${d}.
@@ -162,18 +163,18 @@ Write a short arrival guide with these parts:
 ${q}
 
 Search the web for current information. Check the weather, opening hours and public holidays for my dates. Add links for hours and prices. Make it easy to read on a phone. If you cannot check something, say so. Do not guess.`},
-es:{hello:c=>c?"Llegar listos a "+c:"Llegar listos",sub:"Elijan qué quieren saber. Su propia app de IA escribe la guía, con información de hoy.",where:"¿A dónde van?",city:"Ciudad",area:"Zona u hotel",optional:"(opcional)",hintCity:"Vacío: su IA les pregunta",hintArea:"Por ejemplo, el casco antiguo",dates:"Fechas",from:"Llegada",to:"Salida",lookup:"Vacío: su IA busca en su correo y calendario, si los conectaron. Si no encuentra nada, les pregunta.",wrong:"La salida es antes de la llegada, así que el mensaje no la incluye.",
-ask:"¿Qué necesitan?",many:"Quiten lo que no necesiten. Todo va en un solo mensaje.",one:"1 tema en su mensaje.",more:n=>n+" temas en su mensaje.",keep:"Tiene que quedar al menos un tema.",message:"Su mensaje",copy:"Copiar",open:"Abrirlo en",press:"Revisar y enviar",paste:"Pegar y enviar",share:"Compartir con una app",menu:"El teléfono muestra la lista",
-note:"ChatGPT y Claude deberían abrirse con el mensaje ya escrito. Gemini no lo acepta desde un enlace: usen Compartir si aparece Gemini, o péguenlo. Cada botón también copia el mensaje. Sin sesión iniciada, ChatGPT puede enviarlo al instante.",
-hold:"En Android: mantengan apretado el mensaje y toquen Compartir o Preguntar a Gemini, si el teléfono los muestra.",copied:"Mensaje copiado.",fail:"No se pudo copiar. Mantengan apretado el mensaje para seleccionarlo.",
-test:"Prueba en el teléfono",tick:"Prueben el mismo mensaje en cada app. Marquen lo que funcionó.",rows:["Se abrió la app, no el navegador","Llegó el mensaje completo","Preguntó cuántos viajan, o ya lo sabía","La guía fue correcta"],results:"Copiar mis resultados",rescopied:"Resultados copiados.",resfail:"No se pudo copiar.",yes:"sí",no:"no",alt:"¿ChatGPT se abrió vacío? Probar el segundo enlace",right:"Qué hace una buena respuesta",
-key:["El mensaje está completo si termina con “No adivines.”","Dice en una línea qué supone: fechas, personas y gustos. Pregunta solo lo que falta.","Da una primera guía enseguida, con enlaces para horarios y precios.","Dice cuándo cierran las tiendas en sus fechas."],
-qs:[["Llegar","Llegada: cómo ir del aeropuerto o la estación a mi alojamiento, con boletos y la app de transporte."],
-["Compras","Compras: supermercados cerca, y cuándo cierran las tiendas en mis fechas."],
-["Ver y hacer","Ver y hacer: lo mejor, y qué reservar antes."],
-["Comer","Comer: platos típicos, y lugares cerca que estén abiertos."],
-["Organizar mis días","Plan por día: un plan simple para cada día."],
-["Salir","Salida: cómo volver al aeropuerto o la estación, y a qué hora salir."]],
+es:{hello:c=>c?"Preparemos tu viaje a "+c:"Preparemos tu viaje",sub:"Cuéntanos un poco, y tu propia app de IA te escribe la guía de la ciudad, con información de hoy.",where:"¿A dónde vas?",city:"¿A qué ciudad?",nocity:"¿Todavía no lo sabes? Déjalo vacío, y tu IA busca la ciudad o te pregunta.",area:"¿Dónde te quedas?",optional:"(opcional)",hintCity:"Por ejemplo, Roma",hintArea:"Un hotel o un barrio",dates:"¿Cuándo viajas?",from:"Llegas el",to:"Te vas el",lookup:"Completa tus fechas, o déjalas vacías y que tu IA las busque en tu calendario o tu correo, si los tienes conectados. Si no las encuentra, te pregunta.",wrong:"Parece que te vas antes de llegar. ¿Revisas las fechas? Por ahora, tu mensaje no incluye el día en que te vas.",
+ask:"¿En qué te ayudamos?",many:"Empiezas con todo elegido. Toca lo que no necesites y lo sacamos.",one:"Tienes 1 tema en tu mensaje.",more:n=>"Tienes "+n+" temas en tu mensaje.",keep:"Deja al menos uno, así tu IA tiene algo que responder.",message:"Este es tu mensaje",copy:"Copiar",open:"¿Dónde quieres abrirlo?",press:"Léelo y envíalo",paste:"Pégalo y envíalo",share:"Compartirlo con otra app",menu:"Elígela en tu teléfono",
+note:"ChatGPT y Claude deberían abrirse con tu mensaje ya escrito. Gemini no puede recibirlo desde un enlace: pégalo ahí o, si ves Compartir, tócalo y busca Gemini. Copiamos tu mensaje cada vez que tocas un botón, por las dudas. Ten en cuenta que, si no iniciaste sesión, ChatGPT puede enviarlo enseguida.",
+hold:"En Android también puedes mantener apretado tu mensaje. Si ves Compartir o Preguntar a Gemini, tócalo.",copied:"¡Listo! Ya copiamos tu mensaje.",fail:"No pudimos copiarlo. Mantén apretado tu mensaje para seleccionarlo.",
+test:"¿Nos ayudas a probarlo?",tick:"Envía el mismo mensaje en cada app y marca lo que te funcionó.",rows:["Se abrió la app, no el navegador","Mi mensaje llegó completo","Me preguntó cuántos viajamos, o ya lo sabía","La guía fue correcta"],results:"Copiar mis resultados",rescopied:"¡Listo! Ya copiamos tus resultados.",resfail:"No pudimos copiarlos. ¿Pruebas otra vez?",yes:"sí",no:"no",alt:"¿ChatGPT se abrió vacío? Prueba este otro enlace",right:"¿Cómo sabes si la respuesta es buena?",
+key:["Tu mensaje está completo si termina con “No adivines.”","Tu IA te dice en una línea qué supone sobre ti, y pregunta solo lo que falta.","Te da una primera guía enseguida, con enlaces para horarios y precios.","Te dice cuándo cierran las tiendas mientras estás ahí."],
+qs:[["Cómo llegar","Llegada: cómo ir del aeropuerto o la estación a mi alojamiento, con boletos y la app de transporte."],
+["Comprar comida","Compras: supermercados cerca, y cuándo cierran las tiendas en mis fechas."],
+["Qué ver y hacer","Ver y hacer: lo mejor, y qué reservar antes."],
+["Dónde comer","Comer: platos típicos, y lugares cerca que estén abiertos."],
+["Un plan por día","Plan por día: un plan simple para cada día."],
+["Cómo volver","Salida: cómo volver al aeropuerto o la estación, y a qué hora salir."]],
 when:(f,t)=>f&&t?`Llego el ${f} y me voy el ${t}.`:f?`Llego el ${f}. Busca mi fecha de salida en mi correo y calendario conectados, o pregúntame.`:t?`Me voy el ${t}. Busca mi fecha de llegada en mi correo y calendario conectados, o pregúntame.`:"Busca las fechas de mi viaje en mi correo y calendario conectados. Si no las encuentras, pregúntame.",
 place:(c,a)=>(c?"Ciudad: "+c+".":"Ciudad: tómala de mi correo, calendario o chats, o pregúntame.")+(a?" Me alojo cerca de: "+a+".":""),
 build:(p,w,known,q,d)=>`Eres mi concierge de viaje. ${p} Hoy es ${d}.
