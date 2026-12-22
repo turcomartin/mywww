@@ -120,7 +120,7 @@ ul{padding-inline-start:20px;margin:8px 0}li+li{margin-top:6px}h3{font-size:16px
 <label class="f" for="to"><b data-t="to"></b><input id="to" type="date"></label></div>
 <p class="note" data-t="lookup"></p><p class="note" id="wrong" role="status"></p></fieldset></section>
 <section><h2 data-t="ask"></h2><p class="note" style="margin-top:6px" data-t="many"></p><div id="qs"></div><p id="count" class="note" role="status"></p></section>
-<section id="step2"><div class="top"><h2 data-t="message"></h2><button id="copy" data-t="copy"></button></div><p id="msg"></p><p class="note" data-t="hold"></p></section>
+<section id="step2"><div class="top"><h2 data-t="message"></h2><button id="copy" data-t="copy"></button></div><p id="msg"></p><p class="note" id="guide"></p><p class="note" data-t="hold"></p></section>
 <section><h2 data-t="open"></h2>
 <div class="apps">
 <a class="app" id="chatgpt" rel="noopener"><span>ChatGPT</span><small data-t="press"></small></a>
@@ -156,12 +156,13 @@ qs:[["Getting there","Arrival: the best way from the airport or station to my st
 ["Getting back","Departure: the way back, and when to leave."]],
 when:(f,t)=>f&&t?`I arrive on ${f} and leave on ${t}.`:f?`I arrive on ${f}. Look for my departure date in my connected email and calendar, or ask me.`:t?`I leave on ${t}. Look for my arrival date in my connected email and calendar, or ask me.`:"Look for my travel dates in my connected email and calendar. If you do not find them, ask me.",
 place:(c,a)=>(c?"City: "+c+".":"City: take it from my email, calendar or our chats, or ask me.")+(a?" My stay is near: "+a+".":""),
-build:(p,w,known,q,d)=>`You are my city concierge. ${p} Today is ${d}.
+inLang:n=>" in "+n,guide:n=>"It looks like you prefer "+n+", so we ask your AI to write your guide in "+n+". Want another language? Just tell your AI.",
+build:(p,w,known,q,d,g)=>`You are my city concierge. ${p} Today is ${d}.
 ${w}
 
 Use what you know about me: memory, past chats and connected apps. First, say in one line what you assume: ${known?"":"my dates, "}how many people are travelling, and our tastes. Ask me only what is missing (3 short questions at most), and always how many people if you do not know. Give me a first version now.
 
-Write a short arrival guide, easy to read on a phone, with:
+Write a short arrival guide${g}, easy to read on a phone, with:
 ${q}
 
 Search the web for current information. Check weather, opening hours and holidays for my dates. Add links for hours and prices. If you cannot check something, say so. Do not guess.`},
@@ -180,31 +181,42 @@ qs:[["Cómo llegar","Llegada: cómo ir del aeropuerto o estación a mi alojamien
 ["Cómo volver","Salida: cómo volver, y a qué hora salir."]],
 when:(f,t)=>f&&t?`Llego el ${f} y me voy el ${t}.`:f?`Llego el ${f}. Busca mi fecha de salida en mi correo y calendario conectados, o pregúntame.`:t?`Me voy el ${t}. Busca mi fecha de llegada en mi correo y calendario conectados, o pregúntame.`:"Busca las fechas de mi viaje en mi correo y calendario conectados. Si no las encuentras, pregúntame.",
 place:(c,a)=>(c?"Ciudad: "+c+".":"Ciudad: tómala de mi correo, calendario o chats, o pregúntame.")+(a?" Me alojo cerca de: "+a+".":""),
-build:(p,w,known,q,d)=>`Eres mi concierge de viaje. ${p} Hoy es ${d}.
+inLang:n=>" en "+n,guide:n=>"Parece que prefieres leer en "+n+", así que le pedimos a tu IA que te escriba la guía en "+n+". ¿Quieres otro idioma? Díselo a tu IA.",
+build:(p,w,known,q,d,g)=>`Eres mi concierge de viaje. ${p} Hoy es ${d}.
 ${w}
 
 Usa lo que sabes de mí: memoria, chats y apps conectadas. Primero di en una línea qué supones: ${known?"":"mis fechas, "}cuántas personas viajan y nuestros gustos. Pregunta solo lo que falte (3 preguntas cortas o menos), y siempre cuántos viajan si no lo sabes. Da ya una primera versión.
 
-Escribe una guía corta, para leer en el teléfono, con:
+Escribe una guía corta${g}, para leer en el teléfono, con:
 ${q}
 
 Busca en la web datos actuales. Revisa clima, horarios y feriados de mis fechas. Pon enlaces a horarios y precios. Si no puedes confirmar algo, dilo. No adivines.`}};
 const $=i=>document.getElementById(i),apps=["ChatGPT","Claude","Gemini"];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("arrive."+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("arrive."+k,JSON.stringify(v))}catch{}}};
-// The link can carry the place: #city=Rome&area=Trastevere&lang=es. It stays in the browser: a server never sees it.
+// The link can carry the place: #city=Rome&area=Trastevere. It stays in the browser: a server never sees it.
 // Anyone can write a link, so a place keeps only the characters of a place name, 40 at most, and reaches the page as text.
 const place=s=>[...String(s??"").normalize("NFC").replace(/[^\p{L}\p{M}\p{N} .,'’()\/-]/gu," ").replace(/\s+/g," ").trim()].slice(0,40).join("").trim();
 let lang="en",picks=T.en.qs.map((_,i)=>i),ticks=store.get("ticks",{}),text="";
+// The guest's own languages, best first, from the browser. The link never sets a language, because people share links.
+const mine=[...(navigator.languages?.length?navigator.languages:[navigator.language])].filter(l=>/^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i.test(l)).slice(0,20);
+const base=l=>l.split("-")[0].toLowerCase(),known=l=>Object.hasOwn(T,l);
+// A tap on EN or ES wins. If not, the first of the guest's languages that this page speaks. If none, English.
+const pickLang=()=>[store.get("lang",""),...mine.map(base),"en"].find(known);
+// The page speaks 2 languages, but an AI app speaks many: ask for the guide in the guest's first language.
+function guideLang(){
+  if(!mine[0]||known(base(mine[0])))return"";
+  // The region matters for Portuguese and Chinese. For others, "French" is better than "French (France)".
+  const tag=/^(pt|zh)-/i.test(mine[0])?mine[0]:base(mine[0]);
+  try{return new Intl.DisplayNames([lang],{type:"language",fallback:"none"}).of(tag)||""}catch{return""}
+}
 function readLink(){
   const p=new URLSearchParams(location.hash.slice(1));
   $("city").value=place(p.get("city"));$("area").value=place(p.get("area"));
-  const l=p.get("lang")||store.get("lang",(navigator.language||"").slice(0,2).toLowerCase());
-  lang=Object.hasOwn(T,l)?l:"en";
 }
 function writeLink(){
   const p=new URLSearchParams(),c=place($("city").value),a=place($("area").value);
-  if(c)p.set("city",c);if(a)p.set("area",a);p.set("lang",lang);
-  try{history.replaceState(null,"","#"+p)}catch{}
+  if(c)p.set("city",c);if(a)p.set("area",a);
+  try{history.replaceState(null,"",p.size===0?location.pathname+location.search:"#"+p)}catch{}
 }
 // Android: ask for the installed app by name; without it, the browser opens the normal link.
 const android=/Android/i.test(navigator.userAgent);
@@ -221,8 +233,9 @@ function trip(){
 function message(){
   const t=T[lang],c=place($("city").value),l=picks.map(i=>t.qs[i][1]);
   $("title").textContent=t.hello(c);document.title=t.hello(c);
-  const[f,to]=trip();
-  text=t.build(t.place(c,place($("area").value)),t.when(f,to),!!(f&&to),l.length>1?l.map((s,i)=>i+1+". "+s).join("\n"):l[0],day(new Date()));
+  const[f,to]=trip(),g=guideLang();
+  text=t.build(t.place(c,place($("area").value)),t.when(f,to),!!(f&&to),l.length>1?l.map((s,i)=>i+1+". "+s).join("\n"):l[0],day(new Date()),g&&t.inLang(g));
+  $("guide").textContent=g&&t.guide(g);
   $("msg").textContent=text;
   const e=encodeURIComponent(text);
   $("chatgpt").href=link("https://chatgpt.com/?q="+e,GPT);
@@ -257,12 +270,12 @@ if(navigator.share){$("share").hidden=false;$("share").onclick=()=>navigator.sha
 $("copy").onclick=()=>copy(text).then(say);
 for(const i of["chatgpt","claude","gemini","alt"])$(i).addEventListener("click",()=>{copy(text).then(say)});
 for(const i of["city","area"])$(i).addEventListener("input",()=>{$("said").textContent="";message();writeLink()});
-for(const l of["en","es"])$(l).onclick=()=>{lang=l;store.set("lang",l);draw();writeLink()};
+for(const l of["en","es"])$(l).onclick=()=>{lang=l;store.set("lang",l);draw()};
 $("ticks").onchange=e=>{ticks[e.target.id]=e.target.checked;store.set("ticks",ticks)};
 $("results").onclick=()=>{const t=T[lang],s=apps.map((a,j)=>a+": "+t.rows.map((r,i)=>r+" "+(ticks["t"+i+j]?t.yes:t.no)).join("; ")).join("\n");copy(s).then(ok=>$("said2").textContent=ok?t.rescopied:t.resfail)};
 for(const i of["from","to"]){$(i).value=tab.get(i);$(i).addEventListener("input",()=>{tab.set(i,$(i).value);$("said").textContent="";message()})}
 addEventListener("hashchange",()=>{readLink();draw()});
-readLink();draw();
+lang=pickLang();readLink();draw();
 }
 </script>
 </body>
