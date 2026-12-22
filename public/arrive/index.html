@@ -47,7 +47,11 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:600}legend spa
 #qs button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--onwine)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .top button{padding:0 16px;flex:none}
-#msg{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0;padding:16px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);user-select:all;-webkit-user-select:all}
+.box{position:relative;margin-top:12px}
+/* A cut line and a fade show that there is more. At the end, the page scrolls on. */
+#msg{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;height:148px;overflow-y:auto;padding:14px 16px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);color:var(--soft);font-size:15px;user-select:all;-webkit-user-select:all}
+.box::after{content:"";position:absolute;inset:auto 14px 1.5px 1.5px;height:46px;border-radius:0 0 0 11px;background:linear-gradient(transparent,var(--card));pointer-events:none}
+.box.end::after{display:none}
 .apps{display:grid;gap:10px;margin-top:14px}
 .app{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:8px 18px;text-decoration:none;background:var(--tram);border-color:var(--tram);color:var(--ontram);font-size:18px}
 button.app{width:100%;background:var(--card);border-color:var(--line);color:var(--ink)}
@@ -120,7 +124,7 @@ ul{padding-inline-start:20px;margin:8px 0}li+li{margin-top:6px}h3{font-size:16px
 <label class="f" for="to"><b data-t="to"></b><input id="to" type="date"></label></div>
 <p class="note" data-t="lookup"></p><p class="note" id="wrong" role="status"></p></fieldset></section>
 <section><h2 data-t="ask"></h2><p class="note" style="margin-top:6px" data-t="many"></p><div id="qs"></div><p id="count" class="note" role="status"></p></section>
-<section id="step2"><div class="top"><h2 data-t="message"></h2><button id="copy" data-t="copy"></button></div><p id="msg"></p><p class="note" id="guide"></p><p class="note" data-t="hold"></p></section>
+<section id="step2"><div class="top"><h2 id="msgtitle" data-t="message"></h2><button id="copy" data-t="copy"></button></div><p class="note" style="margin-top:6px" data-t="what"></p><div class="box" id="box"><p id="msg" tabindex="0" role="region" aria-labelledby="msgtitle"></p></div><p class="note" id="guide"></p><p class="note" data-t="hold"></p></section>
 <section><h2 data-t="open"></h2>
 <div class="apps">
 <a class="app" id="chatgpt" rel="noopener"><span>ChatGPT</span><small data-t="press"></small></a>
@@ -142,7 +146,7 @@ ul{padding-inline-start:20px;margin:8px 0}li+li{margin-top:6px}h3{font-size:16px
 {
 const T={
 en:{hello:c=>c?"Let’s plan your trip to "+c:"Let’s plan your trip",sub:"Tell us a little about it, and your own AI app writes your city guide, with today’s information.",where:"Where are you going?",city:"Which city?",nocity:"Not decided yet? Leave it empty and your AI will look for it or ask you.",area:"Where are you staying?",optional:"(optional)",hintCity:"Rome, for example",hintArea:"A hotel or a neighborhood",dates:"When are you going?",from:"You arrive on",to:"You leave on",lookup:"Fill these in, or leave them empty and let your AI find your dates in your calendar or inbox, if you’ve connected them. If it can’t find them, it will ask you.",wrong:"It looks like you leave before you arrive. Could you check the dates? For now, your message leaves out the day you leave.",
-ask:"What can we help you with?",many:"You start with everything. Tap what you don’t need, and we’ll take it out.",one:"You have 1 topic in your message.",more:n=>"You have "+n+" topics in your message.",keep:"Keep at least one, so your AI has something to answer.",message:"Here’s your message",copy:"Copy",open:"Where do you want to open it?",press:"Read it, then send it",paste:"Paste it, then send it",share:"Share it with another app",menu:"Pick one on your phone",
+ask:"What can we help you with?",many:"You start with everything. Tap what you don’t need, and we’ll take it out.",one:"You have 1 topic in your message.",more:n=>"You have "+n+" topics in your message.",keep:"Keep at least one, so your AI has something to answer.",message:"Here’s your message",what:"This is what your AI will read. You don’t have to change anything, just send it. If you’re curious, scroll to read it all.",copy:"Copy",open:"Where do you want to open it?",press:"It’s ready, just send it",paste:"Paste it, then send it",share:"Share it with another app",menu:"Pick one on your phone",
 note:"ChatGPT and Claude should open with your message already in the box. Gemini can’t take it from a link, so paste it there, or tap Share if you see it and look for Gemini. We copy your message every time you tap a button, just in case. One thing to know: if you’re signed out, ChatGPT may send it right away.",
 hold:"On Android, you can also press and hold your message. If you see Share or Ask Gemini, tap it.",copied:"Done! Your message is copied.",fail:"We couldn’t copy it. Press and hold your message to select it.",
 test:"Want to help us test it?",tick:"Send the same message in each app, then tick what worked for you.",rows:["The app opened, not the browser","My full message was there","It asked how many of us are going, or already knew","The guide was right"],results:"Copy my results",rescopied:"Done! Your results are copied.",resfail:"We couldn’t copy them. Could you try again?",yes:"yes",no:"no",alt:"Did ChatGPT open empty? Try this other link",right:"How do you know it’s a good answer?",
@@ -167,7 +171,7 @@ ${q}
 
 Search the web for current information. Check weather, opening hours and holidays for my dates. Add links for hours and prices. If you cannot check something, say so. Do not guess.`},
 es:{hello:c=>c?"Preparemos tu viaje a "+c:"Preparemos tu viaje",sub:"Cuéntanos un poco, y tu propia app de IA te escribe la guía de la ciudad, con información de hoy.",where:"¿A dónde vas?",city:"¿A qué ciudad?",nocity:"¿Todavía no lo sabes? Déjalo vacío, y tu IA busca la ciudad o te pregunta.",area:"¿Dónde te quedas?",optional:"(opcional)",hintCity:"Por ejemplo, Roma",hintArea:"Un hotel o un barrio",dates:"¿Cuándo viajas?",from:"Llegas el",to:"Te vas el",lookup:"Completa tus fechas, o déjalas vacías y que tu IA las busque en tu calendario o tu correo, si los tienes conectados. Si no las encuentra, te pregunta.",wrong:"Parece que te vas antes de llegar. ¿Revisas las fechas? Por ahora, tu mensaje no incluye el día en que te vas.",
-ask:"¿En qué te ayudamos?",many:"Empiezas con todo elegido. Toca lo que no necesites y lo sacamos.",one:"Tienes 1 tema en tu mensaje.",more:n=>"Tienes "+n+" temas en tu mensaje.",keep:"Deja al menos uno, así tu IA tiene algo que responder.",message:"Este es tu mensaje",copy:"Copiar",open:"¿Dónde quieres abrirlo?",press:"Léelo y envíalo",paste:"Pégalo y envíalo",share:"Compartirlo con otra app",menu:"Elígela en tu teléfono",
+ask:"¿En qué te ayudamos?",many:"Empiezas con todo elegido. Toca lo que no necesites y lo sacamos.",one:"Tienes 1 tema en tu mensaje.",more:n=>"Tienes "+n+" temas en tu mensaje.",keep:"Deja al menos uno, así tu IA tiene algo que responder.",message:"Este es tu mensaje",what:"Esto es lo que va a leer tu IA. No tienes que cambiar nada, solo enviarlo. Si te da curiosidad, desliza para leerlo todo.",copy:"Copiar",open:"¿Dónde quieres abrirlo?",press:"Ya está listo, envíalo",paste:"Pégalo y envíalo",share:"Compartirlo con otra app",menu:"Elígela en tu teléfono",
 note:"ChatGPT y Claude deberían abrirse con tu mensaje ya escrito. Gemini no puede recibirlo desde un enlace: pégalo ahí o, si ves Compartir, tócalo y busca Gemini. Copiamos tu mensaje cada vez que tocas un botón, por las dudas. Ten en cuenta que, si no iniciaste sesión, ChatGPT puede enviarlo enseguida.",
 hold:"En Android también puedes mantener apretado tu mensaje. Si ves Compartir o Preguntar a Gemini, tócalo.",copied:"¡Listo! Ya copiamos tu mensaje.",fail:"No pudimos copiarlo. Mantén apretado tu mensaje para seleccionarlo.",
 test:"¿Nos ayudas a probarlo?",tick:"Envía el mismo mensaje en cada app y marca lo que te funcionó.",rows:["Se abrió la app, no el navegador","Mi mensaje llegó completo","Me preguntó cuántos viajamos, o ya lo sabía","La guía fue correcta"],results:"Copiar mis resultados",rescopied:"¡Listo! Ya copiamos tus resultados.",resfail:"No pudimos copiarlos. ¿Pruebas otra vez?",yes:"sí",no:"no",alt:"¿ChatGPT se abrió vacío? Prueba este otro enlace",right:"¿Cómo sabes si la respuesta es buena?",
@@ -231,13 +235,14 @@ function trip(){
   $("to").min=f;$("wrong").textContent=wrong?T[lang].wrong:"";
   return[f,wrong?"":t].map(v=>v&&day(new Date(v+"T00:00:00Z"),"UTC"));
 }
+const fade=()=>{const m=$("msg");$("box").classList.toggle("end",m.scrollTop+m.clientHeight>=m.scrollHeight-4)};
 function message(){
   const t=T[lang],c=place($("city").value),l=picks.map(i=>t.qs[i][1]);
   $("title").textContent=t.hello(c);document.title=t.hello(c);
   const[f,to]=trip(),g=fallbackLang();
   text=t.build(t.place(c,place($("area").value)),t.when(f,to),!!(f&&to),l.length>1?l.map((s,i)=>i+1+". "+s).join("\n"):l[0],day(new Date()),g);
   $("guide").textContent=t.guide(g);
-  $("msg").textContent=text;
+  $("msg").textContent=text;fade();
   const e=encodeURIComponent(text);
   $("chatgpt").href=link("https://chatgpt.com/?q="+e,GPT);
   $("alt").href=link("https://chatgpt.com/?prompt="+e,GPT);
@@ -275,6 +280,7 @@ for(const l of["en","es"])$(l).onclick=()=>{lang=l;store.set("lang",l);draw()};
 $("ticks").onchange=e=>{ticks[e.target.id]=e.target.checked;store.set("ticks",ticks)};
 $("results").onclick=()=>{const t=T[lang],s=apps.map((a,j)=>a+": "+t.rows.map((r,i)=>r+" "+(ticks["t"+i+j]?t.yes:t.no)).join("; ")).join("\n");copy(s).then(ok=>$("said2").textContent=ok?t.rescopied:t.resfail)};
 for(const i of["from","to"]){$(i).value=tab.get(i);$(i).addEventListener("input",()=>{tab.set(i,$(i).value);$("said").textContent="";message()})}
+$("msg").addEventListener("scroll",fade,{passive:true});addEventListener("resize",fade);
 addEventListener("hashchange",()=>{readLink();draw()});
 lang=pickLang();readLink();draw();
 }
