@@ -11,11 +11,10 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#fffaf5,#1c0a17);--ink:light-dark(#3d0d1f,#fbe6d8);--soft:light-dark(#7b4a57,#cfa5a3);
 --line:light-dark(#e7c9bd,#53263a);--card:light-dark(#ffffff,#2a1021);
---wine:light-dark(#6a1a33,#f7b39b);--onwine:light-dark(#ffffff,#2a0d1c);--tram:#ffc62e;--ontram:#3d0d1f;--warn:light-dark(#a3123a,#ffb0a0);--stage:38svh}
+--wine:light-dark(#6a1a33,#f7b39b);--onwine:light-dark(#ffffff,#2a0d1c);--tram:#ffc62e;--ontram:#3d0d1f;--warn:light-dark(#a3123a,#ffb0a0);--stage:44svh}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:calc(var(--stage) + 76px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Federo,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(34px,9vw,46px)}h2{font-size:25px}
@@ -29,8 +28,7 @@ button,.file,select{font:600 16px/1.25 Figtree,system-ui,sans-serif;min-height:4
 [aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--onwine)}
 .lang [aria-pressed=true]{background:transparent;color:var(--ink)}
 
-/* The card stays in view while you change it. */
-.stage{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1.5px solid var(--line)}
+.stage{background:var(--bg);border-bottom:1.5px solid var(--line)}
 .view{position:relative;height:var(--stage);min-height:220px;overflow:hidden;background:#d9cfc6}
 .view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #gl{touch-action:pan-y;cursor:grab}#gl:active{cursor:grabbing}
@@ -39,7 +37,12 @@ button,.file,select{font:600 16px/1.25 Figtree,system-ui,sans-serif;min-height:4
 .turn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 20px}
 .turn button{padding:6px 4px}
 
-.controls{padding:26px 20px 48px;display:grid;gap:40px}
+/* On a phone the big card scrolls away, so you have the screen for the form. A small copy stays in the corner and takes you back. */
+#peek{position:fixed;z-index:2;right:14px;bottom:14px;width:58px;height:74px;min-height:0;padding:0;border-radius:8px;border:2px solid var(--card);box-shadow:0 2px 10px rgba(60,10,30,.4);overflow:hidden;background:var(--card)}
+#peek canvas{display:block;width:100%;height:100%;object-fit:cover}
+#logomore:not([hidden]){display:grid;gap:14px}
+.home{margin-inline-end:auto;display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600}
+.controls{padding:26px 20px 96px;display:grid;gap:40px}
 section{display:grid;gap:14px}
 .note{color:var(--soft);font-size:15px}
 .warn:empty{margin-top:-14px}
@@ -73,8 +76,9 @@ ol{margin:0;padding-inline-start:1.3em;display:grid;gap:4px}
 
 @media(min-width:900px){
 html{scroll-padding-top:24px}
+#peek{display:none}
 main{display:grid;grid-template-columns:minmax(0,1fr) 460px;grid-template-rows:auto 1fr}
-.stage{grid-column:1;grid-row:1/3;height:100vh;display:flex;flex-direction:column;border-bottom:0;border-inline-end:1.5px solid var(--line)}
+.stage{position:sticky;top:0;grid-column:1;grid-row:1/3;height:100vh;display:flex;flex-direction:column;border-bottom:0;border-inline-end:1.5px solid var(--line)}
 .view{flex:1;height:auto}
 .turn{padding:14px 24px;grid-template-columns:repeat(4,120px);justify-content:center}
 .intro{grid-column:2;grid-row:1;padding:18px 32px 6px}.controls{grid-column:2;grid-row:2;padding:26px 32px 64px}
@@ -85,7 +89,7 @@ h1{font-size:44px}
 <body>
 <main>
 <div class="intro">
-<div class="lang" role="group" aria-label="Language / Idioma"><button id="en" lang="en" aria-label="English">EN</button><button id="es" lang="es" aria-label="Español">ES</button></div>
+<div class="lang" role="group" aria-label="Language / Idioma"><a class="home" href="/arrive/" data-t="home"></a><button id="en" lang="en" aria-label="English">EN</button><button id="es" lang="es" aria-label="Español">ES</button></div>
 <h1 data-t="h1"></h1><p data-t="sub"></p>
 </div>
 <div class="stage">
@@ -98,6 +102,16 @@ h1{font-size:44px}
 <section id="see"><h2 data-t="see"></h2>
 <label class="f" for="fold"><b data-t="foldit"></b><input id="fold" type="range" min="0" max="100" value="100"></label>
 <fieldset><legend data-t="table"></legend><div class="row" id="tables"></div></fieldset>
+</section>
+
+<section><h2 data-t="logo"></h2>
+<p class="note" data-t="logonote"></p>
+<div class="row"><span class="file"><span id="pick"></span><input type="file" id="logofile" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-a="addlogo"></span><button id="nologo" data-t="nologo" hidden></button></div>
+<div id="logomore" class="details" hidden><fieldset><legend data-t="logoat"></legend><div class="row" id="logoats"></div></fieldset>
+<div id="logotop"><label class="f" for="logosize"><b data-t="logosize"></b><input id="logosize" type="range" min="6" max="20" value="11"></label>
+<label class="check"><input type="checkbox" id="plate"><span data-t="plate"></span></label></div></div>
+<p class="warn" id="logopale" role="status"></p>
+<p class="warn" id="logobad" role="status"></p>
 </section>
 
 <section><h2 data-t="where"></h2>
@@ -154,14 +168,6 @@ h1{font-size:44px}
 <fieldset><legend data-t="legends"></legend><div class="row" id="legends"></div></fieldset>
 </section>
 
-<section><h2 data-t="logo"></h2>
-<p class="note" data-t="logonote"></p>
-<div class="row"><span class="file"><span id="pick"></span><input type="file" id="logofile" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-a="addlogo"></span><button id="nologo" data-t="nologo" hidden></button></div>
-<div id="logomore" hidden><label class="f" for="logosize"><b data-t="logosize"></b><input id="logosize" type="range" min="6" max="20" value="11"></label>
-<label class="check"><input type="checkbox" id="plate"><span data-t="plate"></span></label></div>
-<p class="warn" id="logobad" role="status"></p>
-</section>
-
 <section><h2 data-t="look"></h2>
 <fieldset><legend data-t="colors"></legend><div class="swatches" id="themes"></div></fieldset>
 <div id="own" hidden><div class="two"><label class="f" for="own-a"><b data-t="owna"></b><input type="color" id="own-a"></label><label class="f" for="own-ink"><b data-t="ownink"></b><input type="color" id="own-ink"></label></div></div>
@@ -188,6 +194,7 @@ h1{font-size:44px}
 </section>
 </div>
 </main>
+<button id="peek" data-a="peek" hidden><canvas></canvas></button>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -209,7 +216,7 @@ room:n=>`You’ve used ${n}% of the room in this QR.`,full:n=>`That’s about ${
 wifi:"Do you want the Wi-Fi on the card?",wifinote:"We only print it on the card. It never goes in the QR, to the AI, or to us. We don’t save the password either, so type it again if you come back later.",wnet:"Network",wkey:"Password",
 say:"What should it say?",same:"Say the same on both sides",tfront:"Front side",tback:"Back side",ready:"Start from one of these",edit:"Then change any word you like.",
 title:"Title",line:"The line under it",legend:"Legend at the bottom",legends:"Or pick a legend",none:"No legend",
-logo:"Do you have a logo?",logonote:"Add it if you want. It stays on your device, we never upload it.",addlogo:"Choose your logo",changelogo:"Change your logo",nologo:"Take it off",logosize:"How big?",plate:"Put it on a white background",logobad:"We couldn’t open that file. Try a PNG, a JPG or an SVG.",
+logo:"Do you have a logo?",logonote:"Add it if you want, at the top of the card or inside the QR. It stays on your device, we never upload it.",logoat:"Where do you want it?",logoats:{top:"At the top",qr:"Inside the QR"},logopale:"Your logo is very light, and the middle of the QR is white. Use a darker version, or put it at the top.",home:"Trip page",peek:"Go back to your card",addlogo:"Choose your logo",changelogo:"Change your logo",nologo:"Take it off",logosize:"How big?",plate:"Put it on a white background",logobad:"We couldn’t open that file. Try a PNG, a JPG or an SVG.",
 look:"How should it look?",colors:"Colors",themes:{dusk:"Dusk",night:"Night",sea:"Sea",paper:"White",own:"Yours"},owna:"Background",ownink:"Text",pale:"Your text is hard to read on that background. Try a darker or a lighter one.",
 font:"Title lettering",fonts:{poster:"Poster",modern:"Modern",classic:"Classic"},sparks:"Where do you want the sparkles?",sparkles:{title:"By the title",qr:"Inside the QR",off:"No sparkles"},skyline:"Show the city skyline",
 size:"How big is it?",sizes:{s:"Small",m:"Medium",l:"Large"},sizeline:(w,h,p)=>`${w} × ${h} mm each side, prints on ${p}`,or:" or ",paper:"What paper do you have?",papers:{a4:"A4",letter:"US Letter",a3:"A3",tabloid:"US Tabloid"},
@@ -233,7 +240,7 @@ room:n=>`Usaste el ${n}% del lugar en este QR.`,full:n=>`Son unas ${n} letras de
 wifi:"¿Quieres el Wi-Fi en la tarjeta?",wifinote:"Solo lo imprimimos en la tarjeta. Nunca va en el QR, ni a la IA, ni a nosotros. Tampoco guardamos la clave: si vuelves más tarde, escríbela otra vez.",wnet:"Red",wkey:"Clave",
 say:"¿Qué quieres que diga?",same:"Que diga lo mismo de los dos lados",tfront:"Lado del frente",tback:"Lado del dorso",ready:"Empieza con uno de estos",edit:"Después cambia las palabras que quieras.",
 title:"Título",line:"La línea de abajo",legend:"Leyenda al pie",legends:"O elige una leyenda",none:"Sin leyenda",
-logo:"¿Tienes un logo?",logonote:"Agrégalo si quieres. Se queda en tu dispositivo, nunca lo subimos.",addlogo:"Elige tu logo",changelogo:"Cambia tu logo",nologo:"Quítalo",logosize:"¿De qué tamaño?",plate:"Ponerlo sobre fondo blanco",logobad:"No pudimos abrir ese archivo. Prueba con un PNG, un JPG o un SVG.",
+logo:"¿Tienes un logo?",logonote:"Agrégalo si quieres, arriba de la tarjeta o dentro del QR. Se queda en tu dispositivo, nunca lo subimos.",logoat:"¿Dónde lo quieres?",logoats:{top:"Arriba",qr:"Dentro del QR"},logopale:"Tu logo es muy claro, y el centro del QR es blanco. Usa una versión más oscura, o ponlo arriba.",home:"Página del viaje",peek:"Volver a tu tarjeta",addlogo:"Elige tu logo",changelogo:"Cambia tu logo",nologo:"Quítalo",logosize:"¿De qué tamaño?",plate:"Ponerlo sobre fondo blanco",logobad:"No pudimos abrir ese archivo. Prueba con un PNG, un JPG o un SVG.",
 look:"¿Cómo quieres que se vea?",colors:"Colores",themes:{dusk:"Ocaso",night:"Noche",sea:"Mar",paper:"Blanco",own:"Tuyos"},owna:"Fondo",ownink:"Texto",pale:"Tu texto se lee mal sobre ese fondo. Prueba con uno más oscuro o más claro.",
 font:"Letra del título",fonts:{poster:"Afiche",modern:"Moderna",classic:"Clásica"},sparks:"¿Dónde quieres los destellos?",sparkles:{title:"Junto al título",qr:"Dentro del QR",off:"Sin destellos"},skyline:"Mostrar la silueta de la ciudad",
 size:"¿De qué tamaño es?",sizes:{s:"Chica",m:"Mediana",l:"Grande"},sizeline:(w,h,p)=>`${w} × ${h} mm cada lado, se imprime en ${p}`,or:" o ",paper:"¿Qué papel tienes?",papers:{a4:"A4",letter:"Carta",a3:"A3",tabloid:"Tabloide"},
@@ -386,6 +393,12 @@ function trim(c){
   if(x1<0)throw Error("empty");
   const o=newCanvas(x1-x0+1,y1-y0+1);o.getContext("2d").drawImage(c,-x0,-y0);return o;
 }
+// Is the logo so light that you can't see it on white?
+function pale(i){
+  const c=newCanvas(40,40),x=c.getContext("2d");x.drawImage(i,0,0,40,40);const d=x.getImageData(0,0,40,40).data;let sum=0,all=0;
+  for(let p=0;p<d.length;p+=4){const a=d[p+3]/255;all+=a;sum+=a*(.3*d[p]+.59*d[p+1]+.11*d[p+2])/255}
+  return all>0&&sum/all>.88;
+}
 const loadImage=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
 // 800 units are the whole skyline. It gets wider at both sides, never cut.
 async function skyline(t,wide,px){
@@ -423,18 +436,20 @@ function words(side){
   const x=S.sides[S.same?0:side],r=READY[x.lang],[title,line]=r.sets[x.set](place(S.city),detail("hotel"));
   return{title:x.title??title,line:x.line??line,legend:x.legend??(x.pick<0?"":r.legends[x.pick])};
 }
+// The middle of the QR has room for one thing: the logo or the sparkles.
+const logoIn=()=>!!S.logo&&S.logoAt==="qr",sparkAt=()=>S.sparks==="qr"&&logoIn()?"title":S.sparks,level=()=>logoIn()||S.sparks==="qr"?"Q":"M";
 // Where each thing goes on one side, in mm. The QR takes the room that is left, and it has priority over the skyline.
 function layout(c,side,z=1,most=false){ // most: the biggest QR that this side can take
 
   const{w,h}=SIZES[S.size],u=w/85,pad=6*u,inner=w-2*pad,t=words(side),L={u,w,h};
   const[face,weight,scale]=FONTS[S.font],titleFont=s=>`${weight} ${s}px "${face}", Georgia, serif`,body=s=>`500 ${s}px Figtree, system-ui, sans-serif`;
   let y=pad;
-  if(S.logo&&cache.logo){
+  if(S.logo&&cache.logo&&!logoIn()){
     const k=Math.min(S.logoSize*u/cache.logo.height,inner*.8/cache.logo.width);
     const lw=cache.logo.width*k,lh=cache.logo.height*k,p=S.plate?1.6*u:0;
     L.logo={x:(w-lw)/2,y:y+p,w:lw,h:lh,p};y+=lh+2*p+2.6*u;
   }
-  const star=S.sparks==="title"?1.05:0;
+  const star=sparkAt()==="title"?1.05:0;
   if(t.title.trim()){const big=9.4*u*scale*z,one=fit(c,t.title,titleFont,big,big*(L.logo?.6:.72),inner,1,star),f=one.ok?one:fit(c,t.title,titleFont,big,5*u,inner,2,star);L.title={...f,y,font:titleFont,star:star*f.size,lh:f.size*1.1};y+=f.lines.length*L.title.lh+1.4*u}
   else if(star){L.title={lines:[""],size:9*u,y,font:titleFont,star:9*u,lh:9*u};y+=10*u}
   if(t.line.trim()){const f=fit(c,t.line,body,4.3*u*Math.max(z,.84),3*u,inner,3);L.line={...f,y,font:body,lh:f.size*1.32};y+=f.lines.length*L.line.lh+1*u}
@@ -458,12 +473,18 @@ function layout(c,side,z=1,most=false){ // most: the biggest QR that this side c
 // The QR is always dark on white, whatever the colors are, so that phones read it.
 const qrInk=t=>lum(t.ink)<.05?t.ink:lum(t.stone)<.05?t.stone:"#22101a";
 let code=null;
-function readCode(){const a=address(),l=S.sparks==="qr"?"Q":"M";if(code?.key!==a+l){const m=qr(a,l);code={key:a+l,m,n:m.length};
-  // With sparkles inside, an odd square of about a fifth of the width stays empty in the middle.
-  code.gap=l==="Q"?Math.floor(code.n*.2/2)*2+1:0}return code}
+function readCode(){
+  const a=address(),l=level(),shape=logoIn()&&cache.logo?Math.min(2.4,Math.max(1/2.4,cache.logo.width/cache.logo.height)):1,key=[a,l,shape].join(" ");
+  if(code?.key!==key){
+    const m=qr(a,l),n=m.length,odd=v=>Math.floor(v/2)*2+1,side=l==="Q"?n*.205:0;
+    // An empty place in the middle, about 4% of the QR, in the shape of the logo. Level Q can lose much more than that.
+    code={key,m,n,gw:side&&odd(side*Math.sqrt(shape)),gh:side&&odd(side/Math.sqrt(shape))};
+  }
+  return code;
+}
 function modules(L){ // dark squares in mm: x, y, width, height. They overlap a hair, so no light line shows between them.
-  const{m,n,gap}=readCode(),k=L.qr.s/(n+8),lo=(n-gap)/2,hi=lo+gap,out=[];
-  const on=(x,y)=>m[y][x]&&!(gap&&x>=lo&&x<hi&&y>=lo&&y<hi);
+  const{m,n,gw,gh}=readCode(),k=L.qr.s/(n+8),out=[];
+  const on=(x,y)=>m[y][x]&&!(gw&&Math.abs(x-(n-1)/2)<gw/2&&Math.abs(y-(n-1)/2)<gh/2);
   for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(on(x,y)){let r=1;while(x+r<n&&on(x+r,y))r++;out.push([L.qr.x+(4+x)*k,L.qr.y+(4+y)*k,(r+.04)*k,1.04*k]);x+=r}
   return out;
 }
@@ -496,7 +517,9 @@ async function drawFace(c,side,px,bleed=0){
   if(L.line){c.fillStyle=t.ink;c.font=L.line.font(L.line.size);L.line.lines.forEach((l,i)=>c.fillText(l,w/2,L.line.y+L.line.lh*(i+.78)))}
   const q=L.qr;c.fillStyle="#ffffff";c.beginPath();c.roundRect(q.x,q.y,q.s,q.s,q.s*.05);c.fill();
   c.fillStyle=qrInk(t);for(const[x,y,a,b]of modules(L))c.fillRect(x,y,a,b);
-  const gap=readCode().gap;if(gap){const s=q.s/(code.n+8)*(gap-1);sparkles(c,q.x+(q.s-s)/2,q.y+(q.s-s)/2,s,lum(t.spark)<.3?t.spark:qrInk(t))}
+  const{gw,gh,n}=readCode(),k=q.s/(n+8);
+  if(gw&&logoIn()){if(logo){const z=Math.min((gw-1)*k/logo.width,(gh-1)*k/logo.height);c.drawImage(logo,q.x+(q.s-logo.width*z)/2,q.y+(q.s-logo.height*z)/2,logo.width*z,logo.height*z)}}
+  else if(gw){const s=k*(gw-1);sparkles(c,q.x+(q.s-s)/2,q.y+(q.s-s)/2,s,lum(t.spark)<.3?t.spark:qrInk(t))}
   c.restore();return L;
 }
 // The flat strip: tab, back upside down, front, base. Returns the layouts with their place on the strip.
@@ -680,14 +703,14 @@ async function save(name,blob){
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("card."+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("card."+k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem("card."+k)}catch{}}};
 const known=l=>Object.hasOwn(T,l);
 let lang=[store.get("lang",""),...(navigator.languages??[]).map(l=>l.split("-")[0].toLowerCase()),"en"].find(known),tab=0;
-const fresh=()=>({city:"",area:"",hotel:{},net:"",key:"",same:false,sides:[lang,lang==="en"?"es":"en"].map(l=>({lang:l,set:0,pick:0})),logo:"",logoSize:11,plate:false,theme:"dusk",ownA:"#1f4d3a",ownInk:"#fff6df",font:"poster",sparks:"title",sky:true,size:"m",paper:"a4",table:"light"});
+const fresh=()=>({city:"",area:"",hotel:{},net:"",key:"",same:false,sides:[lang,lang==="en"?"es":"en"].map(l=>({lang:l,set:0,pick:0})),logo:"",logoAt:"top",logoSize:11,plate:false,theme:"dusk",ownA:"#1f4d3a",ownInk:"#fff6df",font:"poster",sparks:"title",sky:true,size:"m",paper:"a4",table:"light"});
 // Saved choices can be old or changed by hand, so each one is checked.
 function clean(o){
   const d=fresh(),is=(k,list)=>list.includes(o?.[k])?o[k]:d[k],str=(v,n)=>typeof v==="string"?v.slice(0,n):undefined,hex=k=>/^#[0-9a-f]{6}$/i.test(o?.[k])?o[k]:d[k];
   const size=is("size",Object.keys(SIZES));
   return{city:str(o?.city,40)??"",area:str(o?.area,40)??"",hotel:Object.fromEntries(FIELDS.map(k=>[k,str(o?.hotel?.[k],LIMITS[k]??300)??""])),net:str(o?.net,32)??"",key:"",same:!!o?.same,
     sides:d.sides.map((s,i)=>{const x=o?.sides?.[i];return{lang:known(x?.lang)?x.lang:s.lang,set:[0,1,2,3,4].includes(x?.set)?x.set:0,pick:[-1,0,1,2].includes(x?.pick)?x.pick:0,title:str(x?.title,60),line:str(x?.line,130),legend:str(x?.legend,90)}}),
-    logo:/^data:image\/png;base64,/.test(o?.logo)?o.logo:"",logoSize:Math.min(20,Math.max(6,+o?.logoSize||11)),plate:!!o?.plate,theme:is("theme",[...Object.keys(THEMES),"own"]),ownA:hex("ownA"),ownInk:hex("ownInk"),
+    logo:/^data:image\/png;base64,/.test(o?.logo)?o.logo:"",logoAt:is("logoAt",["top","qr"]),logoSize:Math.min(20,Math.max(6,+o?.logoSize||11)),plate:!!o?.plate,theme:is("theme",[...Object.keys(THEMES),"own"]),ownA:hex("ownA"),ownInk:hex("ownInk"),
     font:is("font",Object.keys(FONTS)),sparks:is("sparks",["title","qr","off"]),sky:o?.sky??true?true:false,size,paper:SIZES[size].papers.includes(o?.paper)?o.paper:SIZES[size].papers[0],table:is("table",Object.keys(TABLES))};
 }
 let S=clean(store.get("design",null));
@@ -710,18 +733,24 @@ async function drawSheet(){
   x.strokeStyle="rgba(255,255,255,.9)";x.lineWidth=.5;x.setLineDash([2,1.5]);for(const y of[tab+h,tab+2*h]){x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke()}
   c.width=o.width;c.height=o.height;c.getContext("2d").drawImage(o,0,0);
 }
+async function drawPeek(){
+  const{w,h}=SIZES[S.size],c=$("peek").firstElementChild,o=newCanvas(w*2.4,h*2.4),x=o.getContext("2d");x.scale(o.width/w,o.height/h);
+  await drawFace(x,S.same?0:tab,o.width);c.width=o.width;c.height=o.height;c.getContext("2d").drawImage(o,0,0);
+}
 let fine=0;
 async function redraw(){ // after any change of the design
   const me=++job;store.set("design",{...S,key:""}); // the Wi-Fi password is never saved
-  if(S.logo!==cache.src){cache.src=S.logo;cache.logo=S.logo?await loadImage(S.logo).catch(()=>null):null}
+  if(S.logo!==cache.src){cache.src=S.logo;cache.logo=S.logo?await loadImage(S.logo).catch(()=>null):null;cache.pale=cache.logo&&pale(cache.logo)}
+  $("logopale").textContent=logoIn()&&cache.pale?T[lang].logopale:"";
   const L=layout(newCanvas(1,1).getContext("2d"),S.same?0:tab);
   const both=[0,1].map(i=>layout(newCanvas(1,1).getContext("2d"),i).qr.s),least=Math.min(...both),n=readCode().n;
   $("qrsize").textContent=T[lang].qrsize(Math.round(L.qr.s*n/(n+8)));
   $("qrwarn").textContent=least*n/(n+8)<24||least/(n+8)<SQUARE?T[lang].qrsmall:"";
   // How much of the QR is used, for the side with less room
-  const top=Math.min(...[0,1].map(i=>layout(newCanvas(1,1).getContext("2d"),i,1,true).qr.s)),cap=holds(Math.floor(top/SQUARE)-8,S.sparks==="qr"?"Q":"M"),used=new TextEncoder().encode(address()).length;
+  const top=Math.min(...[0,1].map(i=>layout(newCanvas(1,1).getContext("2d"),i,1,true).qr.s)),cap=holds(Math.floor(top/SQUARE)-8,level()),used=new TextEncoder().encode(address()).length;
   $("room").textContent=used>cap?"":T[lang].room(Math.round(used/cap*100));$("bar").style.width=Math.min(100,used/cap*100)+"%";$("bar").closest(".meter").classList.toggle("over",used>cap);$("full").textContent=used>cap?T[lang].full(used-cap):"";
   const t=theme();$("pale").textContent=S.theme==="own"&&Math.min(contrast(t.ink,t.a),contrast(t.ink,t.b))<4.5?T[lang].pale:"";
+  drawPeek();
   if(sheetOn)await drawSheet();
   if(G){const up=await paint(1024);if(me!==job)return;up();look();
     clearTimeout(fine);fine=setTimeout(async()=>{const up=await paint(2048);if(me===job){up();look(36)}},350)}
@@ -761,7 +790,8 @@ function panel(){ // puts the choices on the page
   choose("legends",[...r.legends.map((l,i)=>[i,l]),[-1,t.none]],side.legend===undefined?side.pick:-2,i=>{side.pick=i;delete side.legend});
   choose("tables",Object.entries(t.tables),S.table,k=>S.table=k);
   choose("fonts",Object.entries(t.fonts),S.font,k=>S.font=k,(b,k,l)=>{b.textContent=l;b.style.fontFamily=`"${FONTS[k][0]}",serif`;b.style.fontWeight=FONTS[k][1]});
-  choose("sparks",Object.entries(t.sparkles),S.sparks,k=>S.sparks=k);
+  choose("logoats",Object.entries(t.logoats),S.logoAt,k=>S.logoAt=k);$("logotop").hidden=logoIn();
+  choose("sparks",Object.entries(t.sparkles).filter(([k])=>k!=="qr"||!logoIn()),sparkAt(),k=>S.sparks=k);
   choose("themes",Object.entries(t.themes),S.theme,k=>S.theme=k,(b,k,l)=>{const i=document.createElement("i"),c=THEMES[k]??{a:S.ownA,b:S.ownA,stone:S.ownInk};i.style.background=`linear-gradient(${c.a},${c.b} 74%,${c.stone} 74%)`;b.append(i,l)});
   choose("sizes",Object.entries(t.sizes),S.size,k=>{S.size=k;if(!SIZES[k].papers.includes(S.paper))S.paper=SIZES[k].papers[0]},(b,k,l)=>{const m=document.createElement("small"),s=SIZES[k];m.textContent=t.sizeline(s.w,s.h,s.papers.map(p=>t.papers[p]).join(t.or));b.append(l,m)});
   choose("papers",SIZES[S.size].papers.map(p=>[p,t.papers[p]]),S.paper,k=>S.paper=k);
@@ -823,6 +853,8 @@ if(gl){try{startGL()}catch(e){console.error(e);G=null}}
 if(!G){sheetOn=true;$("nogl").hidden=false;$("see").hidden=true;$("png3d").hidden=true;for(const s in SPOTS)$("v-"+s).hidden=true}
 $("gl").addEventListener("webglcontextlost",e=>e.preventDefault());
 $("gl").addEventListener("webglcontextrestored",()=>{startGL();redraw()});
+$("peek").onclick=()=>{document.querySelector(".stage").scrollIntoView({behavior:still?"auto":"smooth"});$(sheetOn?"v-sheet":"gl").focus({preventScroll:true})};
+if(globalThis.IntersectionObserver)new IntersectionObserver(([e])=>$("peek").hidden=e.isIntersecting||e.boundingClientRect.top>0).observe(document.querySelector(".stage"));
 addEventListener("resize",()=>look());
 setSheet(sheetOn);press(sheetOn?"v-sheet":"v-front");panel();
 // Text on a canvas needs its fonts first. If they don't come, the card uses the phone's own.
