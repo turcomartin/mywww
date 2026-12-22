@@ -57,7 +57,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px;font-wei
 .tabs button{min-height:50px}
 .recs{display:grid;gap:10px}.recs legend{margin-bottom:0}.recs .f{position:relative}.recs .n{position:absolute;z-index:1;inset:12px auto auto 14px;width:24px;height:24px;border-radius:50%;background:var(--wine);color:var(--onwine);font-size:14px;line-height:24px;text-align:center}.recs .f:not(.sub) input{margin:0;padding-inline-start:48px}.recs .sub{padding-inline-start:48px}.recs .sub+.warn{padding-inline-start:48px}
 .f.sub span{font-size:14px}.f.sub input{min-height:44px;padding-block:8px;font-size:16px}
-.extra summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}.extra[open]{display:grid;gap:14px}.extra .f+.f{margin-top:14px}
+.extra summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}.extra[open]{display:grid;gap:14px}.extra .f~.f{margin-top:14px}.extra .warn{margin-top:8px}.extra .warn:empty{margin:0}
 .meter p{font-weight:600}.meter i{display:block;height:10px;margin-top:8px;border-radius:5px;background:var(--line);overflow:hidden}.meter b{display:block;height:100%;background:var(--wine)}.meter.over b{background:var(--warn)}
 .link{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;text-decoration:none}
 label.check{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:500;cursor:pointer}
@@ -115,9 +115,9 @@ h1{font-size:44px}
 </section>
 
 <section><h2 data-t="where"></h2>
-<label class="f" for="h-hotel"><b data-t="h_hotel"></b> <span data-t="optional"></span><input type="text" id="h-hotel" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false"></label>
-<label class="f" for="city"><b data-t="city"></b><input type="text" id="city" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false"></label>
-<label class="f" for="area"><b data-t="area"></b> <span data-t="optional"></span><input type="text" id="area" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false"></label>
+<label class="f" for="h-hotel"><b data-t="h_hotel"></b> <span data-t="optional"></span><input type="text" id="h-hotel" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="e-hotel"></label><p class="warn" id="e-hotel" role="status"></p>
+<label class="f" for="city"><b data-t="city"></b><input type="text" id="city" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="e-city"></label><p class="warn" id="e-city" role="status"></p>
+<label class="f" for="area"><b data-t="area"></b> <span data-t="optional"></span><input type="text" id="area" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="e-area"></label><p class="warn" id="e-area" role="status"></p>
 <p class="note" data-t="nocity"></p>
 </section>
 
@@ -125,24 +125,24 @@ h1{font-size:44px}
 <p class="note" data-t="knownote"></p>
 <label class="f" for="h-web"><b data-t="h_web"></b><input type="url" id="h-web" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="e-web"></label><p class="warn" id="e-web" role="status"></p>
 <label class="f" for="h-map"><b data-t="h_map"></b><input type="url" id="h-map" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="e-map"></label><p class="warn" id="e-map" role="status"></p>
-<label class="f" for="h-food"><b data-t="h_food"></b><input type="text" id="h-food" maxlength="40" autocomplete="off"></label>
-<label class="f" for="h-out"><b data-t="h_out"></b><input type="text" id="h-out" maxlength="50" autocomplete="off"></label>
-<label class="f" for="h-desk"><b data-t="h_desk"></b><input type="text" id="h-desk" maxlength="50" autocomplete="off"></label>
+<label class="f" for="h-food"><b data-t="h_food"></b><input type="text" id="h-food" maxlength="40" autocomplete="off" aria-describedby="e-food"></label><p class="warn" id="e-food" role="status"></p>
+<label class="f" for="h-out"><b data-t="h_out"></b><input type="text" id="h-out" maxlength="50" autocomplete="off" aria-describedby="e-out"></label><p class="warn" id="e-out" role="status"></p>
+<label class="f" for="h-desk"><b data-t="h_desk"></b><input type="text" id="h-desk" maxlength="50" autocomplete="off" aria-describedby="e-desk"></label><p class="warn" id="e-desk" role="status"></p>
 <fieldset class="recs"><legend data-t="recs"></legend>
-<label class="f" for="h-r1"><b class="n">1</b><input type="text" id="h-r1" maxlength="60" autocomplete="off"></label>
+<label class="f" for="h-r1"><b class="n">1</b><input type="text" id="h-r1" maxlength="60" autocomplete="off" aria-describedby="e-r1"></label><p class="warn" id="e-r1" role="status"></p>
 <label class="f sub" for="h-l1"><span data-t="linkto"></span><input type="url" id="h-l1" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="e-l1"></label><p class="warn" id="e-l1" role="status"></p>
-<label class="f" for="h-r2"><b class="n">2</b><input type="text" id="h-r2" maxlength="60" autocomplete="off"></label>
+<label class="f" for="h-r2"><b class="n">2</b><input type="text" id="h-r2" maxlength="60" autocomplete="off" aria-describedby="e-r2"></label><p class="warn" id="e-r2" role="status"></p>
 <label class="f sub" for="h-l2"><span data-t="linkto"></span><input type="url" id="h-l2" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="e-l2"></label><p class="warn" id="e-l2" role="status"></p>
-<label class="f" for="h-r3"><b class="n">3</b><input type="text" id="h-r3" maxlength="60" autocomplete="off"></label>
+<label class="f" for="h-r3"><b class="n">3</b><input type="text" id="h-r3" maxlength="60" autocomplete="off" aria-describedby="e-r3"></label><p class="warn" id="e-r3" role="status"></p>
 <label class="f sub" for="h-l3"><span data-t="linkto"></span><input type="url" id="h-l3" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="e-l3"></label><p class="warn" id="e-l3" role="status"></p>
 </fieldset>
-<label class="f" for="h-more"><b data-t="h_more"></b><input type="text" id="h-more" maxlength="80" autocomplete="off"></label>
+<label class="f" for="h-more"><b data-t="h_more"></b><input type="text" id="h-more" maxlength="80" autocomplete="off" aria-describedby="e-more"></label><p class="warn" id="e-more" role="status"></p>
 <label class="f" for="h-site"><b data-t="h_site"></b><input type="url" id="h-site" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="e-site"></label><p class="warn" id="e-site" role="status"></p>
-<label class="f" for="h-about"><b data-t="h_about"></b><input type="text" id="h-about" maxlength="40" autocomplete="off"></label>
+<label class="f" for="h-about"><b data-t="h_about"></b><input type="text" id="h-about" maxlength="40" autocomplete="off" aria-describedby="e-about"></label><p class="warn" id="e-about" role="status"></p>
 <details class="extra"><summary data-t="extra"></summary>
-<label class="f" for="h-hi"><b data-t="h_hi"></b><input type="text" id="h-hi" maxlength="80" autocomplete="off"></label>
-<label class="f" for="h-quiet"><b data-t="h_quiet"></b><input type="text" id="h-quiet" maxlength="30" autocomplete="off"></label>
-<label class="f" for="h-rules"><b data-t="h_rules"></b><textarea id="h-rules" rows="2" maxlength="80"></textarea></label>
+<label class="f" for="h-hi"><b data-t="h_hi"></b><input type="text" id="h-hi" maxlength="80" autocomplete="off" aria-describedby="e-hi"></label><p class="warn" id="e-hi" role="status"></p>
+<label class="f" for="h-quiet"><b data-t="h_quiet"></b><input type="text" id="h-quiet" maxlength="30" autocomplete="off" aria-describedby="e-quiet"></label><p class="warn" id="e-quiet" role="status"></p>
+<label class="f" for="h-rules"><b data-t="h_rules"></b><textarea id="h-rules" rows="2" maxlength="80" aria-describedby="e-rules"></textarea></label><p class="warn" id="e-rules" role="status"></p>
 </details>
 <div class="meter"><p id="room" role="status"></p><i><b id="bar"></b></i></div><p class="warn" id="full" role="status"></p>
 <p class="note" data-t="reprint"></p>
@@ -211,9 +211,9 @@ h_hotel:"What’s your hotel called?",know:"What should your guests know?",known
 h_web:"Your website",h_map:"Your Google Maps link",h_food:"Breakfast: when and where?",h_out:"Check-out: what time, and can they stay longer?",h_desk:"How do they reach you?",recs:"What does your team recommend?",linkto:"Its link, if it has one",h_more:"What can they book with you?",h_site:"One more site they’ll like",h_about:"What’s on that site?",
 extra:"More, if you have room",h_hi:"How do you greet them?",h_quiet:"Quiet hours",h_rules:"House rules",
 hints:{hotel:"Casa Luma, for example",web:"casaluma.com",map:"maps.app.goo.gl/…",food:"7:00-10:30, garden room",out:"11 AM, ask us for later",desk:"Dial 0, day and night",r1:"The sunset from the hill",r2:"The Sunday market",r3:"The bakery on the corner",l1:"",l2:"",l3:"",more:"Airport transfer, bikes, picnic",site:"yourcity.com/events",about:"What’s on in the city",hi:"Make yourself at home!",quiet:"11 PM to 7 AM",rules:"No smoking inside"},
-badlink:"That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.",badmap:"That’s not a Google Maps link. Open your hotel in Google Maps, tap Share, and copy the link.",longlink:"That link is too long for the QR. Look for a shorter one. In Google Maps, tap Share to get it.",
+badlink:"That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.",badmap:"That’s not a Google Maps link. Open your hotel in Google Maps, tap Share, and copy the link.",lost:v=>v?`Some of that can’t go in the QR. Your guests will see: ${v}`:"That can’t go in the QR. Use plain words, and put web addresses in the link fields.",longlink:"That link is too long for the QR. Look for a shorter one. In Google Maps, tap Share to get it.",
 room:n=>`You’ve used ${n}% of the room in this QR.`,full:n=>`That’s about ${n} letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card.`,reprint:"All of this lives inside the QR. If you change something later, print a new card. Anyone can scan it, so leave out passwords and anything private.",try:"See what your guests see",
-wifi:"Do you want the Wi-Fi on the card?",wifinote:"We only print it on the card. It never goes in the QR, to the AI, or to us. We don’t save the password either, so type it again if you come back later.",wnet:"Network",wkey:"Password",
+wifi:"Do you want the Wi-⁠Fi on the card?",wifinote:"We only print it on the card. It never goes in the QR, to the AI, or to us. We don’t save the password either, so type it again if you come back later.",wnet:"Network",wkey:"Password",
 say:"What should it say?",same:"Say the same on both sides",tfront:"Front side",tback:"Back side",ready:"Start from one of these",edit:"Then change any word you like.",
 title:"Title",line:"The line under it",legend:"Legend at the bottom",legends:"Or pick a legend",none:"No legend",
 logo:"Do you have a logo?",logonote:"Add it if you want, at the top of the card or inside the QR. It stays on your device, we never upload it.",logoat:"Where do you want it?",logoats:{top:"At the top",qr:"Inside the QR"},logopale:"Your logo is very light, and the middle of the QR is white. Use a darker version, or put it at the top.",home:"Trip page",peek:"Go back to your card",addlogo:"Choose your logo",changelogo:"Change your logo",nologo:"Take it off",logosize:"How big?",plate:"Put it on a white background",logobad:"We couldn’t open that file. Try a PNG, a JPG or an SVG.",
@@ -235,9 +235,9 @@ h_hotel:"¿Cómo se llama tu hotel?",know:"¿Qué quieres contarles a tus huésp
 h_web:"Tu sitio web",h_map:"Tu enlace de Google Maps",h_food:"Desayuno: ¿cuándo y dónde?",h_out:"Check-out: ¿a qué hora, y pueden quedarse más?",h_desk:"¿Cómo te contactan?",recs:"¿Qué recomienda tu equipo?",linkto:"Su enlace, si tiene",h_more:"¿Qué pueden reservar contigo?",h_site:"Otro sitio que les va a gustar",h_about:"¿Qué hay en ese sitio?",
 extra:"Más, si te queda lugar",h_hi:"¿Cómo los saludas?",h_quiet:"Horas de silencio",h_rules:"Reglas de la casa",
 hints:{hotel:"Por ejemplo, Casa Luma",web:"casaluma.com",map:"maps.app.goo.gl/…",food:"7:00-10:30, en el jardín",out:"11:00, consúltanos por más tarde",desk:"Marca 0, a toda hora",r1:"El atardecer desde la colina",r2:"La feria del domingo",r3:"La panadería de la esquina",l1:"",l2:"",l3:"",more:"Traslado al aeropuerto, bicis, picnic",site:"tuciudad.com/agenda",about:"Qué hay en la ciudad",hi:"¡Estás en tu casa!",quiet:"23:00 a 7:00",rules:"No fumar adentro"},
-badlink:"Eso no parece una dirección web que podamos usar. Tiene que empezar con https, como https://casaluma.com.",badmap:"Ese no es un enlace de Google Maps. Abre tu hotel en Google Maps, toca Compartir y copia el enlace.",longlink:"Ese enlace es muy largo para el QR. Busca uno más corto. En Google Maps, toca Compartir para obtenerlo.",
+badlink:"Eso no parece una dirección web que podamos usar. Tiene que empezar con https, como https://casaluma.com.",badmap:"Ese no es un enlace de Google Maps. Abre tu hotel en Google Maps, toca Compartir y copia el enlace.",lost:v=>v?`Una parte de eso no puede ir en el QR. Tus huéspedes van a ver: ${v}`:"Eso no puede ir en el QR. Usa palabras simples, y pon las direcciones web en los campos de enlaces.",longlink:"Ese enlace es muy largo para el QR. Busca uno más corto. En Google Maps, toca Compartir para obtenerlo.",
 room:n=>`Usaste el ${n}% del lugar en este QR.`,full:n=>`Son unas ${n} letras de más para esta tarjeta, y algunos teléfonos quizá no la lean. Acorta algo, quita el logo o elige una más grande.`,reprint:"Todo esto vive dentro del QR. Si después cambias algo, imprime una tarjeta nueva. Cualquiera puede escanearla, así que no pongas claves ni nada privado.",try:"Mira lo que ven tus huéspedes",
-wifi:"¿Quieres el Wi-Fi en la tarjeta?",wifinote:"Solo lo imprimimos en la tarjeta. Nunca va en el QR, ni a la IA, ni a nosotros. Tampoco guardamos la clave: si vuelves más tarde, escríbela otra vez.",wnet:"Red",wkey:"Clave",
+wifi:"¿Quieres el Wi-⁠Fi en la tarjeta?",wifinote:"Solo lo imprimimos en la tarjeta. Nunca va en el QR, ni a la IA, ni a nosotros. Tampoco guardamos la clave: si vuelves más tarde, escríbela otra vez.",wnet:"Red",wkey:"Clave",
 say:"¿Qué quieres que diga?",same:"Que diga lo mismo de los dos lados",tfront:"Lado del frente",tback:"Lado del dorso",ready:"Empieza con uno de estos",edit:"Después cambia las palabras que quieras.",
 title:"Título",line:"La línea de abajo",legend:"Leyenda al pie",legends:"O elige una leyenda",none:"Sin leyenda",
 logo:"¿Tienes un logo?",logonote:"Agrégalo si quieres, arriba de la tarjeta o dentro del QR. Se queda en tu dispositivo, nunca lo subimos.",logoat:"¿Dónde lo quieres?",logoats:{top:"Arriba",qr:"Dentro del QR"},logopale:"Tu logo es muy claro, y el centro del QR es blanco. Usa una versión más oscura, o ponlo arriba.",home:"Página del viaje",peek:"Volver a tu tarjeta",addlogo:"Elige tu logo",changelogo:"Cambia tu logo",nologo:"Quítalo",logosize:"¿De qué tamaño?",plate:"Ponerlo sobre fondo blanco",logobad:"No pudimos abrir ese archivo. Prueba con un PNG, un JPG o un SVG.",
@@ -289,7 +289,10 @@ function theme(){
 const place=s=>[...String(s??"").normalize("NFC").replace(/[^\p{L}\p{M}\p{N} .,'’()\/-]/gu," ").replace(/\s+/g," ").trim()].slice(0,40).join("").trim();
 // What a hotel can put in the QR. These limits and checks are the same as on the guest page: keep them equal.
 const LIMITS={hotel:40,food:40,out:50,desk:50,r1:60,r2:60,r3:60,more:80,about:40,hi:80,quiet:30,rules:80},LINKS=["web","map","l1","l2","l3","site"],LONGEST=120;
-const fact=(s,n)=>[...String(s??"").normalize("NFC").replace(/[^\p{L}\p{M}\p{N} .,;:!?¿¡'’()\/&%+€$£-]/gu," ").replace(/\S*(:\/\/|www\.|\.\p{L}{2,})\S*/giu," ").replace(/\s+/g," ").trim()].slice(0,n).join("").trim();
+// An email address can stay, a web address in a text goes away. Double quotes become single ones.
+const MAIL=/^[('’]?(?!www\.)[a-z0-9][a-z0-9._+-]*@([a-z0-9-]+\.)+[a-z]{2,}[.,;:!?)'’]*$/i;
+const plain=s=>String(s??"").normalize("NFC").replace(/["“”„«»]/g,"'").replace(/\s+/g," ").trim();
+const fact=(s,n)=>[...plain(s).replace(/[^\p{L}\p{M}\p{N} .,;:!?¿¡'’()\/&%+€$£°@#_–—-]/gu," ").replace(/\S+/g,w=>MAIL.test(w)?w:/@|:\/\/|www\.|\.\p{L}{2,}/iu.test(w)?" ":w.replace(/_|#(?!\d)/g," ")).replace(/\s+/g," ").trim()].slice(0,n).join("").trim();
 // A link must be a normal https address of a named site. "map" must be Google Maps. Anything else goes away.
 function link(s,k){
   s=String(s??"").trim();if(!s||s.length>LONGEST||/[\s\\<>"'`{}|^“”]/.test(s))return"";
@@ -304,7 +307,7 @@ const FIELDS=[...Object.keys(LIMITS),...LINKS];
 const detail=k=>LINKS.includes(k)?link(S.hotel[k],k):fact(S.hotel[k],LIMITS[k]);
 // The guest page adds "https://" by itself, and characters that need no code stay as they are. That keeps the QR small.
 const short=u=>u.slice(8).replace(/^([^\/?#]+)\/$/,"$1");
-const enc=v=>encodeURIComponent(v).replace(/%(2C|3A|2F|3B|3F|24)/g,x=>decodeURIComponent(x)).replace(/%20/g,"+");
+const enc=v=>encodeURIComponent(v).replace(/%(2C|3A|2F|3B|3F|24|40)/g,x=>decodeURIComponent(x)).replace(/%20/g,"+");
 function address(){
   const p=[],add=(k,v)=>{if(v)p.push(k+"="+enc(v))},h=detail("hotel");
   add("hotel",h);add("city",place(S.city));add("area",place(S.area));
@@ -783,6 +786,9 @@ function panel(){ // puts the choices on the page
   const put=(id,v)=>{if($(id).value!==v)$(id).value=v};
   for(const k of FIELDS){put("h-"+k,S.hotel[k]??"");$("h-"+k).placeholder=t.hints[k]}
   for(const k of LINKS){const v=(S.hotel[k]??"").trim();$("e-"+k).textContent=!v||detail(k)?"":v.length>LONGEST?t.longlink:k==="map"&&link(v)?t.badmap:t.badlink}
+  // Text that can't go in the QR never goes away in silence
+  for(const k in LIMITS){const v=detail(k);$("e-"+k).textContent=v===plain(S.hotel[k])?"":t.lost(v)}
+  for(const k of["city","area"]){const v=place(S[k]);$("e-"+k).textContent=v===plain(S[k])?"":t.lost(v)}
   put("w-net",S.net);put("w-key",S.key);$("details").hidden=!detail("hotel");$("try").href=address();
   put("city",S.city);put("area",S.area);put("title",w.title);put("line",w.line);put("legend",w.legend);put("own-a",S.ownA);put("own-ink",S.ownInk);put("logosize",String(S.logoSize));
   $("same").checked=S.same;$("sky").checked=S.sky;$("plate").checked=S.plate;
