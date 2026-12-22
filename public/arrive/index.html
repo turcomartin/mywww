@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arrive ready</title>
+<meta name="description" content="Pick what you want to know about a city. Your own AI app writes the arrival guide.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--sky1:light-dark(#f59c86,#260b22);--sky2:light-dark(#fde0bd,#8a3349);
+--stone:light-dark(#6a1a33,#16060f);--stone2:light-dark(#8a2a45,#2a0d1c);--lit:light-dark(#ffd98a,#ffd06a);
+--water:light-dark(#c8596a,#3a1229);--glint:light-dark(#f7b39b,#9c4557);
+--bg:light-dark(#fffaf5,#1c0a17);--ink:light-dark(#3d0d1f,#fbe6d8);--soft:light-dark(#7b4a57,#cfa5a3);
+--line:light-dark(#e7c9bd,#53263a);--card:light-dark(#ffffff,#2a1021);
+--wine:light-dark(#6a1a33,#f7b39b);--onwine:light-dark(#ffffff,#2a0d1c);--tram:#ffc62e;--ontram:#3d0d1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Federo,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,10vw,60px);overflow-wrap:anywhere}h2{font-size:25px}
+header{background:linear-gradient(var(--sky1),var(--sky2));padding-top:18px;text-align:center}
+header>div{padding:0 20px;max-width:640px;margin:auto}
+header p{margin:10px auto 0;max-width:34ch;font-weight:500}
+header svg{display:block;width:100%;height:clamp(210px,42vw,400px);margin-top:4px}
+.lang{display:flex;justify-content:flex-end;gap:6px;margin-bottom:14px}
+.lang button{min-width:48px;padding:0 10px;border-color:transparent;background:transparent;color:var(--ink)}
+.lang button[aria-pressed=true]{border-color:currentColor}
+main{max-width:640px;margin:auto;padding:28px 20px 40px}
+section+section{margin-top:32px}
+button,.app{font:600 16px/1.25 Figtree,system-ui,sans-serif;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+:focus-visible{outline:3px solid var(--tram);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.place{display:grid;gap:14px}
+label.f{display:block;font-weight:600}label.f span{font-weight:400;color:var(--soft)}
+label.f input{display:block;width:100%;height:50px;margin-top:6px;padding:0 14px;border-radius:12px;border:1.5px solid var(--soft);background:var(--card);color:var(--ink);font:500 17px Figtree,system-ui,sans-serif}
+#qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+#qs button{min-height:68px;padding:10px 12px 10px 14px;text-align:start;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#qs button::after{content:"";flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--soft)}
+#qs button[aria-pressed=true]::after{content:"✓";border-color:var(--tram);background:var(--tram);color:var(--ontram);font-size:15px;line-height:18px;text-align:center}
+#qs button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--onwine)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top button{padding:0 16px;flex:none}
+#msg{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0;padding:16px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);user-select:all;-webkit-user-select:all}
+.apps{display:grid;gap:10px;margin-top:14px}
+.app{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:8px 18px;text-decoration:none;background:var(--tram);border-color:var(--tram);color:var(--ontram);font-size:18px}
+button.app{width:100%;background:var(--card);border-color:var(--line);color:var(--ink)}
+.app small{font-size:14px;font-weight:500;text-align:end}
+.note{color:var(--soft);font-size:15px;margin:12px 0 0}
+#said{min-height:1.5em;font-weight:600;margin:10px 0 0}
+details{margin-top:36px;border-top:1.5px solid var(--line);padding-top:6px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+summary::after{content:"+";margin-inline-start:auto;font-size:22px}details[open] summary::after{content:"–"}
+table{width:100%;border-collapse:collapse;margin:10px 0 14px}
+th{font-weight:600;font-size:14px;text-align:center;padding:6px 2px}tbody th{text-align:start;font-weight:500;font-size:15px}
+td{text-align:center;padding:0}tr+tr,tbody tr{border-top:1px solid var(--line)}
+td label{display:grid;place-items:center;min-height:46px;cursor:pointer}
+td input{width:24px;height:24px;accent-color:light-dark(#6a1a33,#f7b39b)}
+details button,.alt{padding:0 16px}
+.alt{display:inline-flex;align-items:center;min-height:44px;padding:0;color:var(--wine);font-weight:600}
+ul{padding-inline-start:20px;margin:8px 0}li+li{margin-top:6px}h3{font-size:16px;margin:22px 0 0}
+#qr{width:200px;padding:14px;background:#fff;border-radius:12px;margin:12px 0}#qr svg{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<header>
+<div>
+<div class="lang" role="group" aria-label="Language / Idioma"><button id="en" lang="en" aria-label="English">EN</button><button id="es" lang="es" aria-label="Español">ES</button></div>
+<h1 id="title"></h1>
+<p data-t="sub"></p>
+</div>
+<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A city by a river at dusk, with a yellow tram on a stone bridge">
+<circle cx="560" cy="110" r="34" style="fill:var(--lit);opacity:.75"/>
+<path style="fill:var(--glint);opacity:.55" d="M0 262c90-46 150-30 240-52s180-6 270 4 190-16 290 26v90H0z"/>
+<path style="fill:var(--stone2)" d="M40 300V214l28-24 28 24v-30h52v26l24-20 24 20v90zM214 300v-84h44v-22h48v106zM446 300V190h20v-16h40v16h20v110zM560 300v-78l30-26 30 26v78zM640 300v-96h36v-18h44v114zM730 300v-70l26-22 26 22v70z"/>
+<path style="fill:var(--stone)" d="M300 300V176l6-4 14-84 14 84 6 4v124zM334 300v-60l33-26 33 26v60zM0 300v-60h40v60zM110 300v-62h70v62zM262 300v-50h40v50z"/>
+<path style="fill:var(--stone)" d="M404 300v-66c0-34 18-50 34-55l1-14 3-26 3 26 1 14c16 5 34 21 34 55v66zM526 300v-54h48v54zM610 300v-62h44v62zM690 300v-56h52v56zM774 300v-46h26v46z"/>
+<path style="fill:none;stroke:var(--stone2);stroke-width:3" d="M424 232c0-26 8-42 17-50M460 232c0-26-8-42-17-50"/>
+<g style="stroke:var(--lit);stroke-width:9;stroke-dasharray:6 9"><path d="M10 262h21M118 258h51M118 276h51M346 262h36M410 252h66M534 264h36M618 260h36M698 264h36"/><path style="stroke-width:7" d="M56 226h21M106 202h36M224 232h21M268 210h21M486 204h36M574 238h36M650 222h66"/></g>
+<circle cx="320" cy="196" r="8" style="fill:var(--lit)"/>
+<path style="fill:var(--water)" d="M0 296h800v104H0z"/>
+<path style="stroke:var(--glint);stroke-width:3;stroke-linecap:round" d="M60 384h70M210 390h90M352 380h60M500 388h110M690 382h60"/>
+<path style="fill:var(--stone);fill-rule:evenodd" d="M0 300h800v76H0zM24 376a56 52 0 0 1 112 0zM184 376a56 52 0 0 1 112 0zM344 376a56 52 0 0 1 112 0zM504 376a56 52 0 0 1 112 0zM664 376a56 52 0 0 1 112 0z"/>
+<path style="stroke:var(--stone2);stroke-width:2" d="M0 246h800"/>
+<path fill="none" stroke="#3d0d1f" stroke-width="3" d="M396 266l10-10-10-10"/>
+<path fill="#ffc62e" d="M262 295v-22q0-8 8-8h78v30zM352 295v-30h96v30zM452 295v-30h78q8 0 8 8v22z"/><path fill="#fff4d6" d="M262 283h86v3h-86zM352 283h96v3h-96zM452 283h86v3h-86z"/>
+<path stroke="#4a1a2c" stroke-width="10" stroke-dasharray="14 4" d="M272 275h72M358 275h86M458 275h72"/>
+<path fill="#4a1a2c" d="M348 270h4v24h-4zM448 270h4v24h-4zM274 295h20v5h-20zM318 295h20v5h-20zM366 295h20v5h-20zM414 295h20v5h-20zM462 295h20v5h-20zM506 295h20v5h-20z"/>
+</svg>
+</header>
+<main>
+<section class="place"><h2 data-t="where"></h2>
+<label class="f" for="city"><b data-t="city"></b><input id="city" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next"></label>
+<label class="f" for="area"><b data-t="area"></b> <span data-t="optional"></span><input id="area" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label></section>
+<section><h2 data-t="ask"></h2><p class="note" style="margin-top:6px" data-t="many"></p><div id="qs"></div><p id="count" class="note" role="status"></p></section>
+<section id="step2"><div class="top"><h2 data-t="message"></h2><button id="copy" data-t="copy"></button></div><p id="msg"></p><p class="note" data-t="hold"></p></section>
+<section><h2 data-t="open"></h2>
+<div class="apps">
+<a class="app" id="chatgpt" rel="noopener"><span>ChatGPT</span><small data-t="press"></small></a>
+<a class="app" id="claude" rel="noopener"><span>Claude</span><small data-t="press"></small></a>
+<a class="app" id="gemini" rel="noopener" href="https://gemini.google.com/app"><span>Gemini</span><small data-t="paste"></small></a>
+<button class="app" id="share" hidden><span data-t="share"></span><small data-t="menu"></small></button>
+</div>
+<p id="said" role="status"></p>
+<p class="note" data-t="note"></p>
+</section>
+<details id="test"><summary data-t="test"></summary>
+<p data-t="tick"></p>
+<table><thead><tr><td></td><th scope="col">ChatGPT</th><th scope="col">Claude</th><th scope="col">Gemini</th></tr></thead><tbody id="ticks"></tbody></table>
+<button id="results" data-t="results"></button><p id="said2" role="status" class="note"></p>
+<a class="alt" id="alt" rel="noopener" data-t="alt"></a>
+<h3 data-t="right"></h3><ul id="key"></ul></details>
+</main>
+<script>
+{
+const T={
+en:{hello:c=>c?"Welcome to "+c:"Arrive ready",sub:"Pick what you want to know. Your own AI app writes the guide, with today’s information.",where:"Where are you going?",city:"City",area:"Area or hotel",optional:"(optional)",hintCity:"Empty: your AI asks you",hintArea:"For example, the old town",
+ask:"What do you need?",many:"Untick what you do not need. It all goes into one message.",one:"1 topic in your message.",more:n=>n+" topics in your message.",keep:"Keep at least one topic.",message:"Your message",copy:"Copy",open:"Open it in",press:"Check it, then send",paste:"Paste it, then send",share:"Share to an app",menu:"Your phone shows the list",
+note:"ChatGPT and Claude should open with the message in the box. Gemini does not accept it from a link: use Share if Gemini is on the list, or paste it. Every button also copies the message. If you are signed out, ChatGPT may send it at once.",
+hold:"On Android: press and hold the message, then tap Share or Ask Gemini, if your phone shows them.",copied:"Message copied.",fail:"Copy did not work. Press and hold the message to select it.",
+test:"Phone test",tick:"Try the same message in each app. Tick what worked.",rows:["The app opened, not the browser","The full message arrived","It asked how many people, or already knew","The guide was right"],results:"Copy my results",rescopied:"Results copied.",resfail:"Copy did not work.",yes:"yes",no:"no",alt:"ChatGPT opened empty? Try the second link",right:"What a good answer does",
+key:["The message is complete if it ends with “Do not guess.”","It says in one line what it assumes: dates, people and tastes. It asks only for what is missing.","It gives a first guide at once, with links for hours and prices.","It says when shops close on your dates."],
+qs:[["Arrive","Arrival: the way from the airport or station to my stay, with tickets and the transport app."],
+["Shops","Shops: supermarkets near my stay, and when shops close on my dates."],
+["See and do","See and do: the best sights, and what to book ahead."],
+["Eat","Eat: typical dishes, and places near me that are open."],
+["Plan my days","Day plan: a simple plan for each day."],
+["Leave","Departure: the way back to the airport or station, and when to leave."]],
+place:(c,a)=>(c?"City: "+c+".":"City: take it from my calendar or our chats, or ask me.")+(a?" My stay is near: "+a+".":""),
+build:(p,q,d)=>`You are my city concierge. ${p} Today is ${d}.
+
+First, use what you already know about me: memory, past chats and connected apps, such as my calendar. Say in one line what you assume: my dates, how many people are travelling, and our tastes. Ask me only for what is missing, in 3 short questions at most. If you do not know how many people are travelling, always ask. Do not wait for my answer: give a first version now.
+
+Write a short arrival guide with these parts:
+${q}
+
+Search the web for current information. Check the weather, opening hours and public holidays for my dates. Add links for hours and prices. Make it easy to read on a phone. If you cannot check something, say so. Do not guess.`},
+es:{hello:c=>c?"Llegar listos a "+c:"Llegar listos",sub:"Elijan qué quieren saber. Su propia app de IA escribe la guía, con información de hoy.",where:"¿A dónde van?",city:"Ciudad",area:"Zona u hotel",optional:"(opcional)",hintCity:"Vacío: su IA les pregunta",hintArea:"Por ejemplo, el casco antiguo",
+ask:"¿Qué necesitan?",many:"Quiten lo que no necesiten. Todo va en un solo mensaje.",one:"1 tema en su mensaje.",more:n=>n+" temas en su mensaje.",keep:"Tiene que quedar al menos un tema.",message:"Su mensaje",copy:"Copiar",open:"Abrirlo en",press:"Revisar y enviar",paste:"Pegar y enviar",share:"Compartir con una app",menu:"El teléfono muestra la lista",
+note:"ChatGPT y Claude deberían abrirse con el mensaje ya escrito. Gemini no lo acepta desde un enlace: usen Compartir si aparece Gemini, o péguenlo. Cada botón también copia el mensaje. Sin sesión iniciada, ChatGPT puede enviarlo al instante.",
+hold:"En Android: mantengan apretado el mensaje y toquen Compartir o Preguntar a Gemini, si el teléfono los muestra.",copied:"Mensaje copiado.",fail:"No se pudo copiar. Mantengan apretado el mensaje para seleccionarlo.",
+test:"Prueba en el teléfono",tick:"Prueben el mismo mensaje en cada app. Marquen lo que funcionó.",rows:["Se abrió la app, no el navegador","Llegó el mensaje completo","Preguntó cuántos viajan, o ya lo sabía","La guía fue correcta"],results:"Copiar mis resultados",rescopied:"Resultados copiados.",resfail:"No se pudo copiar.",yes:"sí",no:"no",alt:"¿ChatGPT se abrió vacío? Probar el segundo enlace",right:"Qué hace una buena respuesta",
+key:["El mensaje está completo si termina con “No adivines.”","Dice en una línea qué supone: fechas, personas y gustos. Pregunta solo lo que falta.","Da una primera guía enseguida, con enlaces para horarios y precios.","Dice cuándo cierran las tiendas en sus fechas."],
+qs:[["Llegar","Llegada: cómo ir del aeropuerto o la estación a mi alojamiento, con boletos y la app de transporte."],
+["Compras","Compras: supermercados cerca, y cuándo cierran las tiendas en mis fechas."],
+["Ver y hacer","Ver y hacer: lo mejor, y qué reservar antes."],
+["Comer","Comer: platos típicos, y lugares cerca que estén abiertos."],
+["Organizar mis días","Plan por día: un plan simple para cada día."],
+["Salir","Salida: cómo volver al aeropuerto o la estación, y a qué hora salir."]],
+place:(c,a)=>(c?"Ciudad: "+c+".":"Ciudad: tómala de mi calendario o nuestros chats, o pregúntame.")+(a?" Me alojo cerca de: "+a+".":""),
+build:(p,q,d)=>`Eres mi concierge de viaje. ${p} Hoy es ${d}.
+
+Primero, usa lo que ya sabes de mí: memoria, chats anteriores y apps conectadas, como mi calendario. Di en una línea qué supones: mis fechas, cuántas personas viajan y nuestros gustos. Pregunta solo lo que falte, con 3 preguntas cortas como máximo. Si no sabes cuántas personas viajan, pregunta siempre. No esperes mi respuesta: da ya una primera versión.
+
+Escribe una guía corta para llegar listos, con estas partes:
+${q}
+
+Busca en la web información actual. Revisa el clima, los horarios y los feriados de mis fechas. Agrega enlaces para horarios y precios. Que sea fácil de leer en el teléfono. Si no puedes confirmar algo, dilo. No adivines.`}};
+const $=i=>document.getElementById(i),apps=["ChatGPT","Claude","Gemini"];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("arrive."+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("arrive."+k,JSON.stringify(v))}catch{}}};
+// The link can carry the place: #city=Rome&area=Trastevere&lang=es. It stays in the browser: a server never sees it.
+// Anyone can write a link, so a place keeps only the characters of a place name, 40 at most, and reaches the page as text.
+const place=s=>[...String(s??"").normalize("NFC").replace(/[^\p{L}\p{M}\p{N} .,'’()\/-]/gu," ").replace(/\s+/g," ").trim()].slice(0,40).join("").trim();
+let lang="en",picks=[0,1,2,3,4,5],ticks=store.get("ticks",{}),text="";
+function readLink(){
+  const p=new URLSearchParams(location.hash.slice(1));
+  $("city").value=place(p.get("city"));$("area").value=place(p.get("area"));
+  const l=p.get("lang")||store.get("lang",(navigator.language||"").slice(0,2).toLowerCase());
+  lang=Object.hasOwn(T,l)?l:"en";
+}
+function writeLink(){
+  const p=new URLSearchParams(),c=place($("city").value),a=place($("area").value);
+  if(c)p.set("city",c);if(a)p.set("area",a);p.set("lang",lang);
+  try{history.replaceState(null,"","#"+p)}catch{}
+}
+// Android: ask for the installed app by name; without it, the browser opens the normal link.
+const android=/Android/i.test(navigator.userAgent);
+const link=(url,app)=>android?"intent://"+url.slice(8)+"#Intent;scheme=https;package="+app+";S.browser_fallback_url="+encodeURIComponent(url)+";end":url;
+const GPT="com.openai.chatgpt",CLAUDE="com.anthropic.claude",GEMINI="com.google.android.apps.bard";
+const today=()=>new Intl.DateTimeFormat(lang==="es"?"es":"en-GB",{day:"numeric",month:"long",year:"numeric"}).format(new Date());
+function message(){
+  const t=T[lang],c=place($("city").value),l=picks.map(i=>t.qs[i][1]);
+  $("title").textContent=t.hello(c);document.title=t.hello(c);
+  text=t.build(t.place(c,place($("area").value)),l.length>1?l.map((s,i)=>i+1+". "+s).join("\n"):l[0],today());
+  $("msg").textContent=text;
+  const e=encodeURIComponent(text);
+  $("chatgpt").href=link("https://chatgpt.com/?q="+e,GPT);
+  $("alt").href=link("https://chatgpt.com/?prompt="+e,GPT);
+  $("claude").href=link("https://claude.ai/new?q="+e,CLAUDE);
+  $("gemini").href=link("https://gemini.google.com/app",GEMINI);
+}
+function draw(){
+  const t=T[lang];document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  $("city").placeholder=t.hintCity;$("area").placeholder=t.hintArea;
+  for(const l of["en","es"])$(l).setAttribute("aria-pressed",l===lang);
+  const show=()=>{[...$("qs").children].forEach((b,i)=>b.setAttribute("aria-pressed",picks.includes(i)));$("count").textContent=picks.length>1?t.more(picks.length):t.one};
+  $("qs").replaceChildren(...t.qs.map(([label],i)=>{
+    const b=document.createElement("button");b.textContent=label;
+    b.onclick=()=>{
+      if(picks.length===1&&picks[0]===i){$("count").textContent=t.keep;return}
+      picks=picks.includes(i)?picks.filter(p=>p!==i):[...picks,i].sort();
+      $("said").textContent="";show();message();
+    };
+    return b}));
+  show();
+  $("ticks").innerHTML=t.rows.map((r,i)=>`<tr><th scope="row">${r}</th>${apps.map((a,j)=>`<td><label><input type="checkbox" id="t${i}${j}" aria-label="${a}: ${r}"${ticks["t"+i+j]?" checked":""}></label></td>`).join("")}</tr>`).join("");
+  $("key").innerHTML=t.key.map(k=>`<li>${k}</li>`).join("");
+  $("said").textContent=$("said2").textContent="";
+  message();
+}
+function oldCopy(s){const a=document.createElement("textarea");a.value=s;a.style.cssText="position:fixed;top:0;opacity:0";document.body.append(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch{}a.remove();return ok}
+async function copy(s){try{await navigator.clipboard.writeText(s);return true}catch{return oldCopy(s)}}
+const say=ok=>$("said").textContent=ok?T[lang].copied:T[lang].fail;
+if(navigator.share){$("share").hidden=false;$("share").onclick=()=>navigator.share({text}).catch(e=>{if(e.name!=="AbortError")copy(text).then(say)})}
+$("copy").onclick=()=>copy(text).then(say);
+for(const i of["chatgpt","claude","gemini","alt"])$(i).addEventListener("click",()=>{copy(text).then(say)});
+for(const i of["city","area"])$(i).addEventListener("input",()=>{$("said").textContent="";message();writeLink()});
+for(const l of["en","es"])$(l).onclick=()=>{lang=l;store.set("lang",l);draw();writeLink()};
+$("ticks").onchange=e=>{ticks[e.target.id]=e.target.checked;store.set("ticks",ticks)};
+$("results").onclick=()=>{const t=T[lang],s=apps.map((a,j)=>a+": "+t.rows.map((r,i)=>r+" "+(ticks["t"+i+j]?t.yes:t.no)).join("; ")).join("\n");copy(s).then(ok=>$("said2").textContent=ok?t.rescopied:t.resfail)};
+addEventListener("hashchange",()=>{readLink();draw()});
+readLink();draw();
+}
+</script>
+</body>
+</html>
