@@ -50,7 +50,7 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
 input[type=color]{display:block;width:100%;height:50px;margin-top:6px;padding:4px;border-radius:12px;border:1.5px solid var(--soft);background:var(--card);cursor:pointer}
 fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px;font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:10px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.row>button{font-weight:500}
+.row>button{font-weight:500;overflow-wrap:anywhere}
 .tabs button{min-height:50px}
 label.check{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:500;cursor:pointer}
 label.check input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--wine)}
@@ -385,7 +385,8 @@ function modules(L){ // dark squares in mm: x, y, width, height. They overlap a 
 }
 // One side of the card, upright, in mm. c is already scaled. bleed adds color past the two cut edges.
 async function drawFace(c,side,px,bleed=0){
-  const t=theme(),L=layout(c,side),{w,h,u}=L,img=L.sky&&await skyline(t,Math.ceil(L.sky.wide*(1+2*BLEED/w)),Math.round(Math.min(2400,px*(1+2*BLEED/w))));
+  const t=theme(),L=layout(c,side),logo=cache.logo,{w,h,u}=L, // the logo can go away while the skyline loads
+    img=L.sky&&await skyline(t,Math.ceil(L.sky.wide*(1+2*BLEED/w)),Math.round(Math.min(2400,px*(1+2*BLEED/w))));
   c.save();c.beginPath();c.rect(-bleed,0,w+2*bleed,h);c.clip();
   const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,t.a);g.addColorStop(1,t.b);c.fillStyle=g;c.fillRect(-bleed,0,w+2*bleed,h);
   if(img)c.drawImage(img,-BLEED,L.sky.y,w+2*BLEED,L.sky.h);
@@ -395,7 +396,7 @@ async function drawFace(c,side,px,bleed=0){
     c.fillStyle=contrast(t.stone,"#ffffff")>4.5?"#ffffff":"#1a1015";
     if(L.legend.size){c.font=L.legend.font(L.legend.size);L.legend.lines.forEach((l,i)=>c.fillText(l,w/2,L.legend.y+2.2*u+L.legend.lh*(i+.77)))}
   }
-  if(L.logo){const l=L.logo;if(l.p){c.fillStyle="#ffffff";c.beginPath();c.roundRect(l.x-l.p*1.4,l.y-l.p,l.w+l.p*2.8,l.h+l.p*2,1.6*u);c.fill()}c.drawImage(cache.logo,l.x,l.y,l.w,l.h)}
+  if(L.logo){const l=L.logo;if(l.p){c.fillStyle="#ffffff";c.beginPath();c.roundRect(l.x-l.p*1.4,l.y-l.p,l.w+l.p*2.8,l.h+l.p*2,1.6*u);c.fill()}c.drawImage(logo,l.x,l.y,l.w,l.h)}
   if(L.title){
     c.fillStyle=t.ink;c.font=L.title.font(L.title.size);
     L.title.lines.forEach((l,i)=>{const last=i===L.title.lines.length-1&&L.title.star,x=w/2-(last?L.title.star/2:0),y=L.title.y+L.title.lh*(i+.8);
@@ -503,9 +504,12 @@ function render(W,H,count){
   const panels=shape(view.fold),k=ease(.1,.9,view.fold),fov=.5,aspect=W/H;
   const ends=i=>panels.flatMap(p=>i?[p.z,p.z+p.dz*p.len]:[p.y,p.y+p.dy*p.len]),[y0,y1,z0,z1]=[0,1].flatMap(i=>[Math.min(...ends(i)),Math.max(...ends(i))]);
   const R=Math.hypot(panels[0].w,y1-y0,z1-z0)*.47;
-  const pitch=Math.min(1.5,view.pitch+(1-k)*.62),dist=R/Math.sin(fov/2)/Math.min(1,aspect*1.08);
-  const mid=[0,(y0+y1)*.49,(z0+z1)/2],eye=[mid[0]+dist*Math.sin(view.yaw)*Math.cos(pitch),mid[1]+dist*Math.sin(pitch),mid[2]+dist*Math.cos(view.yaw)*Math.cos(pitch)];
-  const z=unit(sub(eye,mid)),x=unit(cross([0,1,0],z)),y=cross(z,x),e=1/Math.tan(fov/2),n=.1,far=60;
+  const pitch=Math.min(1.5,view.pitch+(1-k)*.62),e=1/Math.tan(fov/2),n=.1,far=60;
+  const mid=[0,(y0+y1)*.49,(z0+z1)/2],z=[Math.sin(view.yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(view.yaw)*Math.cos(pitch)],x=unit(cross([0,1,0],z)),y=cross(z,x);
+  // Far enough that each corner of each panel stays inside the picture, with a small margin.
+  const corners=panels.flatMap(p=>[0,p.len].flatMap(l=>[-1,1].map(s=>sub([s*p.w/2,p.y+p.dy*l,p.z+p.dz*l],mid))));
+  const dist=Math.max(R/Math.sin(fov/2)/Math.min(1,aspect*1.08),...corners.map(q=>dot(q,z)+e/.95*Math.max(Math.abs(dot(q,y)),Math.abs(dot(q,x))/aspect)));
+  const eye=mid.map((v,i)=>v+z[i]*dist);
   const V=[x,y,z],P=[[e/aspect,0,0,0],[0,e,0,0],[0,0,(far+n)/(n-far),2*far*n/(n-far)],[0,0,-1,0]];
   const M=new Float32Array(16),VM=[...V.map(a=>[...a,-dot(a,eye)]),[0,0,0,1]];
   for(let r=0;r<4;r++)for(let c=0;c<4;c++)M[c*4+r]=P[r].reduce((t,v,i)=>t+v*VM[i][c],0);
@@ -672,7 +676,11 @@ function panel(){ // puts the choices on the page
 }
 const change=f=>{f();panel();redraw()};
 for(const id of["city","area"])$(id).oninput=()=>change(()=>S[id]=$(id).value);
-for(const id of["title","line","legend"])$(id).oninput=()=>change(()=>S.sides[S.same?0:tab][id]=$(id).value.replace(/\n/g," "));
+for(const id of["title","line","legend"])$(id).oninput=()=>{
+  const e=$(id),at=e.selectionStart;
+  if(e.value.includes("\n")){e.value=e.value.replace(/\n/g," ");e.setSelectionRange(at,at)} // the cursor stays where you type
+  change(()=>S.sides[S.same?0:tab][id]=e.value);
+};
 for(const id of["same","sky","plate"])$(id).onchange=()=>change(()=>S[id]=$(id).checked);
 for(const l of["en","es"]){
   $(l).onclick=()=>{lang=l;store.set("lang",l);panel();redraw()};
