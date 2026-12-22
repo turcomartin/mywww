@@ -151,18 +151,18 @@ qs:[["Getting there","Arrival: the best way from the airport or station to my st
 ["Getting around","Getting around: compare public transport with Uber or taxi, in price and time. Say which ride apps work there, which apps to install, which tickets to buy, and the official transport and tourism sites."],
 ["Food shopping","Shops: supermarkets near my stay, and when shops close on my dates."],
 ["What to see and do","See and do: the best sights, and what to book ahead."],
-["Where to eat","Eat: typical dishes, and places near me that are open."],
-["A plan for each day","Day plan: a simple plan for each day."],
+["Where to eat","Eat: typical dishes, and open places nearby."],
+["A plan for each day","A simple plan for each day."],
 ["Getting back","Departure: the way back, and when to leave."]],
-when:(f,t)=>f&&t?`I arrive on ${f} and leave on ${t}.`:f?`I arrive on ${f}. Look for my departure date in my connected email and calendar, or ask me.`:t?`I leave on ${t}. Look for my arrival date in my connected email and calendar, or ask me.`:"Look for my travel dates in my connected email and calendar. If you do not find them, ask me.",
+when:(f,t)=>f&&t?`I arrive on ${f} and leave on ${t}.`:f?`I arrive on ${f}. Find my departure date in my email and calendar, or ask me.`:t?`I leave on ${t}. Find my arrival date in my email and calendar, or ask me.`:"Find my travel dates in my email and calendar, or ask me.",
 place:(c,a)=>(c?"City: "+c+".":"City: take it from my email, calendar or our chats, or ask me.")+(a?" My stay is near: "+a+".":""),
-inLang:n=>" in "+n,guide:n=>"It looks like you prefer "+n+", so we ask your AI to write your guide in "+n+". Want another language? Just tell your AI.",
+guide:n=>"We ask your AI to write your guide in the language you prefer. If it doesn’t know, it will use "+n+". Want another one? Just tell it.",
 build:(p,w,known,q,d,g)=>`You are my city concierge. ${p} Today is ${d}.
 ${w}
 
-Use what you know about me: memory, past chats and connected apps. First, say in one line what you assume: ${known?"":"my dates, "}how many people are travelling, and our tastes. Ask me only what is missing (3 short questions at most), and always how many people if you do not know. Give me a first version now.
+Use what you know about me: memory, past chats and connected apps. First, say in one line what you assume: ${known?"":"my dates, "}how many people are travelling, our tastes and my preferred language. Write everything in that language, or in ${g} if you do not know it. Ask only what is missing (3 questions at most), and always how many people if you do not know. Give me a first version now.
 
-Write a short arrival guide${g}, easy to read on a phone, with:
+Write a short arrival guide, easy to read on a phone, with:
 ${q}
 
 Search the web for current information. Check weather, opening hours and holidays for my dates. Add links for hours and prices. If you cannot check something, say so. Do not guess.`},
@@ -173,21 +173,21 @@ hold:"En Android también puedes mantener apretado tu mensaje. Si ves Compartir 
 test:"¿Nos ayudas a probarlo?",tick:"Envía el mismo mensaje en cada app y marca lo que te funcionó.",rows:["Se abrió la app, no el navegador","Mi mensaje llegó completo","Me preguntó cuántos viajamos, o ya lo sabía","La guía fue correcta"],results:"Copiar mis resultados",rescopied:"¡Listo! Ya copiamos tus resultados.",resfail:"No pudimos copiarlos. ¿Pruebas otra vez?",yes:"sí",no:"no",alt:"¿ChatGPT se abrió vacío? Prueba este otro enlace",right:"¿Cómo sabes si la respuesta es buena?",
 key:["Tu mensaje está completo si termina con “No adivines.”","Tu IA te dice en una línea qué supone sobre ti, y pregunta solo lo que falta.","Te da una primera guía enseguida, con enlaces para horarios y precios.","Te dice cuándo cierran las tiendas mientras estás ahí."],
 qs:[["Cómo llegar","Llegada: cómo ir del aeropuerto o estación a mi alojamiento, y el precio."],
-["Cómo moverte","Moverse: compara transporte público con Uber o taxi, en precio y tiempo. Di qué apps como Uber funcionan ahí, qué otras instalar, qué boletos comprar y los sitios oficiales de transporte y turismo."],
+["Cómo moverte","Moverse: compara transporte público con Uber o taxi, en precio y tiempo. Di qué apps como Uber hay, qué otras instalar, qué boletos comprar y los sitios oficiales de transporte y turismo."],
 ["Comprar comida","Compras: supermercados cerca, y cuándo cierran las tiendas en mis fechas."],
 ["Qué ver y hacer","Ver y hacer: lo mejor, y qué reservar antes."],
-["Dónde comer","Comer: platos típicos, y lugares cerca que estén abiertos."],
-["Un plan por día","Plan por día: un plan simple para cada día."],
+["Dónde comer","Comer: platos típicos, y lugares abiertos cerca."],
+["Un plan por día","Plan simple para cada día."],
 ["Cómo volver","Salida: cómo volver, y a qué hora salir."]],
-when:(f,t)=>f&&t?`Llego el ${f} y me voy el ${t}.`:f?`Llego el ${f}. Busca mi fecha de salida en mi correo y calendario conectados, o pregúntame.`:t?`Me voy el ${t}. Busca mi fecha de llegada en mi correo y calendario conectados, o pregúntame.`:"Busca las fechas de mi viaje en mi correo y calendario conectados. Si no las encuentras, pregúntame.",
+when:(f,t)=>f&&t?`Llego el ${f} y me voy el ${t}.`:f?`Llego el ${f}. Busca mi fecha de salida en mi correo y calendario, o pregúntame.`:t?`Me voy el ${t}. Busca mi fecha de llegada en mi correo y calendario, o pregúntame.`:"Busca mis fechas de viaje en mi correo y calendario, o pregúntame.",
 place:(c,a)=>(c?"Ciudad: "+c+".":"Ciudad: tómala de mi correo, calendario o chats, o pregúntame.")+(a?" Me alojo cerca de: "+a+".":""),
-inLang:n=>" en "+n,guide:n=>"Parece que prefieres leer en "+n+", así que le pedimos a tu IA que te escriba la guía en "+n+". ¿Quieres otro idioma? Díselo a tu IA.",
+guide:n=>"Le pedimos a tu IA que escriba la guía en el idioma que prefieres. Si no lo sabe, la escribirá en "+n+". ¿Quieres otro? Díselo.",
 build:(p,w,known,q,d,g)=>`Eres mi concierge de viaje. ${p} Hoy es ${d}.
 ${w}
 
-Usa lo que sabes de mí: memoria, chats y apps conectadas. Primero di en una línea qué supones: ${known?"":"mis fechas, "}cuántas personas viajan y nuestros gustos. Pregunta solo lo que falte (3 preguntas cortas o menos), y siempre cuántos viajan si no lo sabes. Da ya una primera versión.
+Usa lo que sabes de mí: memoria, chats y apps conectadas. Primero di en una línea qué supones: ${known?"":"mis fechas, "}cuántas personas viajan, nuestros gustos y mi idioma preferido. Escribe todo en ese idioma, o en ${g} si no lo sabes. Pregunta lo que falte (máximo 3 preguntas), y siempre cuántos viajan si no lo sabes. Da ya una primera versión.
 
-Escribe una guía corta${g}, para leer en el teléfono, con:
+Escribe una guía corta, para leer en el teléfono, con:
 ${q}
 
 Busca en la web datos actuales. Revisa clima, horarios y feriados de mis fechas. Pon enlaces a horarios y precios. Si no puedes confirmar algo, dilo. No adivines.`}};
@@ -202,12 +202,13 @@ const mine=[...(navigator.languages?.length?navigator.languages:[navigator.langu
 const base=l=>l.split("-")[0].toLowerCase(),known=l=>Object.hasOwn(T,l);
 // A tap on EN or ES wins. If not, the first of the guest's languages that this page speaks. If none, English.
 const pickLang=()=>[store.get("lang",""),...mine.map(base),"en"].find(known);
-// The page speaks 2 languages, but an AI app speaks many: ask for the guide in the guest's first language.
-function guideLang(){
-  if(!mine[0]||known(base(mine[0])))return"";
+// The message asks the AI for the language it knows the guest prefers. If it does not know, it uses this one:
+// the page's language, or the guest's first language if the page does not speak it.
+function fallbackLang(){
+  const own=mine[0]&&!known(base(mine[0]))?mine[0]:lang;
   // The region matters for Portuguese and Chinese. For others, "French" is better than "French (France)".
-  const tag=/^(pt|zh)-/i.test(mine[0])?mine[0]:base(mine[0]);
-  try{return new Intl.DisplayNames([lang],{type:"language",fallback:"none"}).of(tag)||""}catch{return""}
+  const name=l=>{try{return new Intl.DisplayNames([lang],{type:"language",fallback:"none"}).of(/^(pt|zh)-/i.test(l)?l:base(l))}catch{}};
+  return name(own)||{en:"English",es:"español"}[lang];
 }
 function readLink(){
   const p=new URLSearchParams(location.hash.slice(1));
@@ -233,9 +234,9 @@ function trip(){
 function message(){
   const t=T[lang],c=place($("city").value),l=picks.map(i=>t.qs[i][1]);
   $("title").textContent=t.hello(c);document.title=t.hello(c);
-  const[f,to]=trip(),g=guideLang();
-  text=t.build(t.place(c,place($("area").value)),t.when(f,to),!!(f&&to),l.length>1?l.map((s,i)=>i+1+". "+s).join("\n"):l[0],day(new Date()),g&&t.inLang(g));
-  $("guide").textContent=g&&t.guide(g);
+  const[f,to]=trip(),g=fallbackLang();
+  text=t.build(t.place(c,place($("area").value)),t.when(f,to),!!(f&&to),l.length>1?l.map((s,i)=>i+1+". "+s).join("\n"):l[0],day(new Date()),g);
+  $("guide").textContent=t.guide(g);
   $("msg").textContent=text;
   const e=encodeURIComponent(text);
   $("chatgpt").href=link("https://chatgpt.com/?q="+e,GPT);
