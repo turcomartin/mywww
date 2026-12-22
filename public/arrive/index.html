@@ -35,6 +35,10 @@ button,.app{font:600 16px/1.25 Figtree,system-ui,sans-serif;min-height:44px;bord
 .place{display:grid;gap:14px}
 label.f{display:block;font-weight:600}label.f span{font-weight:400;color:var(--soft)}
 label.f input{display:block;width:100%;height:50px;margin-top:6px;padding:0 14px;border-radius:12px;border:1.5px solid var(--soft);background:var(--card);color:var(--ink);font:500 17px Figtree,system-ui,sans-serif}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:600}legend span{font-weight:400;color:var(--soft)}
+.dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.dates label.f{font-weight:500}.dates label.f input{appearance:none;-webkit-appearance:none;padding:0 10px;font-size:16px}
+#wrong{color:light-dark(#a3123a,#ffb0a0);font-weight:600}
 #qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 #qs button{min-height:68px;padding:10px 12px 10px 14px;text-align:start;display:flex;align-items:center;justify-content:space-between;gap:8px}
 #qs button::after{content:"";flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--soft)}
@@ -108,7 +112,11 @@ ul{padding-inline-start:20px;margin:8px 0}li+li{margin-top:6px}h3{font-size:16px
 <main>
 <section class="place"><h2 data-t="where"></h2>
 <label class="f" for="city"><b data-t="city"></b><input id="city" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next"></label>
-<label class="f" for="area"><b data-t="area"></b> <span data-t="optional"></span><input id="area" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label></section>
+<label class="f" for="area"><b data-t="area"></b> <span data-t="optional"></span><input id="area" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label>
+<fieldset><legend><b data-t="dates"></b> <span data-t="optional"></span></legend>
+<div class="dates"><label class="f" for="from"><b data-t="from"></b><input id="from" type="date"></label>
+<label class="f" for="to"><b data-t="to"></b><input id="to" type="date"></label></div>
+<p class="note" data-t="lookup"></p><p class="note" id="wrong" role="status"></p></fieldset></section>
 <section><h2 data-t="ask"></h2><p class="note" style="margin-top:6px" data-t="many"></p><div id="qs"></div><p id="count" class="note" role="status"></p></section>
 <section id="step2"><div class="top"><h2 data-t="message"></h2><button id="copy" data-t="copy"></button></div><p id="msg"></p><p class="note" data-t="hold"></p></section>
 <section><h2 data-t="open"></h2>
@@ -131,7 +139,7 @@ ul{padding-inline-start:20px;margin:8px 0}li+li{margin-top:6px}h3{font-size:16px
 <script>
 {
 const T={
-en:{hello:c=>c?"Welcome to "+c:"Arrive ready",sub:"Pick what you want to know. Your own AI app writes the guide, with today’s information.",where:"Where are you going?",city:"City",area:"Area or hotel",optional:"(optional)",hintCity:"Empty: your AI asks you",hintArea:"For example, the old town",
+en:{hello:c=>c?"Welcome to "+c:"Arrive ready",sub:"Pick what you want to know. Your own AI app writes the guide, with today’s information.",where:"Where are you going?",city:"City",area:"Area or hotel",optional:"(optional)",hintCity:"Empty: your AI asks you",hintArea:"For example, the old town",dates:"Dates",from:"Arrival",to:"Departure",lookup:"Empty: your AI looks in your email and calendar, if you connected them. If it finds nothing, it asks you.",wrong:"The departure is before the arrival, so the message leaves it out.",
 ask:"What do you need?",many:"Untick what you do not need. It all goes into one message.",one:"1 topic in your message.",more:n=>n+" topics in your message.",keep:"Keep at least one topic.",message:"Your message",copy:"Copy",open:"Open it in",press:"Check it, then send",paste:"Paste it, then send",share:"Share to an app",menu:"Your phone shows the list",
 note:"ChatGPT and Claude should open with the message in the box. Gemini does not accept it from a link: use Share if Gemini is on the list, or paste it. Every button also copies the message. If you are signed out, ChatGPT may send it at once.",
 hold:"On Android: press and hold the message, then tap Share or Ask Gemini, if your phone shows them.",copied:"Message copied.",fail:"Copy did not work. Press and hold the message to select it.",
@@ -143,16 +151,18 @@ qs:[["Arrive","Arrival: the way from the airport or station to my stay, with tic
 ["Eat","Eat: typical dishes, and places near me that are open."],
 ["Plan my days","Day plan: a simple plan for each day."],
 ["Leave","Departure: the way back to the airport or station, and when to leave."]],
-place:(c,a)=>(c?"City: "+c+".":"City: take it from my calendar or our chats, or ask me.")+(a?" My stay is near: "+a+".":""),
-build:(p,q,d)=>`You are my city concierge. ${p} Today is ${d}.
+when:(f,t)=>f&&t?`I arrive on ${f} and leave on ${t}.`:f?`I arrive on ${f}. Look for my departure date in my connected email and calendar, or ask me.`:t?`I leave on ${t}. Look for my arrival date in my connected email and calendar, or ask me.`:"Look for my travel dates in my connected email and calendar. If you do not find them, ask me.",
+place:(c,a)=>(c?"City: "+c+".":"City: take it from my email, calendar or our chats, or ask me.")+(a?" My stay is near: "+a+".":""),
+build:(p,w,known,q,d)=>`You are my city concierge. ${p} Today is ${d}.
+${w}
 
-First, use what you already know about me: memory, past chats and connected apps, such as my calendar. Say in one line what you assume: my dates, how many people are travelling, and our tastes. Ask me only for what is missing, in 3 short questions at most. If you do not know how many people are travelling, always ask. Do not wait for my answer: give a first version now.
+First, use what you already know about me: memory, past chats and connected apps. Say in one line what you assume: ${known?"":"my dates, "}how many people are travelling, and our tastes. Ask me only for what is missing, in 3 short questions at most. If you do not know how many people are travelling, always ask. Do not wait for my answer: give a first version now.
 
 Write a short arrival guide with these parts:
 ${q}
 
 Search the web for current information. Check the weather, opening hours and public holidays for my dates. Add links for hours and prices. Make it easy to read on a phone. If you cannot check something, say so. Do not guess.`},
-es:{hello:c=>c?"Llegar listos a "+c:"Llegar listos",sub:"Elijan qué quieren saber. Su propia app de IA escribe la guía, con información de hoy.",where:"¿A dónde van?",city:"Ciudad",area:"Zona u hotel",optional:"(opcional)",hintCity:"Vacío: su IA les pregunta",hintArea:"Por ejemplo, el casco antiguo",
+es:{hello:c=>c?"Llegar listos a "+c:"Llegar listos",sub:"Elijan qué quieren saber. Su propia app de IA escribe la guía, con información de hoy.",where:"¿A dónde van?",city:"Ciudad",area:"Zona u hotel",optional:"(opcional)",hintCity:"Vacío: su IA les pregunta",hintArea:"Por ejemplo, el casco antiguo",dates:"Fechas",from:"Llegada",to:"Salida",lookup:"Vacío: su IA busca en su correo y calendario, si los conectaron. Si no encuentra nada, les pregunta.",wrong:"La salida es antes de la llegada, así que el mensaje no la incluye.",
 ask:"¿Qué necesitan?",many:"Quiten lo que no necesiten. Todo va en un solo mensaje.",one:"1 tema en su mensaje.",more:n=>n+" temas en su mensaje.",keep:"Tiene que quedar al menos un tema.",message:"Su mensaje",copy:"Copiar",open:"Abrirlo en",press:"Revisar y enviar",paste:"Pegar y enviar",share:"Compartir con una app",menu:"El teléfono muestra la lista",
 note:"ChatGPT y Claude deberían abrirse con el mensaje ya escrito. Gemini no lo acepta desde un enlace: usen Compartir si aparece Gemini, o péguenlo. Cada botón también copia el mensaje. Sin sesión iniciada, ChatGPT puede enviarlo al instante.",
 hold:"En Android: mantengan apretado el mensaje y toquen Compartir o Preguntar a Gemini, si el teléfono los muestra.",copied:"Mensaje copiado.",fail:"No se pudo copiar. Mantengan apretado el mensaje para seleccionarlo.",
@@ -164,15 +174,17 @@ qs:[["Llegar","Llegada: cómo ir del aeropuerto o la estación a mi alojamiento,
 ["Comer","Comer: platos típicos, y lugares cerca que estén abiertos."],
 ["Organizar mis días","Plan por día: un plan simple para cada día."],
 ["Salir","Salida: cómo volver al aeropuerto o la estación, y a qué hora salir."]],
-place:(c,a)=>(c?"Ciudad: "+c+".":"Ciudad: tómala de mi calendario o nuestros chats, o pregúntame.")+(a?" Me alojo cerca de: "+a+".":""),
-build:(p,q,d)=>`Eres mi concierge de viaje. ${p} Hoy es ${d}.
+when:(f,t)=>f&&t?`Llego el ${f} y me voy el ${t}.`:f?`Llego el ${f}. Busca mi fecha de salida en mi correo y calendario conectados, o pregúntame.`:t?`Me voy el ${t}. Busca mi fecha de llegada en mi correo y calendario conectados, o pregúntame.`:"Busca las fechas de mi viaje en mi correo y calendario conectados. Si no las encuentras, pregúntame.",
+place:(c,a)=>(c?"Ciudad: "+c+".":"Ciudad: tómala de mi correo, calendario o chats, o pregúntame.")+(a?" Me alojo cerca de: "+a+".":""),
+build:(p,w,known,q,d)=>`Eres mi concierge de viaje. ${p} Hoy es ${d}.
+${w}
 
-Primero, usa lo que ya sabes de mí: memoria, chats anteriores y apps conectadas, como mi calendario. Di en una línea qué supones: mis fechas, cuántas personas viajan y nuestros gustos. Pregunta solo lo que falte, con 3 preguntas cortas como máximo. Si no sabes cuántas personas viajan, pregunta siempre. No esperes mi respuesta: da ya una primera versión.
+Primero, usa lo que ya sabes de mí: memoria, chats anteriores y apps conectadas. Di en una línea qué supones: ${known?"":"mis fechas, "}cuántas personas viajan y nuestros gustos. Pregunta solo lo que falte, en 3 preguntas cortas o menos. Si no sabes cuántas personas viajan, pregunta siempre. No esperes mi respuesta: da ya una primera versión.
 
 Escribe una guía corta para llegar listos, con estas partes:
 ${q}
 
-Busca en la web información actual. Revisa el clima, los horarios y los feriados de mis fechas. Agrega enlaces para horarios y precios. Que sea fácil de leer en el teléfono. Si no puedes confirmar algo, dilo. No adivines.`}};
+Busca en la web información actual. Revisa clima, horarios y feriados de mis fechas. Agrega enlaces para horarios y precios. Que se lea fácil en el teléfono. Si no puedes confirmar algo, dilo. No adivines.`}};
 const $=i=>document.getElementById(i),apps=["ChatGPT","Claude","Gemini"];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("arrive."+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("arrive."+k,JSON.stringify(v))}catch{}}};
 // The link can carry the place: #city=Rome&area=Trastevere&lang=es. It stays in the browser: a server never sees it.
@@ -194,11 +206,19 @@ function writeLink(){
 const android=/Android/i.test(navigator.userAgent);
 const link=(url,app)=>android?"intent://"+url.slice(8)+"#Intent;scheme=https;package="+app+";S.browser_fallback_url="+encodeURIComponent(url)+";end":url;
 const GPT="com.openai.chatgpt",CLAUDE="com.anthropic.claude",GEMINI="com.google.android.apps.bard";
-const today=()=>new Intl.DateTimeFormat(lang==="es"?"es":"en-GB",{day:"numeric",month:"long",year:"numeric"}).format(new Date());
+const day=(d,timeZone)=>new Intl.DateTimeFormat(lang==="es"?"es":"en-GB",{day:"numeric",month:"long",year:"numeric",timeZone}).format(d);
+// The dates are not in the link, because people share links. This tab keeps them if the page loads again.
+const tab={get(k){try{return sessionStorage.getItem("arrive."+k)||""}catch{return""}},set(k,v){try{sessionStorage.setItem("arrive."+k,v)}catch{}}};
+function trip(){
+  const f=$("from").value,t=$("to").value,wrong=!!(f&&t&&t<f);
+  $("to").min=f;$("wrong").textContent=wrong?T[lang].wrong:"";
+  return[f,wrong?"":t].map(v=>v&&day(new Date(v+"T00:00:00Z"),"UTC"));
+}
 function message(){
   const t=T[lang],c=place($("city").value),l=picks.map(i=>t.qs[i][1]);
   $("title").textContent=t.hello(c);document.title=t.hello(c);
-  text=t.build(t.place(c,place($("area").value)),l.length>1?l.map((s,i)=>i+1+". "+s).join("\n"):l[0],today());
+  const[f,to]=trip();
+  text=t.build(t.place(c,place($("area").value)),t.when(f,to),!!(f&&to),l.length>1?l.map((s,i)=>i+1+". "+s).join("\n"):l[0],day(new Date()));
   $("msg").textContent=text;
   const e=encodeURIComponent(text);
   $("chatgpt").href=link("https://chatgpt.com/?q="+e,GPT);
@@ -236,6 +256,7 @@ for(const i of["city","area"])$(i).addEventListener("input",()=>{$("said").textC
 for(const l of["en","es"])$(l).onclick=()=>{lang=l;store.set("lang",l);draw();writeLink()};
 $("ticks").onchange=e=>{ticks[e.target.id]=e.target.checked;store.set("ticks",ticks)};
 $("results").onclick=()=>{const t=T[lang],s=apps.map((a,j)=>a+": "+t.rows.map((r,i)=>r+" "+(ticks["t"+i+j]?t.yes:t.no)).join("; ")).join("\n");copy(s).then(ok=>$("said2").textContent=ok?t.rescopied:t.resfail)};
+for(const i of["from","to"]){$(i).value=tab.get(i);$(i).addEventListener("input",()=>{tab.set(i,$(i).value);$("said").textContent="";message()})}
 addEventListener("hashchange",()=>{readLink();draw()});
 readLink();draw();
 }
