@@ -225,7 +225,10 @@ const place=s=>[...String(s??"").normalize("NFC").replace(/[^\p{L}\p{M}\p{N} .,'
 // The QR of a hotel's card can also carry what the hotel wants its guests to know. This page gives all of it to the guest's AI.
 // Anyone can write such a link. So each text is short and plain: no web addresses, and no quotes, because the message puts it all in quotes.
 const LIMITS={hotel:40,food:40,out:50,desk:50,r1:60,r2:60,r3:60,more:80,about:40,hi:80,quiet:30,rules:80},LINKS=["web","map","l1","l2","l3","site"],LONGEST=120;
-const fact=(s,n)=>[...String(s??"").normalize("NFC").replace(/[^\p{L}\p{M}\p{N} .,;:!?¿¡'’()\/&%+€$£-]/gu," ").replace(/\S*(:\/\/|www\.|\.\p{L}{2,})\S*/giu," ").replace(/\s+/g," ").trim()].slice(0,n).join("").trim();
+// An email address can stay, a web address in a text goes away. Double quotes become single ones.
+const MAIL=/^[('’]?(?!www\.)[a-z0-9][a-z0-9._+-]*@([a-z0-9-]+\.)+[a-z]{2,}[.,;:!?)'’]*$/i;
+const plain=s=>String(s??"").normalize("NFC").replace(/["“”„«»]/g,"'").replace(/\s+/g," ").trim();
+const fact=(s,n)=>[...plain(s).replace(/[^\p{L}\p{M}\p{N} .,;:!?¿¡'’()\/&%+€$£°@#_–—-]/gu," ").replace(/\S+/g,w=>MAIL.test(w)?w:/@|:\/\/|www\.|\.\p{L}{2,}/iu.test(w)?" ":w.replace(/_|#(?!\d)/g," ")).replace(/\s+/g," ").trim()].slice(0,n).join("").trim();
 // A link must be a normal https address of a named site. "map" must be Google Maps. Anything else goes away.
 function link(s,k){
   s=String(s??"").trim();if(!s||s.length>LONGEST||/[\s\\<>"'`{}|^“”]/.test(s))return"";
