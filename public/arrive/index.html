@@ -41,6 +41,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:600}legend spa
 #wrong{color:light-dark(#a3123a,#ffb0a0);font-weight:600}
 #qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 #qs button{min-height:68px;padding:10px 12px 10px 14px;text-align:start;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#qs button:last-child:nth-child(odd){grid-column:1/-1}
 #qs button::after{content:"";flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--soft)}
 #qs button[aria-pressed=true]::after{content:"✓";border-color:var(--tram);background:var(--tram);color:var(--ontram);font-size:15px;line-height:18px;text-align:center}
 #qs button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--onwine)}
@@ -146,52 +147,54 @@ note:"ChatGPT and Claude should open with your message already in the box. Gemin
 hold:"On Android, you can also press and hold your message. If you see Share or Ask Gemini, tap it.",copied:"Done! Your message is copied.",fail:"We couldn’t copy it. Press and hold your message to select it.",
 test:"Want to help us test it?",tick:"Send the same message in each app, then tick what worked for you.",rows:["The app opened, not the browser","My full message was there","It asked how many of us are going, or already knew","The guide was right"],results:"Copy my results",rescopied:"Done! Your results are copied.",resfail:"We couldn’t copy them. Could you try again?",yes:"yes",no:"no",alt:"Did ChatGPT open empty? Try this other link",right:"How do you know it’s a good answer?",
 key:["Your message is all there if it ends with “Do not guess.”","Your AI tells you in one line what it assumes about you, and asks only for what’s missing.","You get a first guide right away, with links for hours and prices.","It tells you when shops close while you’re there."],
-qs:[["Getting there","Arrival: the way from the airport or station to my stay, with tickets and the transport app."],
+qs:[["Getting there","Arrival: the best way from the airport or station to my stay, and its price."],
+["Getting around","Getting around: compare public transport with Uber or taxi, in price and time. Say which ride apps work there, which apps to install, which tickets to buy, and the official transport and tourism sites."],
 ["Food shopping","Shops: supermarkets near my stay, and when shops close on my dates."],
 ["What to see and do","See and do: the best sights, and what to book ahead."],
 ["Where to eat","Eat: typical dishes, and places near me that are open."],
 ["A plan for each day","Day plan: a simple plan for each day."],
-["Getting back","Departure: the way back to the airport or station, and when to leave."]],
+["Getting back","Departure: the way back, and when to leave."]],
 when:(f,t)=>f&&t?`I arrive on ${f} and leave on ${t}.`:f?`I arrive on ${f}. Look for my departure date in my connected email and calendar, or ask me.`:t?`I leave on ${t}. Look for my arrival date in my connected email and calendar, or ask me.`:"Look for my travel dates in my connected email and calendar. If you do not find them, ask me.",
 place:(c,a)=>(c?"City: "+c+".":"City: take it from my email, calendar or our chats, or ask me.")+(a?" My stay is near: "+a+".":""),
 build:(p,w,known,q,d)=>`You are my city concierge. ${p} Today is ${d}.
 ${w}
 
-First, use what you already know about me: memory, past chats and connected apps. Say in one line what you assume: ${known?"":"my dates, "}how many people are travelling, and our tastes. Ask me only for what is missing, in 3 short questions at most. If you do not know how many people are travelling, always ask. Do not wait for my answer: give a first version now.
+Use what you know about me: memory, past chats and connected apps. First, say in one line what you assume: ${known?"":"my dates, "}how many people are travelling, and our tastes. Ask me only what is missing (3 short questions at most), and always how many people if you do not know. Give me a first version now.
 
-Write a short arrival guide with these parts:
+Write a short arrival guide, easy to read on a phone, with:
 ${q}
 
-Search the web for current information. Check the weather, opening hours and public holidays for my dates. Add links for hours and prices. Make it easy to read on a phone. If you cannot check something, say so. Do not guess.`},
+Search the web for current information. Check weather, opening hours and holidays for my dates. Add links for hours and prices. If you cannot check something, say so. Do not guess.`},
 es:{hello:c=>c?"Preparemos tu viaje a "+c:"Preparemos tu viaje",sub:"Cuéntanos un poco, y tu propia app de IA te escribe la guía de la ciudad, con información de hoy.",where:"¿A dónde vas?",city:"¿A qué ciudad?",nocity:"¿Todavía no lo sabes? Déjalo vacío, y tu IA busca la ciudad o te pregunta.",area:"¿Dónde te quedas?",optional:"(opcional)",hintCity:"Por ejemplo, Roma",hintArea:"Un hotel o un barrio",dates:"¿Cuándo viajas?",from:"Llegas el",to:"Te vas el",lookup:"Completa tus fechas, o déjalas vacías y que tu IA las busque en tu calendario o tu correo, si los tienes conectados. Si no las encuentra, te pregunta.",wrong:"Parece que te vas antes de llegar. ¿Revisas las fechas? Por ahora, tu mensaje no incluye el día en que te vas.",
 ask:"¿En qué te ayudamos?",many:"Empiezas con todo elegido. Toca lo que no necesites y lo sacamos.",one:"Tienes 1 tema en tu mensaje.",more:n=>"Tienes "+n+" temas en tu mensaje.",keep:"Deja al menos uno, así tu IA tiene algo que responder.",message:"Este es tu mensaje",copy:"Copiar",open:"¿Dónde quieres abrirlo?",press:"Léelo y envíalo",paste:"Pégalo y envíalo",share:"Compartirlo con otra app",menu:"Elígela en tu teléfono",
 note:"ChatGPT y Claude deberían abrirse con tu mensaje ya escrito. Gemini no puede recibirlo desde un enlace: pégalo ahí o, si ves Compartir, tócalo y busca Gemini. Copiamos tu mensaje cada vez que tocas un botón, por las dudas. Ten en cuenta que, si no iniciaste sesión, ChatGPT puede enviarlo enseguida.",
 hold:"En Android también puedes mantener apretado tu mensaje. Si ves Compartir o Preguntar a Gemini, tócalo.",copied:"¡Listo! Ya copiamos tu mensaje.",fail:"No pudimos copiarlo. Mantén apretado tu mensaje para seleccionarlo.",
 test:"¿Nos ayudas a probarlo?",tick:"Envía el mismo mensaje en cada app y marca lo que te funcionó.",rows:["Se abrió la app, no el navegador","Mi mensaje llegó completo","Me preguntó cuántos viajamos, o ya lo sabía","La guía fue correcta"],results:"Copiar mis resultados",rescopied:"¡Listo! Ya copiamos tus resultados.",resfail:"No pudimos copiarlos. ¿Pruebas otra vez?",yes:"sí",no:"no",alt:"¿ChatGPT se abrió vacío? Prueba este otro enlace",right:"¿Cómo sabes si la respuesta es buena?",
 key:["Tu mensaje está completo si termina con “No adivines.”","Tu IA te dice en una línea qué supone sobre ti, y pregunta solo lo que falta.","Te da una primera guía enseguida, con enlaces para horarios y precios.","Te dice cuándo cierran las tiendas mientras estás ahí."],
-qs:[["Cómo llegar","Llegada: cómo ir del aeropuerto o la estación a mi alojamiento, con boletos y la app de transporte."],
+qs:[["Cómo llegar","Llegada: cómo ir del aeropuerto o estación a mi alojamiento, y el precio."],
+["Cómo moverte","Moverse: compara transporte público con Uber o taxi, en precio y tiempo. Di qué apps como Uber funcionan ahí, qué otras instalar, qué boletos comprar y los sitios oficiales de transporte y turismo."],
 ["Comprar comida","Compras: supermercados cerca, y cuándo cierran las tiendas en mis fechas."],
 ["Qué ver y hacer","Ver y hacer: lo mejor, y qué reservar antes."],
 ["Dónde comer","Comer: platos típicos, y lugares cerca que estén abiertos."],
 ["Un plan por día","Plan por día: un plan simple para cada día."],
-["Cómo volver","Salida: cómo volver al aeropuerto o la estación, y a qué hora salir."]],
+["Cómo volver","Salida: cómo volver, y a qué hora salir."]],
 when:(f,t)=>f&&t?`Llego el ${f} y me voy el ${t}.`:f?`Llego el ${f}. Busca mi fecha de salida en mi correo y calendario conectados, o pregúntame.`:t?`Me voy el ${t}. Busca mi fecha de llegada en mi correo y calendario conectados, o pregúntame.`:"Busca las fechas de mi viaje en mi correo y calendario conectados. Si no las encuentras, pregúntame.",
 place:(c,a)=>(c?"Ciudad: "+c+".":"Ciudad: tómala de mi correo, calendario o chats, o pregúntame.")+(a?" Me alojo cerca de: "+a+".":""),
 build:(p,w,known,q,d)=>`Eres mi concierge de viaje. ${p} Hoy es ${d}.
 ${w}
 
-Primero, usa lo que ya sabes de mí: memoria, chats anteriores y apps conectadas. Di en una línea qué supones: ${known?"":"mis fechas, "}cuántas personas viajan y nuestros gustos. Pregunta solo lo que falte, en 3 preguntas cortas o menos. Si no sabes cuántas personas viajan, pregunta siempre. No esperes mi respuesta: da ya una primera versión.
+Usa lo que sabes de mí: memoria, chats y apps conectadas. Primero di en una línea qué supones: ${known?"":"mis fechas, "}cuántas personas viajan y nuestros gustos. Pregunta solo lo que falte (3 preguntas cortas o menos), y siempre cuántos viajan si no lo sabes. Da ya una primera versión.
 
-Escribe una guía corta para llegar listos, con estas partes:
+Escribe una guía corta, para leer en el teléfono, con:
 ${q}
 
-Busca en la web información actual. Revisa clima, horarios y feriados de mis fechas. Agrega enlaces para horarios y precios. Que se lea fácil en el teléfono. Si no puedes confirmar algo, dilo. No adivines.`}};
+Busca en la web datos actuales. Revisa clima, horarios y feriados de mis fechas. Pon enlaces a horarios y precios. Si no puedes confirmar algo, dilo. No adivines.`}};
 const $=i=>document.getElementById(i),apps=["ChatGPT","Claude","Gemini"];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("arrive."+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("arrive."+k,JSON.stringify(v))}catch{}}};
 // The link can carry the place: #city=Rome&area=Trastevere&lang=es. It stays in the browser: a server never sees it.
 // Anyone can write a link, so a place keeps only the characters of a place name, 40 at most, and reaches the page as text.
 const place=s=>[...String(s??"").normalize("NFC").replace(/[^\p{L}\p{M}\p{N} .,'’()\/-]/gu," ").replace(/\s+/g," ").trim()].slice(0,40).join("").trim();
-let lang="en",picks=[0,1,2,3,4,5],ticks=store.get("ticks",{}),text="";
+let lang="en",picks=T.en.qs.map((_,i)=>i),ticks=store.get("ticks",{}),text="";
 function readLink(){
   const p=new URLSearchParams(location.hash.slice(1));
   $("city").value=place(p.get("city"));$("area").value=place(p.get("area"));
