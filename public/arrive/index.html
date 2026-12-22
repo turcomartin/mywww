@@ -37,6 +37,8 @@ button,.app{font:600 16px/1.25 Figtree,system-ui,sans-serif;min-height:44px;bord
 #hotel summary::after{content:"+";margin-inline-start:auto;font-size:24px;font-weight:400}#hotel [open] summary::after{content:"–"}
 #hotel dl{margin:6px 0 16px;display:grid;gap:12px}#hotel dt{font-weight:600}#hotel dd{margin:0;overflow-wrap:anywhere}#hotel dd a{color:inherit;display:inline-block;padding:4px 0}
 #leave{padding:0 14px;font-size:15px}
+#forhotels{margin-inline-end:auto;display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600}
+#business .app{margin-top:14px}
 .place{display:grid;gap:26px}.place h2{margin-bottom:-6px}
 label.f{display:block;font-weight:600}label.f span{font-weight:400;color:var(--soft)}
 label.f input{display:block;width:100%;height:50px;margin-top:6px;padding:0 14px;border-radius:12px;border:1.5px solid var(--soft);background:var(--card);color:var(--ink);font:500 17px Figtree,system-ui,sans-serif}
@@ -68,7 +70,7 @@ button.app{width:100%;background:var(--card);border-color:var(--line);color:var(
 <body>
 <header>
 <div>
-<div class="lang" role="group" aria-label="Language / Idioma"><button id="en" lang="en" aria-label="English">EN</button><button id="es" lang="es" aria-label="Español">ES</button></div>
+<div class="lang" role="group" aria-label="Language / Idioma"><a id="forhotels" href="/arrive/card/" data-t="forhotels"></a><button id="en" lang="en" aria-label="English">EN</button><button id="es" lang="es" aria-label="Español">ES</button></div>
 <h1 id="title"></h1>
 <p id="hi" hidden></p>
 <p id="sub"></p>
@@ -133,11 +135,12 @@ button.app{width:100%;background:var(--card);border-color:var(--line);color:var(
 <p id="said" role="status"></p>
 <p class="note" data-t="note"></p>
 </section>
+<section id="business"><h2 data-t="own"></h2><p class="note" style="margin-top:6px" data-t="ownnote"></p><a class="app" href="/arrive/card/"><span data-t="design"></span></a></section>
 </main>
 <script>
 {
 const T={
-en:{hello:c=>c?"Let’s plan your trip to "+c:"Let’s plan your trip",sub:"Tell us a little about it, and your own AI app writes your city guide, with today’s information.",where:"Where are you going?",welcome:h=>"Welcome to "+h,settle:"Tell us what you need, and your own AI app writes your guide, with today’s information and your hotel’s own tips.",by:h=>"What "+h+" wants you to know",leaving:"When do you leave?",
+en:{hello:c=>c?"Let’s plan your trip to "+c:"Let’s plan your trip",sub:"Tell us a little about it, and your own AI app writes your city guide, with today’s information.",where:"Where are you going?",forhotels:"For hotels",own:"Do you run a hotel?",ownnote:"Put this page on a card in your rooms, with your logo and your own tips.",design:"Design your card",welcome:h=>"Welcome to "+h,settle:"Tell us what you need, and your own AI app writes your guide, with today’s information and your hotel’s own tips.",by:h=>"What "+h+" wants you to know",leaving:"When do you leave?",
 knows:"All of this goes to your AI with your message, so you can ask about it.",leave:"Not staying here? Start without this",stayLookup:"Fill it in, or leave it empty and let your AI find it in your calendar or inbox. If your AI needs access, it will ask you.",visit:"Open",some:"We picked a few for you. Tap to add one or take one out.",
 city:"Which city?",nocity:"Not decided yet? Leave it empty and your AI will look for it or ask you.",area:"Where are you staying?",optional:"(optional)",hintCity:"Rome, for example",hintArea:"A hotel or a neighborhood",dates:"When are you going?",from:"You arrive on",to:"You leave on",lookup:"Fill these in, or leave them empty and let your AI find your dates in your calendar or inbox, if you’ve connected them. If it can’t find them, it will ask you.",wrong:"It looks like you leave before you arrive. Could you check the dates? For now, your message leaves out the day you leave.",
 ask:"What can we help you with?",many:"You start with everything. Tap what you don’t need, and we’ll take it out.",one:"You have 1 topic in your message.",more:n=>"You have "+n+" topics in your message.",keep:"Keep at least one, so your AI has something to answer.",message:"Here’s your message",what:"This is what your AI will read. You don’t have to change anything, just send it. If you’re curious, scroll to read it all.",copy:"Copy",open:"Where do you want to open it?",press:"It’s ready, just send it",paste:"Paste it, then send it",share:"Share it with another app",menu:"Pick one on your phone",
@@ -176,7 +179,7 @@ Write a short arrival guide, easy to read on a phone, with:
 ${q}
 
 Search the web for current information. Check weather, opening hours and holidays for my dates. Add links for hours and prices. If you cannot check something, say so. Do not guess.`},
-es:{hello:c=>c?"Preparemos tu viaje a "+c:"Preparemos tu viaje",sub:"Cuéntanos un poco, y tu propia app de IA te escribe la guía de la ciudad, con información de hoy.",where:"¿A dónde vas?",welcome:h=>"Te damos la bienvenida a "+h,settle:"Cuéntanos qué necesitas, y tu propia app de IA te escribe la guía, con información de hoy y los consejos de tu hotel.",by:h=>"Lo que "+h+" quiere contarte",leaving:"¿Cuándo te vas?",
+es:{hello:c=>c?"Preparemos tu viaje a "+c:"Preparemos tu viaje",sub:"Cuéntanos un poco, y tu propia app de IA te escribe la guía de la ciudad, con información de hoy.",where:"¿A dónde vas?",forhotels:"Para hoteles",own:"¿Tienes un hotel?",ownnote:"Pon esta página en una tarjeta en tus habitaciones, con tu logo y tus propios consejos.",design:"Diseña tu tarjeta",welcome:h=>"Te damos la bienvenida a "+h,settle:"Cuéntanos qué necesitas, y tu propia app de IA te escribe la guía, con información de hoy y los consejos de tu hotel.",by:h=>"Lo que "+h+" quiere contarte",leaving:"¿Cuándo te vas?",
 knows:"Todo esto le llega a tu IA con tu mensaje, así puedes preguntarle por ello.",leave:"¿No te quedas aquí? Empieza sin esto",stayLookup:"Complétala, o déjala vacía y que tu IA la busque en tu calendario o tu correo. Si tu IA necesita acceso, te lo pide.",visit:"Abrir",some:"Ya elegimos algunos. Toca para agregar o sacar.",
 city:"¿A qué ciudad?",nocity:"¿Todavía no lo sabes? Déjalo vacío, y tu IA busca la ciudad o te pregunta.",area:"¿Dónde te quedas?",optional:"(opcional)",hintCity:"Por ejemplo, Roma",hintArea:"Un hotel o un barrio",dates:"¿Cuándo viajas?",from:"Llegas el",to:"Te vas el",lookup:"Completa tus fechas, o déjalas vacías y que tu IA las busque en tu calendario o tu correo, si los tienes conectados. Si no las encuentra, te pregunta.",wrong:"Parece que te vas antes de llegar. ¿Revisas las fechas? Por ahora, tu mensaje no incluye el día en que te vas.",
 ask:"¿En qué te ayudamos?",many:"Empiezas con todo elegido. Toca lo que no necesites y lo sacamos.",one:"Tienes 1 tema en tu mensaje.",more:n=>"Tienes "+n+" temas en tu mensaje.",keep:"Deja al menos uno, así tu IA tiene algo que responder.",message:"Este es tu mensaje",what:"Esto es lo que va a leer tu IA. No tienes que cambiar nada, solo enviarlo. Si te da curiosidad, desliza para leerlo todo.",copy:"Copiar",open:"¿Dónde quieres abrirlo?",press:"Ya está listo, envíalo",paste:"Pégalo y envíalo",share:"Compartirlo con otra app",menu:"Elígela en tu teléfono",
@@ -301,6 +304,7 @@ function draw(){
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
   // With a hotel that gives its city, the guest has no place to fill in.
   const h=hotel.hotel,set=!!(h&&place($("city").value)),facts=h?shared():[];
+  $("forhotels").hidden=$("business").hidden=!!h; // a guest of a hotel sees only that hotel
   $("hotel").hidden=!h;$("hi").hidden=!hotel.hi;$("hi").textContent=hotel.hi||"";$("sub").textContent=h?t.settle:t.sub;$("many").textContent=h?t.some:t.many;
   document.querySelectorAll(".guess").forEach(e=>e.hidden=set);
   $("wheretitle").textContent=set?t.leaving:t.where;$("datestitle").textContent=h?t.leaving:t.dates;$("datesline").hidden=set;$("fromline").hidden=!!h;$("lookup").textContent=h?t.stayLookup:t.lookup;
