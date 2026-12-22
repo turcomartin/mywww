@@ -1,0 +1,1365 @@
+PASS android-dark loads 200 
+PASS android-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS android-dark light or dark colors rgb(28, 10, 23)
+PASS android-dark no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark arrow keys turn the card, and back % of the picture that differs: 10.90,0.00,7.05,0.00
+PASS android-dark Enter on Back 
+PASS android-dark Space on Front 
+PASS android-dark Home and End move the fold slider 
+PASS android-dark Tab reaches every control, each in view with a focus ring 51 of 51 [] missing 
+PASS android-dark the focus stays on the color after Enter 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 12 FAIL 0
+PASS android-dark loads 200 
+PASS android-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS android-dark light or dark colors rgb(28, 10, 23)
+PASS android-dark no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark logo in: logo.svg front changes, back changes
+PASS android-dark its controls show 
+PASS android-dark logo out front changes, back changes
+PASS android-dark logo in: logo.png front changes, back changes
+PASS android-dark its controls show 
+PASS android-dark logo out front changes, back changes
+PASS android-dark logo in: logo.jpg front changes, back changes
+PASS android-dark its controls show 
+PASS android-dark logo out front changes, back changes
+PASS android-dark logo in: logo.webp front changes, back changes
+PASS android-dark its controls show 
+PASS android-dark a bad logo file gives a message, the logo stays 
+PASS android-dark no sideways overflow: bad logo message, own colors {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark logo size front changes, back changes
+PASS android-dark logo on white front changes, back changes
+PASS android-dark words with a logo (back) front same, back changes
+PASS android-dark colors with a logo front changes, back changes
+PASS android-dark sparkles with a logo front changes, back changes
+PASS android-dark legend with a logo (back) front same, back changes
+PASS android-dark size with a logo 
+PASS android-dark all choices stay after a reload 
+PASS android-dark 3D view changes: title 
+PASS android-dark 3D view changes: colors 
+PASS android-dark 3D view changes: sparkles 
+PASS android-dark 3D view changes: legend 
+PASS android-dark 3D view changes: size 
+PASS android-dark 3D view changes: logo out 
+PASS android-dark 3D view changes: table 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 34 FAIL 0
+PASS android-dark loads 200 
+PASS android-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS android-dark light or dark colors rgb(28, 10, 23)
+PASS android-dark no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark a title of your own (front) front changes, back same
+PASS android-dark a line of your own (front) front changes, back same
+PASS android-dark a legend of your own (front) front changes, back same
+PASS android-dark pick a legend front changes, back same
+PASS android-dark no legend front changes, back same
+PASS android-dark pick a ready text front changes, back same
+PASS android-dark the language of the front front changes, back same
+PASS android-dark a title of your own (back) front same, back changes
+PASS android-dark a legend (back) front same, back changes
+PASS android-dark the same on both sides front same, back changes
+PASS android-dark the side tabs go away 
+PASS android-dark a city front changes, back changes
+PASS android-dark an area front changes, back changes
+PASS android-dark colors: night front changes, back changes
+PASS android-dark colors: sea front changes, back changes
+PASS android-dark colors: paper front changes, back changes
+PASS android-dark your own background front changes, back changes
+PASS android-dark hard to read colors give a warning 
+PASS android-dark your own text color front changes, back changes
+PASS android-dark the warning goes 
+PASS android-dark lettering: modern front changes, back changes
+PASS android-dark lettering: classic front changes, back changes
+PASS android-dark sparkles inside the QR front changes, back changes
+PASS android-dark no sparkles front changes, back changes
+PASS android-dark sparkles by the title front changes, back changes
+PASS android-dark no skyline front changes, back changes
+PASS android-dark size s: sheet and papers 375x1310 a4,letter
+PASS android-dark size l: sheet and papers 525x1910 a3,tabloid
+PASS android-dark size m: sheet and papers 425x1410 a4
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 35 FAIL 0
+PASS android-dark loads 200 
+PASS android-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS android-dark light or dark colors rgb(28, 10, 23)
+PASS android-dark no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark Side turns the card 
+PASS android-dark Back turns the card 
+PASS android-dark Front comes back to the same picture 
+PASS android-dark finger drag turns the card, the page does not move 
+PASS android-dark a finger swipe up on the card scrolls the page 86
+PASS android-dark the whole card shows at every fold cut at the bottom at fold 
+PASS android-dark tap on the slider folds the card 29
+PASS android-dark the card stays in view while you scroll 1500,0,318.8125,839
+PASS android-dark Flat shows the sheet 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 15 FAIL 0
+PASS android-dark loads 200 
+PASS android-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS android-dark light or dark colors rgb(28, 10, 23)
+PASS android-dark no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark typing in the middle of a title aXYbcd
+PASS android-dark Enter in the middle of the line keeps the cursor there "one x two"
+PASS android-dark Start again: back to the first card 
+PASS android-dark ES: every text of the page changes same: 
+PASS android-dark no sideways overflow: ES {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark ES words on the front 
+PASS android-dark no sideways overflow: ES, all controls open {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark ES stays after a reload 
+PASS android-dark back to EN 
+PASS android-dark no sideways overflow: very long words {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 16 FAIL 0
+PASS android-light loads 200 
+PASS android-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS android-light light or dark colors rgb(255, 250, 245)
+PASS android-light no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light arrow keys turn the card, and back % of the picture that differs: 10.90,0.00,7.05,0.00
+PASS android-light Enter on Back 
+PASS android-light Space on Front 
+PASS android-light Home and End move the fold slider 
+PASS android-light Tab reaches every control, each in view with a focus ring 51 of 51 [] missing 
+PASS android-light the focus stays on the color after Enter 
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 12 FAIL 0
+PASS android-light loads 200 
+PASS android-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS android-light light or dark colors rgb(255, 250, 245)
+PASS android-light no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light logo in: logo.svg front changes, back changes
+PASS android-light its controls show 
+PASS android-light logo out front changes, back changes
+PASS android-light logo in: logo.png front changes, back changes
+PASS android-light its controls show 
+PASS android-light logo out front changes, back changes
+PASS android-light logo in: logo.jpg front changes, back changes
+PASS android-light its controls show 
+PASS android-light logo out front changes, back changes
+PASS android-light logo in: logo.webp front changes, back changes
+PASS android-light its controls show 
+PASS android-light a bad logo file gives a message, the logo stays 
+PASS android-light no sideways overflow: bad logo message, own colors {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light logo size front changes, back changes
+PASS android-light logo on white front changes, back changes
+PASS android-light words with a logo (back) front same, back changes
+PASS android-light colors with a logo front changes, back changes
+PASS android-light sparkles with a logo front changes, back changes
+PASS android-light legend with a logo (back) front same, back changes
+PASS android-light size with a logo 
+PASS android-light all choices stay after a reload 
+PASS android-light 3D view changes: title 
+PASS android-light 3D view changes: colors 
+PASS android-light 3D view changes: sparkles 
+PASS android-light 3D view changes: legend 
+PASS android-light 3D view changes: size 
+PASS android-light 3D view changes: logo out 
+PASS android-light 3D view changes: table 
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 34 FAIL 0
+PASS android-light loads 200 
+PASS android-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS android-light light or dark colors rgb(255, 250, 245)
+PASS android-light no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light a title of your own (front) front changes, back same
+PASS android-light a line of your own (front) front changes, back same
+PASS android-light a legend of your own (front) front changes, back same
+PASS android-light pick a legend front changes, back same
+PASS android-light no legend front changes, back same
+PASS android-light pick a ready text front changes, back same
+PASS android-light the language of the front front changes, back same
+PASS android-light a title of your own (back) front same, back changes
+PASS android-light a legend (back) front same, back changes
+PASS android-light the same on both sides front same, back changes
+PASS android-light the side tabs go away 
+PASS android-light a city front changes, back changes
+PASS android-light an area front changes, back changes
+PASS android-light colors: night front changes, back changes
+PASS android-light colors: sea front changes, back changes
+PASS android-light colors: paper front changes, back changes
+PASS android-light your own background front changes, back changes
+PASS android-light hard to read colors give a warning 
+PASS android-light your own text color front changes, back changes
+PASS android-light the warning goes 
+PASS android-light lettering: modern front changes, back changes
+PASS android-light lettering: classic front changes, back changes
+PASS android-light sparkles inside the QR front changes, back changes
+PASS android-light no sparkles front changes, back changes
+PASS android-light sparkles by the title front changes, back changes
+PASS android-light no skyline front changes, back changes
+PASS android-light size s: sheet and papers 375x1310 a4,letter
+PASS android-light size l: sheet and papers 525x1910 a3,tabloid
+PASS android-light size m: sheet and papers 425x1410 a4
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 35 FAIL 0
+PASS android-light loads 200 
+PASS android-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS android-light light or dark colors rgb(255, 250, 245)
+PASS android-light no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light Side turns the card 
+PASS android-light Back turns the card 
+PASS android-light Front comes back to the same picture 
+PASS android-light finger drag turns the card, the page does not move 
+PASS android-light a finger swipe up on the card scrolls the page 85
+PASS android-light the whole card shows at every fold cut at the bottom at fold 
+PASS android-light tap on the slider folds the card 29
+PASS android-light the card stays in view while you scroll 1500,0,318.8125,839
+PASS android-light Flat shows the sheet 
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 15 FAIL 0
+PASS android-light loads 200 
+PASS android-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS android-light light or dark colors rgb(255, 250, 245)
+PASS android-light no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light typing in the middle of a title aXYbcd
+PASS android-light Enter in the middle of the line keeps the cursor there "one x two"
+PASS android-light Start again: back to the first card 
+PASS android-light ES: every text of the page changes same: 
+PASS android-light no sideways overflow: ES {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light ES words on the front 
+PASS android-light no sideways overflow: ES, all controls open {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light ES stays after a reload 
+PASS android-light back to EN 
+PASS android-light no sideways overflow: very long words {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 16 FAIL 0
+PASS desktop-dark loads 200 
+PASS desktop-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS desktop-dark light or dark colors rgb(28, 10, 23)
+PASS desktop-dark no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark arrow keys turn the card, and back % of the picture that differs: 11.97,0.00,7.66,0.00
+PASS desktop-dark Enter on Back 
+PASS desktop-dark Space on Front 
+PASS desktop-dark Home and End move the fold slider 
+PASS desktop-dark Tab reaches every control, each in view with a focus ring 51 of 51 [] missing 
+PASS desktop-dark the focus stays on the color after Enter 
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 12 FAIL 0
+PASS desktop-dark loads 200 
+PASS desktop-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS desktop-dark light or dark colors rgb(28, 10, 23)
+PASS desktop-dark no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark logo in: logo.svg front changes, back changes
+PASS desktop-dark its controls show 
+PASS desktop-dark logo out front changes, back changes
+PASS desktop-dark logo in: logo.png front changes, back changes
+PASS desktop-dark its controls show 
+PASS desktop-dark logo out front changes, back changes
+PASS desktop-dark logo in: logo.jpg front changes, back changes
+PASS desktop-dark its controls show 
+PASS desktop-dark logo out front changes, back changes
+PASS desktop-dark logo in: logo.webp front changes, back changes
+PASS desktop-dark its controls show 
+PASS desktop-dark a bad logo file gives a message, the logo stays 
+PASS desktop-dark no sideways overflow: bad logo message, own colors {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark logo size front changes, back changes
+PASS desktop-dark logo on white front changes, back changes
+PASS desktop-dark words with a logo (back) front same, back changes
+PASS desktop-dark colors with a logo front changes, back changes
+PASS desktop-dark sparkles with a logo front changes, back changes
+PASS desktop-dark legend with a logo (back) front same, back changes
+PASS desktop-dark size with a logo 
+PASS desktop-dark all choices stay after a reload 
+PASS desktop-dark 3D view changes: title 
+PASS desktop-dark 3D view changes: colors 
+PASS desktop-dark 3D view changes: sparkles 
+PASS desktop-dark 3D view changes: legend 
+PASS desktop-dark 3D view changes: size 
+PASS desktop-dark 3D view changes: logo out 
+PASS desktop-dark 3D view changes: table 
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 34 FAIL 0
+PASS desktop-dark loads 200 
+PASS desktop-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS desktop-dark light or dark colors rgb(28, 10, 23)
+PASS desktop-dark no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark a title of your own (front) front changes, back same
+PASS desktop-dark a line of your own (front) front changes, back same
+PASS desktop-dark a legend of your own (front) front changes, back same
+PASS desktop-dark pick a legend front changes, back same
+PASS desktop-dark no legend front changes, back same
+PASS desktop-dark pick a ready text front changes, back same
+PASS desktop-dark the language of the front front changes, back same
+PASS desktop-dark a title of your own (back) front same, back changes
+PASS desktop-dark a legend (back) front same, back changes
+PASS desktop-dark the same on both sides front same, back changes
+PASS desktop-dark the side tabs go away 
+PASS desktop-dark a city front changes, back changes
+PASS desktop-dark an area front changes, back changes
+PASS desktop-dark colors: night front changes, back changes
+PASS desktop-dark colors: sea front changes, back changes
+PASS desktop-dark colors: paper front changes, back changes
+PASS desktop-dark your own background front changes, back changes
+PASS desktop-dark hard to read colors give a warning 
+PASS desktop-dark your own text color front changes, back changes
+PASS desktop-dark the warning goes 
+PASS desktop-dark lettering: modern front changes, back changes
+PASS desktop-dark lettering: classic front changes, back changes
+PASS desktop-dark sparkles inside the QR front changes, back changes
+PASS desktop-dark no sparkles front changes, back changes
+PASS desktop-dark sparkles by the title front changes, back changes
+PASS desktop-dark no skyline front changes, back changes
+PASS desktop-dark size s: sheet and papers 375x1310 a4,letter
+PASS desktop-dark size l: sheet and papers 525x1910 a3,tabloid
+PASS desktop-dark size m: sheet and papers 425x1410 a4
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 35 FAIL 0
+PASS desktop-dark loads 200 
+PASS desktop-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS desktop-dark light or dark colors rgb(28, 10, 23)
+PASS desktop-dark no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark Side turns the card 
+PASS desktop-dark Back turns the card 
+PASS desktop-dark Front comes back to the same picture 
+PASS desktop-dark mouse drag turns the card, the page does not move 
+PASS desktop-dark the card stops when the button is up 
+PASS desktop-dark the whole card shows at every fold cut at the bottom at fold 
+PASS desktop-dark mouse drag on the slider folds the card 29
+PASS desktop-dark the card stays in view while you scroll 1500,0,728,800
+PASS desktop-dark Flat shows the sheet 
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 15 FAIL 0
+PASS desktop-dark loads 200 
+PASS desktop-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS desktop-dark light or dark colors rgb(28, 10, 23)
+PASS desktop-dark no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark typing in the middle of a title aXYbcd
+PASS desktop-dark Enter in the middle of the line keeps the cursor there "one x two"
+PASS desktop-dark Start again: back to the first card 
+PASS desktop-dark ES: every text of the page changes same: 
+PASS desktop-dark no sideways overflow: ES {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark ES words on the front 
+PASS desktop-dark no sideways overflow: ES, all controls open {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark ES stays after a reload 
+PASS desktop-dark back to EN 
+PASS desktop-dark no sideways overflow: very long words {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 16 FAIL 0
+PASS desktop-light loads 200 
+PASS desktop-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS desktop-light light or dark colors rgb(255, 250, 245)
+PASS desktop-light no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light arrow keys turn the card, and back % of the picture that differs: 11.97,0.00,7.66,0.00
+PASS desktop-light Enter on Back 
+PASS desktop-light Space on Front 
+PASS desktop-light Home and End move the fold slider 
+PASS desktop-light Tab reaches every control, each in view with a focus ring 51 of 51 [] missing 
+PASS desktop-light the focus stays on the color after Enter 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 12 FAIL 0
+PASS desktop-light loads 200 
+PASS desktop-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS desktop-light light or dark colors rgb(255, 250, 245)
+PASS desktop-light no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light logo in: logo.svg front changes, back changes
+PASS desktop-light its controls show 
+PASS desktop-light logo out front changes, back changes
+PASS desktop-light logo in: logo.png front changes, back changes
+PASS desktop-light its controls show 
+PASS desktop-light logo out front changes, back changes
+PASS desktop-light logo in: logo.jpg front changes, back changes
+PASS desktop-light its controls show 
+PASS desktop-light logo out front changes, back changes
+PASS desktop-light logo in: logo.webp front changes, back changes
+PASS desktop-light its controls show 
+PASS desktop-light a bad logo file gives a message, the logo stays 
+PASS desktop-light no sideways overflow: bad logo message, own colors {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light logo size front changes, back changes
+PASS desktop-light logo on white front changes, back changes
+PASS desktop-light words with a logo (back) front same, back changes
+PASS desktop-light colors with a logo front changes, back changes
+PASS desktop-light sparkles with a logo front changes, back changes
+PASS desktop-light legend with a logo (back) front same, back changes
+PASS desktop-light size with a logo 
+PASS desktop-light all choices stay after a reload 
+PASS desktop-light 3D view changes: title 
+PASS desktop-light 3D view changes: colors 
+PASS desktop-light 3D view changes: sparkles 
+PASS desktop-light 3D view changes: legend 
+PASS desktop-light 3D view changes: size 
+PASS desktop-light 3D view changes: logo out 
+PASS desktop-light 3D view changes: table 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 34 FAIL 0
+PASS desktop-light loads 200 
+PASS desktop-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS desktop-light light or dark colors rgb(255, 250, 245)
+PASS desktop-light no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light a title of your own (front) front changes, back same
+PASS desktop-light a line of your own (front) front changes, back same
+PASS desktop-light a legend of your own (front) front changes, back same
+PASS desktop-light pick a legend front changes, back same
+PASS desktop-light no legend front changes, back same
+PASS desktop-light pick a ready text front changes, back same
+PASS desktop-light the language of the front front changes, back same
+PASS desktop-light a title of your own (back) front same, back changes
+PASS desktop-light a legend (back) front same, back changes
+PASS desktop-light the same on both sides front same, back changes
+PASS desktop-light the side tabs go away 
+PASS desktop-light a city front changes, back changes
+PASS desktop-light an area front changes, back changes
+PASS desktop-light colors: night front changes, back changes
+PASS desktop-light colors: sea front changes, back changes
+PASS desktop-light colors: paper front changes, back changes
+PASS desktop-light your own background front changes, back changes
+PASS desktop-light hard to read colors give a warning 
+PASS desktop-light your own text color front changes, back changes
+PASS desktop-light the warning goes 
+PASS desktop-light lettering: modern front changes, back changes
+PASS desktop-light lettering: classic front changes, back changes
+PASS desktop-light sparkles inside the QR front changes, back changes
+PASS desktop-light no sparkles front changes, back changes
+PASS desktop-light sparkles by the title front changes, back changes
+PASS desktop-light no skyline front changes, back changes
+PASS desktop-light size s: sheet and papers 375x1310 a4,letter
+PASS desktop-light size l: sheet and papers 525x1910 a3,tabloid
+PASS desktop-light size m: sheet and papers 425x1410 a4
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 35 FAIL 0
+PASS desktop-light loads 200 
+PASS desktop-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS desktop-light light or dark colors rgb(255, 250, 245)
+PASS desktop-light no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light Side turns the card 
+PASS desktop-light Back turns the card 
+PASS desktop-light Front comes back to the same picture 
+PASS desktop-light mouse drag turns the card, the page does not move 
+PASS desktop-light the card stops when the button is up 
+PASS desktop-light the whole card shows at every fold cut at the bottom at fold 
+PASS desktop-light mouse drag on the slider folds the card 29
+PASS desktop-light the card stays in view while you scroll 1500,0,728,800
+PASS desktop-light Flat shows the sheet 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 15 FAIL 0
+PASS desktop-light loads 200 
+PASS desktop-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS desktop-light light or dark colors rgb(255, 250, 245)
+PASS desktop-light no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light typing in the middle of a title aXYbcd
+PASS desktop-light Enter in the middle of the line keeps the cursor there "one x two"
+PASS desktop-light Start again: back to the first card 
+PASS desktop-light ES: every text of the page changes same: 
+PASS desktop-light no sideways overflow: ES {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light ES words on the front 
+PASS desktop-light no sideways overflow: ES, all controls open {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light ES stays after a reload 
+PASS desktop-light back to EN 
+PASS desktop-light no sideways overflow: very long words {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 16 FAIL 0
+PASS iphone-dark loads 200 
+PASS iphone-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS iphone-dark light or dark colors rgb(28, 10, 23)
+PASS iphone-dark no sideways overflow: start {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark arrow keys turn the card, and back % of the picture that differs: 9.22,0.00,5.91,0.00
+PASS iphone-dark Enter on Back 
+PASS iphone-dark Space on Front 
+PASS iphone-dark Home and End move the fold slider 
+PASS iphone-dark Tab reaches every control, each in view with a focus ring 51 of 51 [] missing 
+PASS iphone-dark the focus stays on the color after Enter 
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 12 FAIL 0
+PASS iphone-dark loads 200 
+PASS iphone-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS iphone-dark light or dark colors rgb(28, 10, 23)
+PASS iphone-dark no sideways overflow: start {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark logo in: logo.svg front changes, back changes
+PASS iphone-dark its controls show 
+PASS iphone-dark logo out front changes, back changes
+PASS iphone-dark logo in: logo.png front changes, back changes
+PASS iphone-dark its controls show 
+PASS iphone-dark logo out front changes, back changes
+PASS iphone-dark logo in: logo.jpg front changes, back changes
+PASS iphone-dark its controls show 
+PASS iphone-dark logo out front changes, back changes
+PASS iphone-dark logo in: logo.webp front changes, back changes
+PASS iphone-dark its controls show 
+PASS iphone-dark a bad logo file gives a message, the logo stays 
+PASS iphone-dark no sideways overflow: bad logo message, own colors {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark logo size front changes, back changes
+PASS iphone-dark logo on white front changes, back changes
+PASS iphone-dark words with a logo (back) front same, back changes
+PASS iphone-dark colors with a logo front changes, back changes
+PASS iphone-dark sparkles with a logo front changes, back changes
+PASS iphone-dark legend with a logo (back) front same, back changes
+PASS iphone-dark size with a logo 
+PASS iphone-dark all choices stay after a reload 
+PASS iphone-dark 3D view changes: title 
+PASS iphone-dark 3D view changes: colors 
+PASS iphone-dark 3D view changes: sparkles 
+PASS iphone-dark 3D view changes: legend 
+PASS iphone-dark 3D view changes: size 
+PASS iphone-dark 3D view changes: logo out 
+PASS iphone-dark 3D view changes: table 
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 34 FAIL 0
+PASS iphone-dark loads 200 
+PASS iphone-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS iphone-dark light or dark colors rgb(28, 10, 23)
+PASS iphone-dark no sideways overflow: start {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark a title of your own (front) front changes, back same
+PASS iphone-dark a line of your own (front) front changes, back same
+PASS iphone-dark a legend of your own (front) front changes, back same
+PASS iphone-dark pick a legend front changes, back same
+PASS iphone-dark no legend front changes, back same
+PASS iphone-dark pick a ready text front changes, back same
+PASS iphone-dark the language of the front front changes, back same
+PASS iphone-dark a title of your own (back) front same, back changes
+PASS iphone-dark a legend (back) front same, back changes
+PASS iphone-dark the same on both sides front same, back changes
+PASS iphone-dark the side tabs go away 
+PASS iphone-dark a city front changes, back changes
+PASS iphone-dark an area front changes, back changes
+PASS iphone-dark colors: night front changes, back changes
+PASS iphone-dark colors: sea front changes, back changes
+PASS iphone-dark colors: paper front changes, back changes
+PASS iphone-dark your own background front changes, back changes
+PASS iphone-dark hard to read colors give a warning 
+PASS iphone-dark your own text color front changes, back changes
+PASS iphone-dark the warning goes 
+PASS iphone-dark lettering: modern front changes, back changes
+PASS iphone-dark lettering: classic front changes, back changes
+PASS iphone-dark sparkles inside the QR front changes, back changes
+PASS iphone-dark no sparkles front changes, back changes
+PASS iphone-dark sparkles by the title front changes, back changes
+PASS iphone-dark no skyline front changes, back changes
+PASS iphone-dark size s: sheet and papers 375x1310 a4,letter
+PASS iphone-dark size l: sheet and papers 525x1910 a3,tabloid
+PASS iphone-dark size m: sheet and papers 425x1410 a4
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 35 FAIL 0
+PASS iphone-dark loads 200 
+PASS iphone-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS iphone-dark light or dark colors rgb(28, 10, 23)
+PASS iphone-dark no sideways overflow: start {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark Side turns the card 
+PASS iphone-dark Back turns the card 
+PASS iphone-dark Front comes back to the same picture 
+PASS iphone-dark finger drag turns the card, the page does not move 
+PASS iphone-dark a finger swipe up on the card scrolls the page 87
+PASS iphone-dark the whole card shows at every fold cut at the bottom at fold 
+PASS iphone-dark tap on the slider folds the card 29
+PASS iphone-dark the card stays in view while you scroll 1500,0,252.3125,664
+PASS iphone-dark Flat shows the sheet 
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 15 FAIL 0
+PASS iphone-dark loads 200 
+PASS iphone-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS iphone-dark light or dark colors rgb(28, 10, 23)
+PASS iphone-dark no sideways overflow: start {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark typing in the middle of a title aXYbcd
+PASS iphone-dark Enter in the middle of the line keeps the cursor there "one x two"
+PASS iphone-dark Start again: back to the first card 
+PASS iphone-dark ES: every text of the page changes same: 
+PASS iphone-dark no sideways overflow: ES {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark ES words on the front 
+PASS iphone-dark no sideways overflow: ES, all controls open {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark ES stays after a reload 
+PASS iphone-dark back to EN 
+PASS iphone-dark no sideways overflow: very long words {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 16 FAIL 0
+PASS iphone-light loads 200 
+PASS iphone-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS iphone-light light or dark colors rgb(255, 250, 245)
+PASS iphone-light no sideways overflow: start {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light arrow keys turn the card, and back % of the picture that differs: 9.22,0.00,5.91,0.00
+PASS iphone-light Enter on Back 
+PASS iphone-light Space on Front 
+PASS iphone-light Home and End move the fold slider 
+PASS iphone-light Tab reaches every control, each in view with a focus ring 51 of 51 [] missing 
+PASS iphone-light the focus stays on the color after Enter 
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 12 FAIL 0
+PASS iphone-light loads 200 
+PASS iphone-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS iphone-light light or dark colors rgb(255, 250, 245)
+PASS iphone-light no sideways overflow: start {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light logo in: logo.svg front changes, back changes
+PASS iphone-light its controls show 
+PASS iphone-light logo out front changes, back changes
+PASS iphone-light logo in: logo.png front changes, back changes
+PASS iphone-light its controls show 
+PASS iphone-light logo out front changes, back changes
+PASS iphone-light logo in: logo.jpg front changes, back changes
+PASS iphone-light its controls show 
+PASS iphone-light logo out front changes, back changes
+PASS iphone-light logo in: logo.webp front changes, back changes
+PASS iphone-light its controls show 
+PASS iphone-light a bad logo file gives a message, the logo stays 
+PASS iphone-light no sideways overflow: bad logo message, own colors {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light logo size front changes, back changes
+PASS iphone-light logo on white front changes, back changes
+PASS iphone-light words with a logo (back) front same, back changes
+PASS iphone-light colors with a logo front changes, back changes
+PASS iphone-light sparkles with a logo front changes, back changes
+PASS iphone-light legend with a logo (back) front same, back changes
+PASS iphone-light size with a logo 
+PASS iphone-light all choices stay after a reload 
+PASS iphone-light 3D view changes: title 
+PASS iphone-light 3D view changes: colors 
+PASS iphone-light 3D view changes: sparkles 
+PASS iphone-light 3D view changes: legend 
+PASS iphone-light 3D view changes: size 
+PASS iphone-light 3D view changes: logo out 
+PASS iphone-light 3D view changes: table 
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 34 FAIL 0
+PASS iphone-light loads 200 
+PASS iphone-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS iphone-light light or dark colors rgb(255, 250, 245)
+PASS iphone-light no sideways overflow: start {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light a title of your own (front) front changes, back same
+PASS iphone-light a line of your own (front) front changes, back same
+PASS iphone-light a legend of your own (front) front changes, back same
+PASS iphone-light pick a legend front changes, back same
+PASS iphone-light no legend front changes, back same
+PASS iphone-light pick a ready text front changes, back same
+PASS iphone-light the language of the front front changes, back same
+PASS iphone-light a title of your own (back) front same, back changes
+PASS iphone-light a legend (back) front same, back changes
+PASS iphone-light the same on both sides front same, back changes
+PASS iphone-light the side tabs go away 
+PASS iphone-light a city front changes, back changes
+PASS iphone-light an area front changes, back changes
+PASS iphone-light colors: night front changes, back changes
+PASS iphone-light colors: sea front changes, back changes
+PASS iphone-light colors: paper front changes, back changes
+PASS iphone-light your own background front changes, back changes
+PASS iphone-light hard to read colors give a warning 
+PASS iphone-light your own text color front changes, back changes
+PASS iphone-light the warning goes 
+PASS iphone-light lettering: modern front changes, back changes
+PASS iphone-light lettering: classic front changes, back changes
+PASS iphone-light sparkles inside the QR front changes, back changes
+PASS iphone-light no sparkles front changes, back changes
+PASS iphone-light sparkles by the title front changes, back changes
+PASS iphone-light no skyline front changes, back changes
+PASS iphone-light size s: sheet and papers 375x1310 a4,letter
+PASS iphone-light size l: sheet and papers 525x1910 a3,tabloid
+PASS iphone-light size m: sheet and papers 425x1410 a4
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 35 FAIL 0
+PASS iphone-light loads 200 
+PASS iphone-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS iphone-light light or dark colors rgb(255, 250, 245)
+PASS iphone-light no sideways overflow: start {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light Side turns the card 
+PASS iphone-light Back turns the card 
+PASS iphone-light Front comes back to the same picture 
+PASS iphone-light finger drag turns the card, the page does not move 
+PASS iphone-light a finger swipe up on the card scrolls the page 83
+PASS iphone-light the whole card shows at every fold cut at the bottom at fold 
+PASS iphone-light tap on the slider folds the card 29
+PASS iphone-light the card stays in view while you scroll 1500,0,252.3125,664
+PASS iphone-light Flat shows the sheet 
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 15 FAIL 0
+PASS iphone-light loads 200 
+PASS iphone-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS iphone-light light or dark colors rgb(255, 250, 245)
+PASS iphone-light no sideways overflow: start {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light typing in the middle of a title aXYbcd
+PASS iphone-light Enter in the middle of the line keeps the cursor there "one x two"
+PASS iphone-light Start again: back to the first card 
+PASS iphone-light ES: every text of the page changes same: 
+PASS iphone-light no sideways overflow: ES {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light ES words on the front 
+PASS iphone-light no sideways overflow: ES, all controls open {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light ES stays after a reload 
+PASS iphone-light back to EN 
+PASS iphone-light no sideways overflow: very long words {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 16 FAIL 0
+PASS narrow-dark loads 200 
+PASS narrow-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS narrow-dark light or dark colors rgb(28, 10, 23)
+PASS narrow-dark no sideways overflow: start {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark arrow keys turn the card, and back % of the picture that differs: 10.95,0.00,6.99,0.00
+PASS narrow-dark Enter on Back 
+PASS narrow-dark Space on Front 
+PASS narrow-dark Home and End move the fold slider 
+PASS narrow-dark Tab reaches every control, each in view with a focus ring 51 of 51 [] missing 
+PASS narrow-dark the focus stays on the color after Enter 
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 12 FAIL 0
+PASS narrow-dark loads 200 
+PASS narrow-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS narrow-dark light or dark colors rgb(28, 10, 23)
+PASS narrow-dark no sideways overflow: start {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark logo in: logo.svg front changes, back changes
+PASS narrow-dark its controls show 
+PASS narrow-dark logo out front changes, back changes
+PASS narrow-dark logo in: logo.png front changes, back changes
+PASS narrow-dark its controls show 
+PASS narrow-dark logo out front changes, back changes
+PASS narrow-dark logo in: logo.jpg front changes, back changes
+PASS narrow-dark its controls show 
+PASS narrow-dark logo out front changes, back changes
+PASS narrow-dark logo in: logo.webp front changes, back changes
+PASS narrow-dark its controls show 
+PASS narrow-dark a bad logo file gives a message, the logo stays 
+PASS narrow-dark no sideways overflow: bad logo message, own colors {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark logo size front changes, back changes
+PASS narrow-dark logo on white front changes, back changes
+PASS narrow-dark words with a logo (back) front same, back changes
+PASS narrow-dark colors with a logo front changes, back changes
+PASS narrow-dark sparkles with a logo front changes, back changes
+PASS narrow-dark legend with a logo (back) front same, back changes
+PASS narrow-dark size with a logo 
+PASS narrow-dark all choices stay after a reload 
+PASS narrow-dark 3D view changes: title 
+PASS narrow-dark 3D view changes: colors 
+PASS narrow-dark 3D view changes: sparkles 
+PASS narrow-dark 3D view changes: legend 
+PASS narrow-dark 3D view changes: size 
+PASS narrow-dark 3D view changes: logo out 
+PASS narrow-dark 3D view changes: table 
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 34 FAIL 0
+PASS narrow-dark loads 200 
+PASS narrow-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS narrow-dark light or dark colors rgb(28, 10, 23)
+PASS narrow-dark no sideways overflow: start {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark a title of your own (front) front changes, back same
+PASS narrow-dark a line of your own (front) front changes, back same
+PASS narrow-dark a legend of your own (front) front changes, back same
+PASS narrow-dark pick a legend front changes, back same
+PASS narrow-dark no legend front changes, back same
+PASS narrow-dark pick a ready text front changes, back same
+PASS narrow-dark the language of the front front changes, back same
+PASS narrow-dark a title of your own (back) front same, back changes
+PASS narrow-dark a legend (back) front same, back changes
+PASS narrow-dark the same on both sides front same, back changes
+PASS narrow-dark the side tabs go away 
+PASS narrow-dark a city front changes, back changes
+PASS narrow-dark an area front changes, back changes
+PASS narrow-dark colors: night front changes, back changes
+PASS narrow-dark colors: sea front changes, back changes
+PASS narrow-dark colors: paper front changes, back changes
+PASS narrow-dark your own background front changes, back changes
+PASS narrow-dark hard to read colors give a warning 
+PASS narrow-dark your own text color front changes, back changes
+PASS narrow-dark the warning goes 
+PASS narrow-dark lettering: modern front changes, back changes
+PASS narrow-dark lettering: classic front changes, back changes
+PASS narrow-dark sparkles inside the QR front changes, back changes
+PASS narrow-dark no sparkles front changes, back changes
+PASS narrow-dark sparkles by the title front changes, back changes
+PASS narrow-dark no skyline front changes, back changes
+PASS narrow-dark size s: sheet and papers 375x1310 a4,letter
+PASS narrow-dark size l: sheet and papers 525x1910 a3,tabloid
+PASS narrow-dark size m: sheet and papers 425x1410 a4
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 35 FAIL 0
+PASS narrow-dark loads 200 
+PASS narrow-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS narrow-dark light or dark colors rgb(28, 10, 23)
+PASS narrow-dark no sideways overflow: start {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark Side turns the card 
+PASS narrow-dark Back turns the card 
+PASS narrow-dark Front comes back to the same picture 
+PASS narrow-dark finger drag turns the card, the page does not move 
+PASS narrow-dark a finger swipe up on the card scrolls the page 81
+PASS narrow-dark the whole card shows at every fold cut at the bottom at fold 
+PASS narrow-dark tap on the slider folds the card 29
+PASS narrow-dark the card stays in view while you scroll 1500,0,243.1875,640
+PASS narrow-dark Flat shows the sheet 
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 15 FAIL 0
+PASS narrow-dark loads 200 
+PASS narrow-dark web fonts load Federo,Figtree,Libre Caslon Text
+PASS narrow-dark light or dark colors rgb(28, 10, 23)
+PASS narrow-dark no sideways overflow: start {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark typing in the middle of a title aXYbcd
+PASS narrow-dark Enter in the middle of the line keeps the cursor there "one x two"
+PASS narrow-dark Start again: back to the first card 
+PASS narrow-dark ES: every text of the page changes same: 
+PASS narrow-dark no sideways overflow: ES {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark ES words on the front 
+PASS narrow-dark no sideways overflow: ES, all controls open {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark ES stays after a reload 
+PASS narrow-dark back to EN 
+PASS narrow-dark no sideways overflow: very long words {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 16 FAIL 0
+PASS narrow-light loads 200 
+PASS narrow-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS narrow-light light or dark colors rgb(255, 250, 245)
+PASS narrow-light no sideways overflow: start {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light arrow keys turn the card, and back % of the picture that differs: 10.95,0.00,6.99,0.00
+PASS narrow-light Enter on Back 
+PASS narrow-light Space on Front 
+PASS narrow-light Home and End move the fold slider 
+PASS narrow-light Tab reaches every control, each in view with a focus ring 51 of 51 [] missing 
+PASS narrow-light the focus stays on the color after Enter 
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 12 FAIL 0
+PASS narrow-light loads 200 
+PASS narrow-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS narrow-light light or dark colors rgb(255, 250, 245)
+PASS narrow-light no sideways overflow: start {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light logo in: logo.svg front changes, back changes
+PASS narrow-light its controls show 
+PASS narrow-light logo out front changes, back changes
+PASS narrow-light logo in: logo.png front changes, back changes
+PASS narrow-light its controls show 
+PASS narrow-light logo out front changes, back changes
+PASS narrow-light logo in: logo.jpg front changes, back changes
+PASS narrow-light its controls show 
+PASS narrow-light logo out front changes, back changes
+PASS narrow-light logo in: logo.webp front changes, back changes
+PASS narrow-light its controls show 
+PASS narrow-light a bad logo file gives a message, the logo stays 
+PASS narrow-light no sideways overflow: bad logo message, own colors {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light logo size front changes, back changes
+PASS narrow-light logo on white front changes, back changes
+PASS narrow-light words with a logo (back) front same, back changes
+PASS narrow-light colors with a logo front changes, back changes
+PASS narrow-light sparkles with a logo front changes, back changes
+PASS narrow-light legend with a logo (back) front same, back changes
+PASS narrow-light size with a logo 
+PASS narrow-light all choices stay after a reload 
+PASS narrow-light 3D view changes: title 
+PASS narrow-light 3D view changes: colors 
+PASS narrow-light 3D view changes: sparkles 
+PASS narrow-light 3D view changes: legend 
+PASS narrow-light 3D view changes: size 
+PASS narrow-light 3D view changes: logo out 
+PASS narrow-light 3D view changes: table 
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 34 FAIL 0
+PASS narrow-light loads 200 
+PASS narrow-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS narrow-light light or dark colors rgb(255, 250, 245)
+PASS narrow-light no sideways overflow: start {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light a title of your own (front) front changes, back same
+PASS narrow-light a line of your own (front) front changes, back same
+PASS narrow-light a legend of your own (front) front changes, back same
+PASS narrow-light pick a legend front changes, back same
+PASS narrow-light no legend front changes, back same
+PASS narrow-light pick a ready text front changes, back same
+PASS narrow-light the language of the front front changes, back same
+PASS narrow-light a title of your own (back) front same, back changes
+PASS narrow-light a legend (back) front same, back changes
+PASS narrow-light the same on both sides front same, back changes
+PASS narrow-light the side tabs go away 
+PASS narrow-light a city front changes, back changes
+PASS narrow-light an area front changes, back changes
+PASS narrow-light colors: night front changes, back changes
+PASS narrow-light colors: sea front changes, back changes
+PASS narrow-light colors: paper front changes, back changes
+PASS narrow-light your own background front changes, back changes
+PASS narrow-light hard to read colors give a warning 
+PASS narrow-light your own text color front changes, back changes
+PASS narrow-light the warning goes 
+PASS narrow-light lettering: modern front changes, back changes
+PASS narrow-light lettering: classic front changes, back changes
+PASS narrow-light sparkles inside the QR front changes, back changes
+PASS narrow-light no sparkles front changes, back changes
+PASS narrow-light sparkles by the title front changes, back changes
+PASS narrow-light no skyline front changes, back changes
+PASS narrow-light size s: sheet and papers 375x1310 a4,letter
+PASS narrow-light size l: sheet and papers 525x1910 a3,tabloid
+PASS narrow-light size m: sheet and papers 425x1410 a4
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 35 FAIL 0
+PASS narrow-light loads 200 
+PASS narrow-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS narrow-light light or dark colors rgb(255, 250, 245)
+PASS narrow-light no sideways overflow: start {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light Side turns the card 
+PASS narrow-light Back turns the card 
+PASS narrow-light Front comes back to the same picture 
+PASS narrow-light finger drag turns the card, the page does not move 
+PASS narrow-light a finger swipe up on the card scrolls the page 83
+PASS narrow-light the whole card shows at every fold cut at the bottom at fold 
+PASS narrow-light tap on the slider folds the card 29
+PASS narrow-light the card stays in view while you scroll 1500,0,243.1875,640
+PASS narrow-light Flat shows the sheet 
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 15 FAIL 0
+PASS narrow-light loads 200 
+PASS narrow-light web fonts load Federo,Figtree,Libre Caslon Text
+PASS narrow-light light or dark colors rgb(255, 250, 245)
+PASS narrow-light no sideways overflow: start {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light typing in the middle of a title aXYbcd
+PASS narrow-light Enter in the middle of the line keeps the cursor there "one x two"
+PASS narrow-light Start again: back to the first card 
+PASS narrow-light ES: every text of the page changes same: 
+PASS narrow-light no sideways overflow: ES {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light ES words on the front 
+PASS narrow-light no sideways overflow: ES, all controls open {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light ES stays after a reload 
+PASS narrow-light back to EN 
+PASS narrow-light no sideways overflow: very long words {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 16 FAIL 0
+PASS android-dark PDF downloads, and the page says so card-rome-letter.pdf 511894 bytes
+PASS android-dark PDF: 1 page of the right paper letter 215.9x279.4
+PASS android-dark QR reads: PDF front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS android-dark QR reads: PDF back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS android-dark PDF: front upright, back upside down 
+PASS android-dark PNG of the front downloads, and the page says so card-rome-front.png 305237 bytes
+PASS android-dark PNG of the front: right size in dots 1181x1575
+PASS android-dark QR reads: PNG front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS android-dark PNG in 3D, front downloads, and the page says so card-rome-3d.png 940860 bytes
+PASS android-dark PNG in 3D: 1600 x 1600 
+PASS android-dark QR reads: 3D picture, front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS android-dark PNG of the back downloads, and the page says so card-rome-back.png 309693 bytes
+PASS android-dark PNG of the back: right size in dots 1181x1575
+PASS android-dark QR reads: PNG back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS android-dark PNG in 3D, back downloads, and the page says so card-rome-3d.png 949835 bytes
+PASS android-dark QR reads: 3D picture, back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS android-dark the 3D view is the same after the downloads 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 19 FAIL 0
+PASS android-dark PDF downloads, and the page says so card-tabloid.pdf 818512 bytes
+PASS android-dark PDF: 1 page of the right paper tabloid 279.4x431.8
+PASS android-dark QR reads: PDF front https://martinturco.com/arrive/#city=%E4%BA%AC%E9%83%BD&area=%E7%A5%87%E5%9C%92
+PASS android-dark QR reads: PDF back https://martinturco.com/arrive/#city=%E4%BA%AC%E9%83%BD&area=%E7%A5%87%E5%9C%92
+PASS android-dark PDF: front upright, back upside down 
+PASS android-dark PNG of the front downloads, and the page says so card-front.png 454896 bytes
+PASS android-dark PNG of the front: right size in dots 1654x2331
+PASS android-dark QR reads: PNG front https://martinturco.com/arrive/#city=%E4%BA%AC%E9%83%BD&area=%E7%A5%87%E5%9C%92
+PASS android-dark PNG in 3D, front downloads, and the page says so card-3d.png 966739 bytes
+PASS android-dark PNG in 3D: 1600 x 1600 
+PASS android-dark QR reads: 3D picture, front https://martinturco.com/arrive/#city=%E4%BA%AC%E9%83%BD&area=%E7%A5%87%E5%9C%92
+PASS android-dark PNG of the back downloads, and the page says so card-back.png 458425 bytes
+PASS android-dark PNG of the back: right size in dots 1654x2331
+PASS android-dark QR reads: PNG back https://martinturco.com/arrive/#city=%E4%BA%AC%E9%83%BD&area=%E7%A5%87%E5%9C%92
+PASS android-dark PNG in 3D, back downloads, and the page says so card-3d.png 981510 bytes
+PASS android-dark QR reads: 3D picture, back https://martinturco.com/arrive/#city=%E4%BA%AC%E9%83%BD&area=%E7%A5%87%E5%9C%92
+PASS android-dark the 3D view is the same after the downloads 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 19 FAIL 0
+PASS android-light PDF downloads, and the page says so card-rome-a4.pdf 506421 bytes
+PASS android-light PDF: 1 page of the right paper a4 210.0x297.0
+PASS android-light QR reads: PDF front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS android-light QR reads: PDF back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS android-light PDF: front upright, back upside down 
+PASS android-light PNG of the front downloads, and the page says so card-rome-front.png 339826 bytes
+PASS android-light PNG of the front: right size in dots 1339x1701
+PASS android-light QR reads: PNG front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS android-light PNG in 3D, front downloads, and the page says so card-rome-3d.png 940991 bytes
+PASS android-light PNG in 3D: 1600 x 1600 
+PASS android-light QR reads: 3D picture, front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS android-light PNG of the back downloads, and the page says so card-rome-back.png 345323 bytes
+PASS android-light PNG of the back: right size in dots 1339x1701
+PASS android-light QR reads: PNG back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS android-light PNG in 3D, back downloads, and the page says so card-rome-3d.png 952930 bytes
+PASS android-light QR reads: 3D picture, back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS android-light the 3D view is the same after the downloads 
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 19 FAIL 0
+PASS android-light PDF downloads, and the page says so card-krakow-a4.pdf 476968 bytes
+PASS android-light PDF: 1 page of the right paper a4 210.0x297.0
+PASS android-light QR reads: PDF front https://martinturco.com/arrive/#city=Krak%C3%B3w
+PASS android-light QR reads: PDF back https://martinturco.com/arrive/#city=Krak%C3%B3w
+PASS android-light PDF: front upright, back upside down 
+PASS android-light PNG of the front downloads, and the page says so card-krakow-front.png 169034 bytes
+PASS android-light PNG of the front: right size in dots 1181x1575
+PASS android-light QR reads: PNG front https://martinturco.com/arrive/#city=Krak%C3%B3w
+PASS android-light PNG in 3D, front downloads, and the page says so card-krakow-3d.png 667572 bytes
+PASS android-light PNG in 3D: 1600 x 1600 
+PASS android-light QR reads: 3D picture, front https://martinturco.com/arrive/#city=Krak%C3%B3w
+PASS android-light PNG of the back downloads, and the page says so card-krakow-back.png 171752 bytes
+PASS android-light PNG of the back: right size in dots 1181x1575
+PASS android-light QR reads: PNG back https://martinturco.com/arrive/#city=Krak%C3%B3w
+PASS android-light PNG in 3D, back downloads, and the page says so card-krakow-3d.png 682444 bytes
+PASS android-light QR reads: 3D picture, back https://martinturco.com/arrive/#city=Krak%C3%B3w
+PASS android-light the 3D view is the same after the downloads 
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 19 FAIL 0
+PASS desktop-dark PDF downloads, and the page says so card-kyoto-a4.pdf 546717 bytes
+PASS desktop-dark PDF: 1 page of the right paper a4 210.0x297.0
+PASS desktop-dark QR reads: PDF front https://martinturco.com/arrive/#city=Kyoto&area=Gion
+PASS desktop-dark QR reads: PDF back https://martinturco.com/arrive/#city=Kyoto&area=Gion
+PASS desktop-dark PDF: front upright, back upside down 
+PASS desktop-dark PNG of the front downloads, and the page says so card-kyoto-front.png 353899 bytes
+PASS desktop-dark PNG of the front: right size in dots 1339x1701
+PASS desktop-dark QR reads: PNG front https://martinturco.com/arrive/#city=Kyoto&area=Gion
+PASS desktop-dark PNG in 3D, front downloads, and the page says so card-kyoto-3d.png 973344 bytes
+PASS desktop-dark PNG in 3D: 1600 x 1600 
+PASS desktop-dark QR reads: 3D picture, front https://martinturco.com/arrive/#city=Kyoto&area=Gion
+PASS desktop-dark PNG of the back downloads, and the page says so card-kyoto-back.png 358600 bytes
+PASS desktop-dark PNG of the back: right size in dots 1339x1701
+PASS desktop-dark QR reads: PNG back https://martinturco.com/arrive/#city=Kyoto&area=Gion
+PASS desktop-dark PNG in 3D, back downloads, and the page says so card-kyoto-3d.png 986354 bytes
+PASS desktop-dark QR reads: 3D picture, back https://martinturco.com/arrive/#city=Kyoto&area=Gion
+PASS desktop-dark the 3D view is the same after the downloads 
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 19 FAIL 0
+PASS desktop-dark PDF downloads, and the page says so card-letter.pdf 466642 bytes
+PASS desktop-dark PDF: 1 page of the right paper letter 215.9x279.4
+PASS desktop-dark QR reads: PDF front https://martinturco.com/arrive/
+PASS desktop-dark QR reads: PDF back https://martinturco.com/arrive/
+PASS desktop-dark PDF: front upright, back upside down 
+PASS desktop-dark PNG of the front downloads, and the page says so card-front.png 274475 bytes
+PASS desktop-dark PNG of the front: right size in dots 1181x1575
+PASS desktop-dark QR reads: PNG front https://martinturco.com/arrive/
+PASS desktop-dark PNG in 3D, front downloads, and the page says so card-3d.png 921422 bytes
+PASS desktop-dark PNG in 3D: 1600 x 1600 
+PASS desktop-dark QR reads: 3D picture, front https://martinturco.com/arrive/
+PASS desktop-dark PNG of the back downloads, and the page says so card-back.png 283619 bytes
+PASS desktop-dark PNG of the back: right size in dots 1181x1575
+PASS desktop-dark QR reads: PNG back https://martinturco.com/arrive/
+PASS desktop-dark PNG in 3D, back downloads, and the page says so card-3d.png 933926 bytes
+PASS desktop-dark QR reads: 3D picture, back https://martinturco.com/arrive/
+PASS desktop-dark the 3D view is the same after the downloads 
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 19 FAIL 0
+PASS desktop-light PDF downloads, and the page says so card-rome-a3.pdf 813609 bytes
+PASS desktop-light PDF: 1 page of the right paper a3 297.0x420.0
+PASS desktop-light QR reads: PDF front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS desktop-light QR reads: PDF back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS desktop-light PDF: front upright, back upside down 
+PASS desktop-light PNG of the front downloads, and the page says so card-rome-front.png 516314 bytes
+PASS desktop-light PNG of the front: right size in dots 1654x2331
+PASS desktop-light QR reads: PNG front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS desktop-light PNG in 3D, front downloads, and the page says so card-rome-3d.png 1003827 bytes
+PASS desktop-light PNG in 3D: 1600 x 1600 
+PASS desktop-light QR reads: 3D picture, front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS desktop-light PNG of the back downloads, and the page says so card-rome-back.png 520770 bytes
+PASS desktop-light PNG of the back: right size in dots 1654x2331
+PASS desktop-light QR reads: PNG back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS desktop-light PNG in 3D, back downloads, and the page says so card-rome-3d.png 1019074 bytes
+PASS desktop-light QR reads: 3D picture, back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS desktop-light the 3D view is the same after the downloads 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 19 FAIL 0
+PASS desktop-light PDF downloads, and the page says so card-rome-a4.pdf 545896 bytes
+PASS desktop-light PDF: 1 page of the right paper a4 210.0x297.0
+PASS desktop-light QR reads: PDF front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS desktop-light QR reads: PDF back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS desktop-light PDF: front upright, back upside down 
+PASS desktop-light PNG of the front downloads, and the page says so card-rome-front.png 329924 bytes
+PASS desktop-light PNG of the front: right size in dots 1339x1701
+PASS desktop-light QR reads: PNG front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS desktop-light PNG in 3D, front downloads, and the page says so card-rome-3d.png 926710 bytes
+PASS desktop-light PNG in 3D: 1600 x 1600 
+PASS desktop-light QR reads: 3D picture, front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS desktop-light PNG of the back downloads, and the page says so card-rome-back.png 335301 bytes
+PASS desktop-light PNG of the back: right size in dots 1339x1701
+PASS desktop-light QR reads: PNG back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS desktop-light PNG in 3D, back downloads, and the page says so card-rome-3d.png 940519 bytes
+PASS desktop-light QR reads: 3D picture, back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS desktop-light the 3D view is the same after the downloads 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 19 FAIL 0
+PASS iphone-dark PDF downloads, and the page says so card-kyoto-a3.pdf 705706 bytes
+PASS iphone-dark PDF: 1 page of the right paper a3 297.0x420.0
+PASS iphone-dark QR reads: PDF front https://martinturco.com/arrive/#city=Kyoto&area=Gion
+PASS iphone-dark QR reads: PDF back https://martinturco.com/arrive/#city=Kyoto&area=Gion
+PASS iphone-dark PDF: front upright, back upside down 
+PASS iphone-dark PNG of the front downloads, and the page says so card-kyoto-front.png 281475 bytes
+PASS iphone-dark PNG of the front: right size in dots 1654x2331
+PASS iphone-dark QR reads: PNG front https://martinturco.com/arrive/#city=Kyoto&area=Gion
+PASS iphone-dark PNG in 3D, front downloads, and the page says so card-kyoto-3d.png 676488 bytes
+PASS iphone-dark PNG in 3D: 1600 x 1600 
+PASS iphone-dark QR reads: 3D picture, front https://martinturco.com/arrive/#city=Kyoto&area=Gion
+PASS iphone-dark PNG of the back downloads, and the page says so card-kyoto-back.png 279877 bytes
+PASS iphone-dark PNG of the back: right size in dots 1654x2331
+PASS iphone-dark QR reads: PNG back https://martinturco.com/arrive/#city=Kyoto&area=Gion
+PASS iphone-dark PNG in 3D, back downloads, and the page says so card-kyoto-3d.png 693050 bytes
+PASS iphone-dark QR reads: 3D picture, back https://martinturco.com/arrive/#city=Kyoto&area=Gion
+PASS iphone-dark the 3D view is the same after the downloads 
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 19 FAIL 0
+PASS iphone-dark PDF downloads, and the page says so card-sao-paulo-letter.pdf 542406 bytes
+PASS iphone-dark PDF: 1 page of the right paper letter 215.9x279.4
+PASS iphone-dark QR reads: PDF front https://martinturco.com/arrive/#city=S%C3%A3o+Paulo&area=Vila+Madalena
+PASS iphone-dark QR reads: PDF back https://martinturco.com/arrive/#city=S%C3%A3o+Paulo&area=Vila+Madalena
+PASS iphone-dark PDF: front upright, back upside down 
+PASS iphone-dark PNG of the front downloads, and the page says so card-sao-paulo-front.png 300525 bytes
+PASS iphone-dark PNG of the front: right size in dots 1181x1575
+PASS iphone-dark QR reads: PNG front https://martinturco.com/arrive/#city=S%C3%A3o+Paulo&area=Vila+Madalena
+PASS iphone-dark PNG in 3D, front downloads, and the page says so card-sao-paulo-3d.png 964134 bytes
+PASS iphone-dark PNG in 3D: 1600 x 1600 
+PASS iphone-dark QR reads: 3D picture, front https://martinturco.com/arrive/#city=S%C3%A3o+Paulo&area=Vila+Madalena
+PASS iphone-dark PNG of the back downloads, and the page says so card-sao-paulo-back.png 311366 bytes
+PASS iphone-dark PNG of the back: right size in dots 1181x1575
+PASS iphone-dark QR reads: PNG back https://martinturco.com/arrive/#city=S%C3%A3o+Paulo&area=Vila+Madalena
+PASS iphone-dark PNG in 3D, back downloads, and the page says so card-sao-paulo-3d.png 976390 bytes
+PASS iphone-dark QR reads: 3D picture, back https://martinturco.com/arrive/#city=S%C3%A3o+Paulo&area=Vila+Madalena
+PASS iphone-dark the 3D view is the same after the downloads 
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 19 FAIL 0
+PASS iphone-light PDF downloads, and the page says so card-rome-a4.pdf 507777 bytes
+PASS iphone-light PDF: 1 page of the right paper a4 210.0x297.0
+PASS iphone-light QR reads: PDF front https://martinturco.com/arrive/#city=Rome
+PASS iphone-light QR reads: PDF back https://martinturco.com/arrive/#city=Rome
+PASS iphone-light PDF: front upright, back upside down 
+PASS iphone-light PNG of the front downloads, and the page says so card-rome-front.png 304446 bytes
+PASS iphone-light PNG of the front: right size in dots 1181x1575
+PASS iphone-light QR reads: PNG front https://martinturco.com/arrive/#city=Rome
+PASS iphone-light PNG in 3D, front downloads, and the page says so card-rome-3d.png 936958 bytes
+PASS iphone-light PNG in 3D: 1600 x 1600 
+PASS iphone-light QR reads: 3D picture, front https://martinturco.com/arrive/#city=Rome
+PASS iphone-light PNG of the back downloads, and the page says so card-rome-back.png 306893 bytes
+PASS iphone-light PNG of the back: right size in dots 1181x1575
+PASS iphone-light QR reads: PNG back https://martinturco.com/arrive/#city=Rome
+PASS iphone-light PNG in 3D, back downloads, and the page says so card-rome-3d.png 948421 bytes
+PASS iphone-light QR reads: 3D picture, back https://martinturco.com/arrive/#city=Rome
+PASS iphone-light the 3D view is the same after the downloads 
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 19 FAIL 0
+PASS iphone-light PDF downloads, and the page says so card-buenos-aires-a4.pdf 596698 bytes
+PASS iphone-light PDF: 1 page of the right paper a4 210.0x297.0
+PASS iphone-light QR reads: PDF front https://martinturco.com/arrive/#city=Buenos+Aires&area=San+Telmo
+PASS iphone-light QR reads: PDF back https://martinturco.com/arrive/#city=Buenos+Aires&area=San+Telmo
+PASS iphone-light PDF: front upright, back upside down 
+PASS iphone-light PNG of the front downloads, and the page says so card-buenos-aires-front.png 351597 bytes
+PASS iphone-light PNG of the front: right size in dots 1339x1701
+PASS iphone-light QR reads: PNG front https://martinturco.com/arrive/#city=Buenos+Aires&area=San+Telmo
+PASS iphone-light PNG in 3D, front downloads, and the page says so card-buenos-aires-3d.png 1002863 bytes
+PASS iphone-light PNG in 3D: 1600 x 1600 
+PASS iphone-light QR reads: 3D picture, front https://martinturco.com/arrive/#city=Buenos+Aires&area=San+Telmo
+PASS iphone-light PNG of the back downloads, and the page says so card-buenos-aires-back.png 356830 bytes
+PASS iphone-light PNG of the back: right size in dots 1339x1701
+PASS iphone-light QR reads: PNG back https://martinturco.com/arrive/#city=Buenos+Aires&area=San+Telmo
+PASS iphone-light PNG in 3D, back downloads, and the page says so card-buenos-aires-3d.png 1015098 bytes
+PASS iphone-light QR reads: 3D picture, back https://martinturco.com/arrive/#city=Buenos+Aires&area=San+Telmo
+PASS iphone-light the 3D view is the same after the downloads 
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 19 FAIL 0
+PASS narrow-dark PDF downloads, and the page says so card-a4.pdf 437608 bytes
+PASS narrow-dark PDF: 1 page of the right paper a4 210.0x297.0
+PASS narrow-dark QR reads: PDF front https://martinturco.com/arrive/
+PASS narrow-dark QR reads: PDF back https://martinturco.com/arrive/
+PASS narrow-dark PDF: front upright, back upside down 
+PASS narrow-dark PNG of the front downloads, and the page says so card-front.png 292983 bytes
+PASS narrow-dark PNG of the front: right size in dots 1181x1575
+PASS narrow-dark QR reads: PNG front https://martinturco.com/arrive/
+PASS narrow-dark PNG in 3D, front downloads, and the page says so card-3d.png 942722 bytes
+PASS narrow-dark PNG in 3D: 1600 x 1600 
+PASS narrow-dark QR reads: 3D picture, front https://martinturco.com/arrive/
+PASS narrow-dark PNG of the back downloads, and the page says so card-back.png 299605 bytes
+PASS narrow-dark PNG of the back: right size in dots 1181x1575
+PASS narrow-dark QR reads: PNG back https://martinturco.com/arrive/
+PASS narrow-dark PNG in 3D, back downloads, and the page says so card-3d.png 954043 bytes
+PASS narrow-dark QR reads: 3D picture, back https://martinturco.com/arrive/
+PASS narrow-dark the 3D view is the same after the downloads 
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 19 FAIL 0
+PASS narrow-dark PDF downloads, and the page says so card-rome-a4.pdf 513387 bytes
+PASS narrow-dark PDF: 1 page of the right paper a4 210.0x297.0
+PASS narrow-dark QR reads: PDF front https://martinturco.com/arrive/#city=Rome
+PASS narrow-dark QR reads: PDF back https://martinturco.com/arrive/#city=Rome
+PASS narrow-dark PDF: front upright, back upside down 
+PASS narrow-dark PNG of the front downloads, and the page says so card-rome-front.png 329891 bytes
+PASS narrow-dark PNG of the front: right size in dots 1339x1701
+PASS narrow-dark QR reads: PNG front https://martinturco.com/arrive/#city=Rome
+PASS narrow-dark PNG in 3D, front downloads, and the page says so card-rome-3d.png 907122 bytes
+PASS narrow-dark PNG in 3D: 1600 x 1600 
+PASS narrow-dark QR reads: 3D picture, front https://martinturco.com/arrive/#city=Rome
+PASS narrow-dark PNG of the back downloads, and the page says so card-rome-back.png 337576 bytes
+PASS narrow-dark PNG of the back: right size in dots 1339x1701
+PASS narrow-dark QR reads: PNG back https://martinturco.com/arrive/#city=Rome
+PASS narrow-dark PNG in 3D, back downloads, and the page says so card-rome-3d.png 921332 bytes
+PASS narrow-dark QR reads: 3D picture, back https://martinturco.com/arrive/#city=Rome
+PASS narrow-dark the 3D view is the same after the downloads 
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 19 FAIL 0
+PASS narrow-light PDF downloads, and the page says so card-rome-a4.pdf 589023 bytes
+PASS narrow-light PDF: 1 page of the right paper a4 210.0x297.0
+PASS narrow-light QR reads: PDF front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS narrow-light QR reads: PDF back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS narrow-light PDF: front upright, back upside down 
+PASS narrow-light PNG of the front downloads, and the page says so card-rome-front.png 353455 bytes
+PASS narrow-light PNG of the front: right size in dots 1339x1701
+PASS narrow-light QR reads: PNG front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS narrow-light PNG in 3D, front downloads, and the page says so card-rome-3d.png 954068 bytes
+PASS narrow-light PNG in 3D: 1600 x 1600 
+PASS narrow-light QR reads: 3D picture, front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS narrow-light PNG of the back downloads, and the page says so card-rome-back.png 354256 bytes
+PASS narrow-light PNG of the back: right size in dots 1339x1701
+PASS narrow-light QR reads: PNG back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS narrow-light PNG in 3D, back downloads, and the page says so card-rome-3d.png 967302 bytes
+PASS narrow-light QR reads: 3D picture, back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS narrow-light the 3D view is the same after the downloads 
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 19 FAIL 0
+PASS narrow-light PDF downloads, and the page says so card-rome-a3.pdf 729313 bytes
+PASS narrow-light PDF: 1 page of the right paper a3 297.0x420.0
+PASS narrow-light QR reads: PDF front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS narrow-light QR reads: PDF back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS narrow-light PDF: front upright, back upside down 
+PASS narrow-light PNG of the front downloads, and the page says so card-rome-front.png 485163 bytes
+PASS narrow-light PNG of the front: right size in dots 1654x2331
+PASS narrow-light QR reads: PNG front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS narrow-light PNG in 3D, front downloads, and the page says so card-rome-3d.png 942096 bytes
+PASS narrow-light PNG in 3D: 1600 x 1600 
+PASS narrow-light QR reads: 3D picture, front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS narrow-light PNG of the back downloads, and the page says so card-rome-back.png 490224 bytes
+PASS narrow-light PNG of the back: right size in dots 1654x2331
+PASS narrow-light QR reads: PNG back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS narrow-light PNG in 3D, back downloads, and the page says so card-rome-3d.png 958411 bytes
+PASS narrow-light QR reads: 3D picture, back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS narrow-light the 3D view is the same after the downloads 
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 19 FAIL 0
+PASS android-light size l, front from above: the whole card shows at 11 folds cut at , smallest: 17% of the view
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 3 FAIL 0
+PASS android-light size l, back: the whole card shows at 11 folds cut at , smallest: 14% of the view
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 3 FAIL 0
+PASS android-light size l, front: the whole card shows at 11 folds cut at , smallest: 15% of the view
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 3 FAIL 0
+PASS android-light size l, side: the whole card shows at 11 folds cut at , smallest: 8% of the view
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 3 FAIL 0
+PASS android-light size m, front from above: the whole card shows at 11 folds cut at , smallest: 18% of the view
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 3 FAIL 0
+PASS android-light size m, back: the whole card shows at 11 folds cut at , smallest: 15% of the view
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 3 FAIL 0
+PASS android-light size m, front: the whole card shows at 11 folds cut at , smallest: 16% of the view
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 3 FAIL 0
+PASS android-light size m, side: the whole card shows at 11 folds cut at , smallest: 8% of the view
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 3 FAIL 0
+PASS android-light size s, front from above: the whole card shows at 11 folds cut at , smallest: 18% of the view
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 3 FAIL 0
+PASS android-light size s, back: the whole card shows at 11 folds cut at , smallest: 15% of the view
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 3 FAIL 0
+PASS android-light size s, front: the whole card shows at 11 folds cut at , smallest: 15% of the view
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 3 FAIL 0
+PASS android-light size s, side: the whole card shows at 11 folds cut at , smallest: 8% of the view
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 3 FAIL 0
+PASS desktop-light size l, front from above: the whole card shows at 11 folds cut at , smallest: 20% of the view
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 3 FAIL 0
+PASS desktop-light size l, back: the whole card shows at 11 folds cut at , smallest: 16% of the view
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 3 FAIL 0
+PASS desktop-light size l, front: the whole card shows at 11 folds cut at , smallest: 17% of the view
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 3 FAIL 0
+PASS desktop-light size l, side: the whole card shows at 11 folds cut at , smallest: 9% of the view
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 3 FAIL 0
+PASS desktop-light size m, front from above: the whole card shows at 11 folds cut at , smallest: 21% of the view
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 3 FAIL 0
+PASS desktop-light size m, back: the whole card shows at 11 folds cut at , smallest: 18% of the view
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 3 FAIL 0
+PASS desktop-light size m, front: the whole card shows at 11 folds cut at , smallest: 18% of the view
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 3 FAIL 0
+PASS desktop-light size m, side: the whole card shows at 11 folds cut at , smallest: 9% of the view
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 3 FAIL 0
+PASS desktop-light size s, front from above: the whole card shows at 11 folds cut at , smallest: 20% of the view
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 3 FAIL 0
+PASS desktop-light size s, back: the whole card shows at 11 folds cut at , smallest: 17% of the view
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 3 FAIL 0
+PASS desktop-light size s, front: the whole card shows at 11 folds cut at , smallest: 17% of the view
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 3 FAIL 0
+PASS desktop-light size s, side: the whole card shows at 11 folds cut at , smallest: 9% of the view
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 3 FAIL 0
+PASS android-light WebGL is off 
+PASS android-light the flat card and a note show, the 3D controls do not 
+PASS android-light no sideways overflow: no WebGL {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light the PDF still downloads 
+PASS android-light no console errors or warnings from the page  (driver messages: 0)
+PASS android-light no failed requests 
+TOTAL android-light 6 FAIL 0
+tries 4 errors 0 at ms  undefined
+card after the errors = card after a reload: true
+tries 4 errors 0 at ms  undefined
+card after the errors = card after a reload: true
+tries 4 errors 0 at ms  undefined
+card after the errors = card after a reload: true
