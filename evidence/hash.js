@@ -1,5 +1,0 @@
-const enc=v=>encodeURIComponent(v).replace(/%(2C|3A|2F|3B|3F|24)/g,x=>decodeURIComponent(x)).replace(/%20/g,'+');const H=o=>'#'+Object.entries(o).filter(([,v])=>v).map(([k,v])=>k+'='+enc(v)).join('&');
-const usual={hotel:'Casa Luma',web:'casaluma.example',map:'google.com/maps?q=Trastevere,Rome',city:'Rome',area:'Trastevere',food:'7:00-10:30, garden room',out:'11 AM, ask us for later',desk:'dial 0, day and night',r1:'Sunset from Janiculum Hill',r2:'Porta Portese market, Sunday morning',r3:'Botanical garden, quiet and green',more:'Airport transfer, bikes, picnic basket',about:'What’s on in the city',site:'turismoroma.it',hi:'Make yourself at home!'};
-const full={...usual,web:'casaluma.example/en/rooms',l1:'turismoroma.it/en/places/janiculum',l2:'turismoroma.it/en/places/porta-portese',l3:'turismoroma.it/en/places/botanical-garden',site:'turismoroma.it/en/events',quiet:'11 PM to 7 AM',rules:'No smoking inside. Please keep the roof door closed'};
-module.exports={H,usual,full};
-if(require.main===module){console.log(H(usual).length+31,H(usual));console.log(H(full).length+31)}
