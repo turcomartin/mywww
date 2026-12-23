@@ -1,0 +1,2400 @@
+== new-android-dark
+PASS android-dark order: table, hotel name, city, neighborhood, logo 797,952,1119,1227,1502
+PASS android-dark the hint shows under the name 
+PASS android-dark no sideways overflow: hint {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark Tab follows the new order h-hotel,city,area,logofile
+PASS android-dark with a name, the hint goes and the hotel fields open 
+PASS android-dark and back 
+PASS android-dark ES hint 
+PASS android-dark no sideways overflow: ES {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark example text has enough contrast (4.5 to 1) 8.0 in 17 fields
+PASS android-dark dark logo on Dusk: no warning 
+PASS android-dark dark logo on Night: a warning, by the logo and by the colors Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS android-dark no sideways overflow: logo warning {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark white background: the warning goes 
+PASS android-dark and comes back Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS android-dark dark logo on White: no warning 
+PASS android-dark dark logo inside the QR: no warning 
+PASS android-dark white logo on Night: no warning 
+PASS android-dark white logo on White: a warning Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS android-dark no logo: no warning 
+PASS android-dark too much text: the page says by how much That’s about 4106 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper).
+PASS android-dark no sideways overflow: too much text {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark Save, all 3 buttons: the message and no file files 0
+PASS android-dark the card still updates 
+PASS android-dark and still says it on Large 
+PASS android-dark shorter text: it saves again card-a3.pdf
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 27 FAIL 0
+== new-android-light
+PASS android-light order: table, hotel name, city, neighborhood, logo 797,952,1119,1227,1502
+PASS android-light the hint shows under the name 
+PASS android-light no sideways overflow: hint {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light Tab follows the new order h-hotel,city,area,logofile
+PASS android-light with a name, the hint goes and the hotel fields open 
+PASS android-light and back 
+PASS android-light ES hint 
+PASS android-light no sideways overflow: ES {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light example text has enough contrast (4.5 to 1) 7.1 in 17 fields
+PASS android-light dark logo on Dusk: no warning 
+PASS android-light dark logo on Night: a warning, by the logo and by the colors Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS android-light no sideways overflow: logo warning {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light white background: the warning goes 
+PASS android-light and comes back Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS android-light dark logo on White: no warning 
+PASS android-light dark logo inside the QR: no warning 
+PASS android-light white logo on Night: no warning 
+PASS android-light white logo on White: a warning Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS android-light no logo: no warning 
+PASS android-light too much text: the page says by how much That’s about 4106 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper).
+PASS android-light no sideways overflow: too much text {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light Save, all 3 buttons: the message and no file files 0
+PASS android-light the card still updates 
+PASS android-light and still says it on Large 
+PASS android-light shorter text: it saves again card-a3.pdf
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 27 FAIL 0
+== new-desktop-dark
+PASS desktop-dark order: table, hotel name, city, neighborhood, logo 361,516,683,791,1066
+PASS desktop-dark the hint shows under the name 
+PASS desktop-dark no sideways overflow: hint {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark Tab follows the new order h-hotel,city,area,logofile
+PASS desktop-dark with a name, the hint goes and the hotel fields open 
+PASS desktop-dark and back 
+PASS desktop-dark ES hint 
+PASS desktop-dark no sideways overflow: ES {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark example text has enough contrast (4.5 to 1) 8.0 in 17 fields
+PASS desktop-dark dark logo on Dusk: no warning 
+PASS desktop-dark dark logo on Night: a warning, by the logo and by the colors Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS desktop-dark no sideways overflow: logo warning {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark white background: the warning goes 
+PASS desktop-dark and comes back Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS desktop-dark dark logo on White: no warning 
+PASS desktop-dark dark logo inside the QR: no warning 
+PASS desktop-dark white logo on Night: no warning 
+PASS desktop-dark white logo on White: a warning Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS desktop-dark no logo: no warning 
+PASS desktop-dark too much text: the page says by how much That’s about 4106 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper).
+PASS desktop-dark no sideways overflow: too much text {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark Save, all 3 buttons: the message and no file files 0
+PASS desktop-dark the card still updates 
+PASS desktop-dark and still says it on Large 
+PASS desktop-dark shorter text: it saves again card-a3.pdf
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 27 FAIL 0
+== new-desktop-light
+PASS desktop-light order: table, hotel name, city, neighborhood, logo 361,516,683,791,1066
+PASS desktop-light the hint shows under the name 
+PASS desktop-light no sideways overflow: hint {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light Tab follows the new order h-hotel,city,area,logofile
+PASS desktop-light with a name, the hint goes and the hotel fields open 
+PASS desktop-light and back 
+PASS desktop-light ES hint 
+PASS desktop-light no sideways overflow: ES {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light example text has enough contrast (4.5 to 1) 7.1 in 17 fields
+PASS desktop-light dark logo on Dusk: no warning 
+PASS desktop-light dark logo on Night: a warning, by the logo and by the colors Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS desktop-light no sideways overflow: logo warning {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light white background: the warning goes 
+PASS desktop-light and comes back Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS desktop-light dark logo on White: no warning 
+PASS desktop-light dark logo inside the QR: no warning 
+PASS desktop-light white logo on Night: no warning 
+PASS desktop-light white logo on White: a warning Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS desktop-light no logo: no warning 
+PASS desktop-light too much text: the page says by how much That’s about 4106 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper).
+PASS desktop-light no sideways overflow: too much text {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light Save, all 3 buttons: the message and no file files 0
+PASS desktop-light the card still updates 
+PASS desktop-light and still says it on Large 
+PASS desktop-light shorter text: it saves again card-a3.pdf
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 27 FAIL 0
+== new-iphone-dark
+PASS iphone-dark order: table, hotel name, city, neighborhood, logo 718,873,1040,1148,1446
+PASS iphone-dark the hint shows under the name 
+PASS iphone-dark no sideways overflow: hint {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark Tab follows the new order h-hotel,city,area,logofile
+PASS iphone-dark with a name, the hint goes and the hotel fields open 
+PASS iphone-dark and back 
+PASS iphone-dark ES hint 
+PASS iphone-dark no sideways overflow: ES {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark example text has enough contrast (4.5 to 1) 8.0 in 17 fields
+PASS iphone-dark dark logo on Dusk: no warning 
+PASS iphone-dark dark logo on Night: a warning, by the logo and by the colors Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS iphone-dark no sideways overflow: logo warning {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark white background: the warning goes 
+PASS iphone-dark and comes back Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS iphone-dark dark logo on White: no warning 
+PASS iphone-dark dark logo inside the QR: no warning 
+PASS iphone-dark white logo on Night: no warning 
+PASS iphone-dark white logo on White: a warning Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS iphone-dark no logo: no warning 
+PASS iphone-dark too much text: the page says by how much That’s about 4106 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper).
+PASS iphone-dark no sideways overflow: too much text {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark Save, all 3 buttons: the message and no file files 0
+PASS iphone-dark the card still updates 
+PASS iphone-dark and still says it on Large 
+PASS iphone-dark shorter text: it saves again card-a3.pdf
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 27 FAIL 0
+== new-iphone-light
+PASS iphone-light order: table, hotel name, city, neighborhood, logo 718,873,1040,1148,1446
+PASS iphone-light the hint shows under the name 
+PASS iphone-light no sideways overflow: hint {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light Tab follows the new order h-hotel,city,area,logofile
+PASS iphone-light with a name, the hint goes and the hotel fields open 
+PASS iphone-light and back 
+PASS iphone-light ES hint 
+PASS iphone-light no sideways overflow: ES {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light example text has enough contrast (4.5 to 1) 7.1 in 17 fields
+PASS iphone-light dark logo on Dusk: no warning 
+PASS iphone-light dark logo on Night: a warning, by the logo and by the colors Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS iphone-light no sideways overflow: logo warning {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light white background: the warning goes 
+PASS iphone-light and comes back Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS iphone-light dark logo on White: no warning 
+PASS iphone-light dark logo inside the QR: no warning 
+PASS iphone-light white logo on Night: no warning 
+PASS iphone-light white logo on White: a warning Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS iphone-light no logo: no warning 
+PASS iphone-light too much text: the page says by how much That’s about 4106 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper).
+PASS iphone-light no sideways overflow: too much text {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light Save, all 3 buttons: the message and no file files 0
+PASS iphone-light the card still updates 
+PASS iphone-light and still says it on Large 
+PASS iphone-light shorter text: it saves again card-a3.pdf
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 27 FAIL 0
+== new-narrow-dark
+PASS narrow-dark order: table, hotel name, city, neighborhood, logo 767,922,1112,1220,1540
+PASS narrow-dark the hint shows under the name 
+PASS narrow-dark no sideways overflow: hint {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark Tab follows the new order h-hotel,city,area,logofile
+PASS narrow-dark with a name, the hint goes and the hotel fields open 
+PASS narrow-dark and back 
+PASS narrow-dark ES hint 
+PASS narrow-dark no sideways overflow: ES {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark example text has enough contrast (4.5 to 1) 8.0 in 17 fields
+PASS narrow-dark dark logo on Dusk: no warning 
+PASS narrow-dark dark logo on Night: a warning, by the logo and by the colors Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS narrow-dark no sideways overflow: logo warning {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark white background: the warning goes 
+PASS narrow-dark and comes back Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS narrow-dark dark logo on White: no warning 
+PASS narrow-dark dark logo inside the QR: no warning 
+PASS narrow-dark white logo on Night: no warning 
+PASS narrow-dark white logo on White: a warning Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS narrow-dark no logo: no warning 
+PASS narrow-dark too much text: the page says by how much That’s about 4106 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper).
+PASS narrow-dark no sideways overflow: too much text {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark Save, all 3 buttons: the message and no file files 0
+PASS narrow-dark the card still updates 
+PASS narrow-dark and still says it on Large 
+PASS narrow-dark shorter text: it saves again card-a3.pdf
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 27 FAIL 0
+== new-narrow-light
+PASS narrow-light order: table, hotel name, city, neighborhood, logo 767,922,1112,1220,1540
+PASS narrow-light the hint shows under the name 
+PASS narrow-light no sideways overflow: hint {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light Tab follows the new order h-hotel,city,area,logofile
+PASS narrow-light with a name, the hint goes and the hotel fields open 
+PASS narrow-light and back 
+PASS narrow-light ES hint 
+PASS narrow-light no sideways overflow: ES {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light example text has enough contrast (4.5 to 1) 7.1 in 17 fields
+PASS narrow-light dark logo on Dusk: no warning 
+PASS narrow-light dark logo on Night: a warning, by the logo and by the colors Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS narrow-light no sideways overflow: logo warning {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light white background: the warning goes 
+PASS narrow-light and comes back Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS narrow-light dark logo on White: no warning 
+PASS narrow-light dark logo inside the QR: no warning 
+PASS narrow-light white logo on Night: no warning 
+PASS narrow-light white logo on White: a warning Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.
+PASS narrow-light no logo: no warning 
+PASS narrow-light too much text: the page says by how much That’s about 4106 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper).
+PASS narrow-light no sideways overflow: too much text {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light Save, all 3 buttons: the message and no file files 0
+PASS narrow-light the card still updates 
+PASS narrow-light and still says it on Large 
+PASS narrow-light shorter text: it saves again card-a3.pdf
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 27 FAIL 0
+== fields-android-dark-bad
+PASS android-dark a bad link gives a warning and stays out: web http://casaluma.com That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS android-dark a bad link gives a warning and stays out: web casaluma That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS android-dark a bad link gives a warning and stays out: web https://user@casaluma.com That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS android-dark a bad link gives a warning and stays out: web javascript:alert(1) That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS android-dark a bad link gives a warning and stays out: map https://casaluma.com/maps That’s not a Google Maps link. Open your hotel in Google Maps, tap Share, and copy the link.
+PASS android-dark a bad link gives a warning and stays out: l1 https://x.example.com/aaaaaaaa That link is too long for the QR. Look for a shorter one. In Google Maps, tap Share to get it.
+PASS android-dark a good link takes the warning away 
+PASS android-dark no need to type https 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 10 FAIL 0
+== fields-android-dark-links
+PASS android-dark the hotel fields wait for a hotel name 
+PASS android-dark a hotel name opens them 
+PASS android-dark the extra fields are folded 
+PASS android-dark and open with a tap 
+PASS android-dark in the link of the QR: web casaluma.com
+PASS android-dark in the link of the QR: map maps.app.goo.gl/Xy12AbCd34EfGh56
+PASS android-dark in the link of the QR: food 7:00–10:30, garden room
+PASS android-dark in the link of the QR: out 11 AM, ask us for later
+PASS android-dark in the link of the QR: desk Dial 0, or reception@casaluma.com
+PASS android-dark in the link of the QR: r1 The sunset from the hill
+PASS android-dark in the link of the QR: r2 The Sunday market
+PASS android-dark in the link of the QR: r3 The bakery on the corner
+PASS android-dark in the link of the QR: more Airport transfer, bikes, picnic
+PASS android-dark in the link of the QR: site yourcity.com/events
+PASS android-dark in the link of the QR: about What’s on in the city
+PASS android-dark in the link of the QR: l1 yourcity.com/parks/hill?view=west&time=evening
+PASS android-dark in the link of the QR: l2 sundaymarket.example.org/stalls
+PASS android-dark in the link of the QR: l3 www.cornerbakery.example.com/menu
+PASS android-dark in the link of the QR: hi ¡Hola! Make yourself at home
+PASS android-dark in the link of the QR: quiet 11 PM to 7 AM
+PASS android-dark in the link of the QR: rules No smoking inside, shoes off, please close the garden gate
+PASS android-dark no warning with good links 
+PASS android-dark no sideways overflow: all hotel fields {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark the meter shows the room You’ve used 84% of the room in this QR.
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 26 FAIL 0
+== fields-android-dark-logo
+PASS android-dark logo at the top 
+PASS android-dark logo inside the QR, both sides 
+PASS android-dark size, white background and "sparkles inside the QR" go away 
+PASS android-dark no sideways overflow: logo in the QR {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark 3D view changes with the place of the logo 
+PASS android-dark a very light logo gives a warning Your logo is very light, and the middle of the QR is white. Use a darker version, or put it at the top.
+PASS android-dark a dark logo does not 
+PASS android-dark with sparkles in the QR first, the logo takes the place 
+PASS android-dark the logo in the QR stays after a reload 0 dots differ in a way you can see
+PASS android-dark Take it off 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 12 FAIL 0
+== fields-android-dark-peek
+PASS android-dark no small copy at the top 
+PASS android-dark the big card scrolls away {"top":-2317.96875,"bottom":-1883.8125,"peek":true,"x":398,"y":825,"w":412,"h":839,"s":2500}
+PASS android-dark the small copy shows, inside the screen 
+PASS android-dark the small copy changes with the card 
+PASS android-dark the small copy shows the side that you edit 
+PASS android-dark a tap goes back to the big card {"top":0.03125,"bottom":434.1875,"peek":false,"x":0,"y":0,"w":412,"h":839,"s":182}
+PASS android-dark the focus is on the card 
+PASS android-dark at the end of the page it covers no button 
+PASS android-dark Enter on it works too 
+PASS android-dark from the flat view it goes back to the flat card 
+PASS android-dark no sideways overflow: after scroll {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark "Trip page" opens /arrive/ 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 14 FAIL 0
+== fields-android-dark-typed
+PASS android-dark a card too small says so, with the number of letters That’s about 70 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper).
+PASS android-dark no sideways overflow: too long warning {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark the fields stay after a reload 
+PASS android-dark stays, with no warning: 7:00–10:30, terrace 7:00–10:30, terrace
+PASS android-dark and is on the guest page and in the message 
+PASS android-dark stays, with no warning: Spa — ask at the desk Spa — ask at the desk
+PASS android-dark and is on the guest page and in the message 
+PASS android-dark stays, with no warning: reception@casaluma.com reception@casaluma.com
+PASS android-dark and is on the guest page and in the message 
+PASS android-dark stays, with no warning: Ask Ana (ana.lopez+desk@casa-luma.co.uk), or call Ask Ana (ana.lopez+desk@casa-luma.co.uk), or call
+PASS android-dark and is on the guest page and in the message 
+PASS android-dark stays, with no warning: WhatsApp +351 912 345 678 WhatsApp +351 912 345 678
+PASS android-dark and is on the guest page and in the message 
+PASS android-dark stays, with no warning: Room phone: press #9 Room phone: press #9
+PASS android-dark and is on the guest page and in the message 
+PASS android-dark stays, with no warning: Miradouro da Graça (15 min walk) Miradouro da Graça (15 min walk)
+PASS android-dark and is on the guest page and in the message 
+PASS android-dark stays, with no warning: The "Feira da Ladra" market The 'Feira da Ladra' market
+PASS android-dark and is on the guest page and in the message 
+PASS android-dark stays, with no warning: Pastelaria nº 1 Pastelaria nº 1
+PASS android-dark and is on the guest page and in the message 
+PASS android-dark stays, with no warning: No pets. Pool: 25° all year No pets. Pool: 25° all year
+PASS android-dark and is on the guest page and in the message 
+PASS android-dark stays, with no warning: 11:00 a.m. 11:00 a.m.
+PASS android-dark and is on the guest page and in the message 
+PASS android-dark can not stay, and the hotel sees a warning: Welcome! 🌞 Welcome! | Some of that can’t go in the QR. Your guests will see: Welcome!
+PASS android-dark can not stay, and the hotel sees a warning: Book at www.casaluma.com today Book at today | Some of that can’t go in the QR. Your guests will see: Book at today
+PASS android-dark can not stay, and the hotel sees a warning: casaluma.com  | That can’t go in the QR. Use plain words, and put web addresses in the link fields.
+PASS android-dark can not stay, and the hotel sees a warning: <b>Market</b> b Market /b | Some of that can’t go in the QR. Your guests will see: b Market /b
+PASS android-dark can not stay, and the hotel sees a warning: No pets* No pets | Some of that can’t go in the QR. Your guests will see: No pets
+PASS android-dark can not stay, and the hotel sees a warning: mail me@evil.com/x now mail now | Some of that can’t go in the QR. Your guests will see: mail now
+PASS android-dark can not stay, and the hotel sees a warning: Casa 🌞 Luma Casa Luma | Some of that can’t go in the QR. Your guests will see: Casa Luma
+PASS android-dark no sideways overflow: warnings {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark a warning at the city too 
+PASS android-dark and it goes 
+PASS android-dark a warning at the area too 
+PASS android-dark and it goes 
+PASS android-dark no sideways overflow: ES, all hotel fields {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark ES page 
+PASS android-dark Start again clears the hotel 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 42 FAIL 0
+== fields-android-dark-wifi
+PASS android-dark the network shows on both sides 
+PASS android-dark the password shows on both sides 
+PASS android-dark the Wi-Fi does not change the link of the QR https://martinturco.com/arrive/#hotel=Casa+Luma&city=Lisbon
+PASS android-dark the browser does not save the password 
+PASS android-dark no sideways overflow: Wi-Fi {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark 3D view changes with the password 
+PASS android-dark no sideways overflow: longest Wi-Fi {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark after a reload the network is there, the password is not 
+PASS android-dark "See what your guests see" opens the welcome page 
+PASS android-dark no Wi-Fi in the guest page, its address or the message 
+PASS android-dark Start again clears the Wi-Fi 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 13 FAIL 0
+== fields-android-light-bad
+PASS android-light a bad link gives a warning and stays out: web http://casaluma.com That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS android-light a bad link gives a warning and stays out: web casaluma That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS android-light a bad link gives a warning and stays out: web https://user@casaluma.com That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS android-light a bad link gives a warning and stays out: web javascript:alert(1) That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS android-light a bad link gives a warning and stays out: map https://casaluma.com/maps That’s not a Google Maps link. Open your hotel in Google Maps, tap Share, and copy the link.
+PASS android-light a bad link gives a warning and stays out: l1 https://x.example.com/aaaaaaaa That link is too long for the QR. Look for a shorter one. In Google Maps, tap Share to get it.
+PASS android-light a good link takes the warning away 
+PASS android-light no need to type https 
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 10 FAIL 0
+== fields-android-light-links
+PASS android-light the hotel fields wait for a hotel name 
+PASS android-light a hotel name opens them 
+PASS android-light the extra fields are folded 
+PASS android-light and open with a tap 
+PASS android-light in the link of the QR: web casaluma.com
+PASS android-light in the link of the QR: map maps.app.goo.gl/Xy12AbCd34EfGh56
+PASS android-light in the link of the QR: food 7:00–10:30, garden room
+PASS android-light in the link of the QR: out 11 AM, ask us for later
+PASS android-light in the link of the QR: desk Dial 0, or reception@casaluma.com
+PASS android-light in the link of the QR: r1 The sunset from the hill
+PASS android-light in the link of the QR: r2 The Sunday market
+PASS android-light in the link of the QR: r3 The bakery on the corner
+PASS android-light in the link of the QR: more Airport transfer, bikes, picnic
+PASS android-light in the link of the QR: site yourcity.com/events
+PASS android-light in the link of the QR: about What’s on in the city
+PASS android-light in the link of the QR: l1 yourcity.com/parks/hill?view=west&time=evening
+PASS android-light in the link of the QR: l2 sundaymarket.example.org/stalls
+PASS android-light in the link of the QR: l3 www.cornerbakery.example.com/menu
+PASS android-light in the link of the QR: hi ¡Hola! Make yourself at home
+PASS android-light in the link of the QR: quiet 11 PM to 7 AM
+PASS android-light in the link of the QR: rules No smoking inside, shoes off, please close the garden gate
+PASS android-light no warning with good links 
+PASS android-light no sideways overflow: all hotel fields {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light the meter shows the room You’ve used 84% of the room in this QR.
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 26 FAIL 0
+== fields-android-light-logo
+PASS android-light logo at the top 
+PASS android-light logo inside the QR, both sides 
+PASS android-light size, white background and "sparkles inside the QR" go away 
+PASS android-light no sideways overflow: logo in the QR {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light 3D view changes with the place of the logo 
+PASS android-light a very light logo gives a warning Your logo is very light, and the middle of the QR is white. Use a darker version, or put it at the top.
+PASS android-light a dark logo does not 
+PASS android-light with sparkles in the QR first, the logo takes the place 
+PASS android-light the logo in the QR stays after a reload 0 dots differ in a way you can see
+PASS android-light Take it off 
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 12 FAIL 0
+== fields-android-light-peek
+PASS android-light no small copy at the top 
+PASS android-light the big card scrolls away {"top":-2317.96875,"bottom":-1883.8125,"peek":true,"x":398,"y":825,"w":412,"h":839,"s":2500}
+PASS android-light the small copy shows, inside the screen 
+PASS android-light the small copy changes with the card 
+PASS android-light the small copy shows the side that you edit 
+PASS android-light a tap goes back to the big card {"top":0.03125,"bottom":434.1875,"peek":false,"x":0,"y":0,"w":412,"h":839,"s":182}
+PASS android-light the focus is on the card 
+PASS android-light at the end of the page it covers no button 
+PASS android-light Enter on it works too 
+PASS android-light from the flat view it goes back to the flat card 
+PASS android-light no sideways overflow: after scroll {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light "Trip page" opens /arrive/ 
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 14 FAIL 0
+== fields-android-light-typed
+PASS android-light a card too small says so, with the number of letters That’s about 70 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper).
+PASS android-light no sideways overflow: too long warning {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light the fields stay after a reload 
+PASS android-light stays, with no warning: 7:00–10:30, terrace 7:00–10:30, terrace
+PASS android-light and is on the guest page and in the message 
+PASS android-light stays, with no warning: Spa — ask at the desk Spa — ask at the desk
+PASS android-light and is on the guest page and in the message 
+PASS android-light stays, with no warning: reception@casaluma.com reception@casaluma.com
+PASS android-light and is on the guest page and in the message 
+PASS android-light stays, with no warning: Ask Ana (ana.lopez+desk@casa-luma.co.uk), or call Ask Ana (ana.lopez+desk@casa-luma.co.uk), or call
+PASS android-light and is on the guest page and in the message 
+PASS android-light stays, with no warning: WhatsApp +351 912 345 678 WhatsApp +351 912 345 678
+PASS android-light and is on the guest page and in the message 
+PASS android-light stays, with no warning: Room phone: press #9 Room phone: press #9
+PASS android-light and is on the guest page and in the message 
+PASS android-light stays, with no warning: Miradouro da Graça (15 min walk) Miradouro da Graça (15 min walk)
+PASS android-light and is on the guest page and in the message 
+PASS android-light stays, with no warning: The "Feira da Ladra" market The 'Feira da Ladra' market
+PASS android-light and is on the guest page and in the message 
+PASS android-light stays, with no warning: Pastelaria nº 1 Pastelaria nº 1
+PASS android-light and is on the guest page and in the message 
+PASS android-light stays, with no warning: No pets. Pool: 25° all year No pets. Pool: 25° all year
+PASS android-light and is on the guest page and in the message 
+PASS android-light stays, with no warning: 11:00 a.m. 11:00 a.m.
+PASS android-light and is on the guest page and in the message 
+PASS android-light can not stay, and the hotel sees a warning: Welcome! 🌞 Welcome! | Some of that can’t go in the QR. Your guests will see: Welcome!
+PASS android-light can not stay, and the hotel sees a warning: Book at www.casaluma.com today Book at today | Some of that can’t go in the QR. Your guests will see: Book at today
+PASS android-light can not stay, and the hotel sees a warning: casaluma.com  | That can’t go in the QR. Use plain words, and put web addresses in the link fields.
+PASS android-light can not stay, and the hotel sees a warning: <b>Market</b> b Market /b | Some of that can’t go in the QR. Your guests will see: b Market /b
+PASS android-light can not stay, and the hotel sees a warning: No pets* No pets | Some of that can’t go in the QR. Your guests will see: No pets
+PASS android-light can not stay, and the hotel sees a warning: mail me@evil.com/x now mail now | Some of that can’t go in the QR. Your guests will see: mail now
+PASS android-light can not stay, and the hotel sees a warning: Casa 🌞 Luma Casa Luma | Some of that can’t go in the QR. Your guests will see: Casa Luma
+PASS android-light no sideways overflow: warnings {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light a warning at the city too 
+PASS android-light and it goes 
+PASS android-light a warning at the area too 
+PASS android-light and it goes 
+PASS android-light no sideways overflow: ES, all hotel fields {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light ES page 
+PASS android-light Start again clears the hotel 
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 42 FAIL 0
+== fields-android-light-wifi
+PASS android-light the network shows on both sides 
+PASS android-light the password shows on both sides 
+PASS android-light the Wi-Fi does not change the link of the QR https://martinturco.com/arrive/#hotel=Casa+Luma&city=Lisbon
+PASS android-light the browser does not save the password 
+PASS android-light no sideways overflow: Wi-Fi {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light 3D view changes with the password 
+PASS android-light no sideways overflow: longest Wi-Fi {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light after a reload the network is there, the password is not 
+PASS android-light "See what your guests see" opens the welcome page 
+PASS android-light no Wi-Fi in the guest page, its address or the message 
+PASS android-light Start again clears the Wi-Fi 
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 13 FAIL 0
+== fields-desktop-dark-bad
+PASS desktop-dark a bad link gives a warning and stays out: web http://casaluma.com That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS desktop-dark a bad link gives a warning and stays out: web casaluma That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS desktop-dark a bad link gives a warning and stays out: web https://user@casaluma.com That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS desktop-dark a bad link gives a warning and stays out: web javascript:alert(1) That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS desktop-dark a bad link gives a warning and stays out: map https://casaluma.com/maps That’s not a Google Maps link. Open your hotel in Google Maps, tap Share, and copy the link.
+PASS desktop-dark a bad link gives a warning and stays out: l1 https://x.example.com/aaaaaaaa That link is too long for the QR. Look for a shorter one. In Google Maps, tap Share to get it.
+PASS desktop-dark a good link takes the warning away 
+PASS desktop-dark no need to type https 
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 10 FAIL 0
+== fields-desktop-dark-links
+PASS desktop-dark the hotel fields wait for a hotel name 
+PASS desktop-dark a hotel name opens them 
+PASS desktop-dark the extra fields are folded 
+PASS desktop-dark and open with a tap 
+PASS desktop-dark in the link of the QR: web casaluma.com
+PASS desktop-dark in the link of the QR: map maps.app.goo.gl/Xy12AbCd34EfGh56
+PASS desktop-dark in the link of the QR: food 7:00–10:30, garden room
+PASS desktop-dark in the link of the QR: out 11 AM, ask us for later
+PASS desktop-dark in the link of the QR: desk Dial 0, or reception@casaluma.com
+PASS desktop-dark in the link of the QR: r1 The sunset from the hill
+PASS desktop-dark in the link of the QR: r2 The Sunday market
+PASS desktop-dark in the link of the QR: r3 The bakery on the corner
+PASS desktop-dark in the link of the QR: more Airport transfer, bikes, picnic
+PASS desktop-dark in the link of the QR: site yourcity.com/events
+PASS desktop-dark in the link of the QR: about What’s on in the city
+PASS desktop-dark in the link of the QR: l1 yourcity.com/parks/hill?view=west&time=evening
+PASS desktop-dark in the link of the QR: l2 sundaymarket.example.org/stalls
+PASS desktop-dark in the link of the QR: l3 www.cornerbakery.example.com/menu
+PASS desktop-dark in the link of the QR: hi ¡Hola! Make yourself at home
+PASS desktop-dark in the link of the QR: quiet 11 PM to 7 AM
+PASS desktop-dark in the link of the QR: rules No smoking inside, shoes off, please close the garden gate
+PASS desktop-dark no warning with good links 
+PASS desktop-dark no sideways overflow: all hotel fields {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark the meter shows the room You’ve used 84% of the room in this QR.
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 26 FAIL 0
+== fields-desktop-dark-logo
+PASS desktop-dark logo at the top 
+PASS desktop-dark logo inside the QR, both sides 
+PASS desktop-dark size, white background and "sparkles inside the QR" go away 
+PASS desktop-dark no sideways overflow: logo in the QR {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark 3D view changes with the place of the logo 
+PASS desktop-dark a very light logo gives a warning Your logo is very light, and the middle of the QR is white. Use a darker version, or put it at the top.
+PASS desktop-dark a dark logo does not 
+PASS desktop-dark with sparkles in the QR first, the logo takes the place 
+PASS desktop-dark the logo in the QR stays after a reload 0 dots differ in a way you can see
+PASS desktop-dark Take it off 
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 12 FAIL 0
+== fields-desktop-dark-peek
+PASS desktop-dark no small copy at the top 
+PASS desktop-dark on a computer the big card stays, with no small copy {"top":0,"bottom":800,"peek":false,"x":0,"y":0,"w":1280,"h":800,"s":2500}
+PASS desktop-dark no sideways overflow: after scroll {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark "Trip page" opens /arrive/ 
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 6 FAIL 0
+== fields-desktop-dark-typed
+PASS desktop-dark a card too small says so, with the number of letters That’s about 70 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper).
+PASS desktop-dark no sideways overflow: too long warning {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark the fields stay after a reload 
+PASS desktop-dark stays, with no warning: 7:00–10:30, terrace 7:00–10:30, terrace
+PASS desktop-dark and is on the guest page and in the message 
+PASS desktop-dark stays, with no warning: Spa — ask at the desk Spa — ask at the desk
+PASS desktop-dark and is on the guest page and in the message 
+PASS desktop-dark stays, with no warning: reception@casaluma.com reception@casaluma.com
+PASS desktop-dark and is on the guest page and in the message 
+PASS desktop-dark stays, with no warning: Ask Ana (ana.lopez+desk@casa-luma.co.uk), or call Ask Ana (ana.lopez+desk@casa-luma.co.uk), or call
+PASS desktop-dark and is on the guest page and in the message 
+PASS desktop-dark stays, with no warning: WhatsApp +351 912 345 678 WhatsApp +351 912 345 678
+PASS desktop-dark and is on the guest page and in the message 
+PASS desktop-dark stays, with no warning: Room phone: press #9 Room phone: press #9
+PASS desktop-dark and is on the guest page and in the message 
+PASS desktop-dark stays, with no warning: Miradouro da Graça (15 min walk) Miradouro da Graça (15 min walk)
+PASS desktop-dark and is on the guest page and in the message 
+PASS desktop-dark stays, with no warning: The "Feira da Ladra" market The 'Feira da Ladra' market
+PASS desktop-dark and is on the guest page and in the message 
+PASS desktop-dark stays, with no warning: Pastelaria nº 1 Pastelaria nº 1
+PASS desktop-dark and is on the guest page and in the message 
+PASS desktop-dark stays, with no warning: No pets. Pool: 25° all year No pets. Pool: 25° all year
+PASS desktop-dark and is on the guest page and in the message 
+PASS desktop-dark stays, with no warning: 11:00 a.m. 11:00 a.m.
+PASS desktop-dark and is on the guest page and in the message 
+PASS desktop-dark can not stay, and the hotel sees a warning: Welcome! 🌞 Welcome! | Some of that can’t go in the QR. Your guests will see: Welcome!
+PASS desktop-dark can not stay, and the hotel sees a warning: Book at www.casaluma.com today Book at today | Some of that can’t go in the QR. Your guests will see: Book at today
+PASS desktop-dark can not stay, and the hotel sees a warning: casaluma.com  | That can’t go in the QR. Use plain words, and put web addresses in the link fields.
+PASS desktop-dark can not stay, and the hotel sees a warning: <b>Market</b> b Market /b | Some of that can’t go in the QR. Your guests will see: b Market /b
+PASS desktop-dark can not stay, and the hotel sees a warning: No pets* No pets | Some of that can’t go in the QR. Your guests will see: No pets
+PASS desktop-dark can not stay, and the hotel sees a warning: mail me@evil.com/x now mail now | Some of that can’t go in the QR. Your guests will see: mail now
+PASS desktop-dark can not stay, and the hotel sees a warning: Casa 🌞 Luma Casa Luma | Some of that can’t go in the QR. Your guests will see: Casa Luma
+PASS desktop-dark no sideways overflow: warnings {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark a warning at the city too 
+PASS desktop-dark and it goes 
+PASS desktop-dark a warning at the area too 
+PASS desktop-dark and it goes 
+PASS desktop-dark no sideways overflow: ES, all hotel fields {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark ES page 
+PASS desktop-dark Start again clears the hotel 
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 42 FAIL 0
+== fields-desktop-dark-wifi
+PASS desktop-dark the network shows on both sides 
+PASS desktop-dark the password shows on both sides 
+PASS desktop-dark the Wi-Fi does not change the link of the QR https://martinturco.com/arrive/#hotel=Casa+Luma&city=Lisbon
+PASS desktop-dark the browser does not save the password 
+PASS desktop-dark no sideways overflow: Wi-Fi {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark 3D view changes with the password 
+PASS desktop-dark no sideways overflow: longest Wi-Fi {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark after a reload the network is there, the password is not 
+PASS desktop-dark "See what your guests see" opens the welcome page 
+PASS desktop-dark no Wi-Fi in the guest page, its address or the message 
+PASS desktop-dark Start again clears the Wi-Fi 
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 13 FAIL 0
+== fields-desktop-light-bad
+PASS desktop-light a bad link gives a warning and stays out: web http://casaluma.com That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS desktop-light a bad link gives a warning and stays out: web casaluma That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS desktop-light a bad link gives a warning and stays out: web https://user@casaluma.com That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS desktop-light a bad link gives a warning and stays out: web javascript:alert(1) That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS desktop-light a bad link gives a warning and stays out: map https://casaluma.com/maps That’s not a Google Maps link. Open your hotel in Google Maps, tap Share, and copy the link.
+PASS desktop-light a bad link gives a warning and stays out: l1 https://x.example.com/aaaaaaaa That link is too long for the QR. Look for a shorter one. In Google Maps, tap Share to get it.
+PASS desktop-light a good link takes the warning away 
+PASS desktop-light no need to type https 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 10 FAIL 0
+== fields-desktop-light-links
+PASS desktop-light the hotel fields wait for a hotel name 
+PASS desktop-light a hotel name opens them 
+PASS desktop-light the extra fields are folded 
+PASS desktop-light and open with a tap 
+PASS desktop-light in the link of the QR: web casaluma.com
+PASS desktop-light in the link of the QR: map maps.app.goo.gl/Xy12AbCd34EfGh56
+PASS desktop-light in the link of the QR: food 7:00–10:30, garden room
+PASS desktop-light in the link of the QR: out 11 AM, ask us for later
+PASS desktop-light in the link of the QR: desk Dial 0, or reception@casaluma.com
+PASS desktop-light in the link of the QR: r1 The sunset from the hill
+PASS desktop-light in the link of the QR: r2 The Sunday market
+PASS desktop-light in the link of the QR: r3 The bakery on the corner
+PASS desktop-light in the link of the QR: more Airport transfer, bikes, picnic
+PASS desktop-light in the link of the QR: site yourcity.com/events
+PASS desktop-light in the link of the QR: about What’s on in the city
+PASS desktop-light in the link of the QR: l1 yourcity.com/parks/hill?view=west&time=evening
+PASS desktop-light in the link of the QR: l2 sundaymarket.example.org/stalls
+PASS desktop-light in the link of the QR: l3 www.cornerbakery.example.com/menu
+PASS desktop-light in the link of the QR: hi ¡Hola! Make yourself at home
+PASS desktop-light in the link of the QR: quiet 11 PM to 7 AM
+PASS desktop-light in the link of the QR: rules No smoking inside, shoes off, please close the garden gate
+PASS desktop-light no warning with good links 
+PASS desktop-light no sideways overflow: all hotel fields {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light the meter shows the room You’ve used 84% of the room in this QR.
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 26 FAIL 0
+== fields-desktop-light-logo
+PASS desktop-light logo at the top 
+PASS desktop-light logo inside the QR, both sides 
+PASS desktop-light size, white background and "sparkles inside the QR" go away 
+PASS desktop-light no sideways overflow: logo in the QR {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light 3D view changes with the place of the logo 
+PASS desktop-light a very light logo gives a warning Your logo is very light, and the middle of the QR is white. Use a darker version, or put it at the top.
+PASS desktop-light a dark logo does not 
+PASS desktop-light with sparkles in the QR first, the logo takes the place 
+PASS desktop-light the logo in the QR stays after a reload 0 dots differ in a way you can see
+PASS desktop-light Take it off 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 12 FAIL 0
+== fields-desktop-light-peek
+PASS desktop-light no small copy at the top 
+PASS desktop-light on a computer the big card stays, with no small copy {"top":0,"bottom":800,"peek":false,"x":0,"y":0,"w":1280,"h":800,"s":2500}
+PASS desktop-light no sideways overflow: after scroll {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light "Trip page" opens /arrive/ 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 6 FAIL 0
+== fields-desktop-light-typed
+PASS desktop-light a card too small says so, with the number of letters That’s about 70 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper).
+PASS desktop-light no sideways overflow: too long warning {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light the fields stay after a reload 
+PASS desktop-light stays, with no warning: 7:00–10:30, terrace 7:00–10:30, terrace
+PASS desktop-light and is on the guest page and in the message 
+PASS desktop-light stays, with no warning: Spa — ask at the desk Spa — ask at the desk
+PASS desktop-light and is on the guest page and in the message 
+PASS desktop-light stays, with no warning: reception@casaluma.com reception@casaluma.com
+PASS desktop-light and is on the guest page and in the message 
+PASS desktop-light stays, with no warning: Ask Ana (ana.lopez+desk@casa-luma.co.uk), or call Ask Ana (ana.lopez+desk@casa-luma.co.uk), or call
+PASS desktop-light and is on the guest page and in the message 
+PASS desktop-light stays, with no warning: WhatsApp +351 912 345 678 WhatsApp +351 912 345 678
+PASS desktop-light and is on the guest page and in the message 
+PASS desktop-light stays, with no warning: Room phone: press #9 Room phone: press #9
+PASS desktop-light and is on the guest page and in the message 
+PASS desktop-light stays, with no warning: Miradouro da Graça (15 min walk) Miradouro da Graça (15 min walk)
+PASS desktop-light and is on the guest page and in the message 
+PASS desktop-light stays, with no warning: The "Feira da Ladra" market The 'Feira da Ladra' market
+PASS desktop-light and is on the guest page and in the message 
+PASS desktop-light stays, with no warning: Pastelaria nº 1 Pastelaria nº 1
+PASS desktop-light and is on the guest page and in the message 
+PASS desktop-light stays, with no warning: No pets. Pool: 25° all year No pets. Pool: 25° all year
+PASS desktop-light and is on the guest page and in the message 
+PASS desktop-light stays, with no warning: 11:00 a.m. 11:00 a.m.
+PASS desktop-light and is on the guest page and in the message 
+PASS desktop-light can not stay, and the hotel sees a warning: Welcome! 🌞 Welcome! | Some of that can’t go in the QR. Your guests will see: Welcome!
+PASS desktop-light can not stay, and the hotel sees a warning: Book at www.casaluma.com today Book at today | Some of that can’t go in the QR. Your guests will see: Book at today
+PASS desktop-light can not stay, and the hotel sees a warning: casaluma.com  | That can’t go in the QR. Use plain words, and put web addresses in the link fields.
+PASS desktop-light can not stay, and the hotel sees a warning: <b>Market</b> b Market /b | Some of that can’t go in the QR. Your guests will see: b Market /b
+PASS desktop-light can not stay, and the hotel sees a warning: No pets* No pets | Some of that can’t go in the QR. Your guests will see: No pets
+PASS desktop-light can not stay, and the hotel sees a warning: mail me@evil.com/x now mail now | Some of that can’t go in the QR. Your guests will see: mail now
+PASS desktop-light can not stay, and the hotel sees a warning: Casa 🌞 Luma Casa Luma | Some of that can’t go in the QR. Your guests will see: Casa Luma
+PASS desktop-light no sideways overflow: warnings {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light a warning at the city too 
+PASS desktop-light and it goes 
+PASS desktop-light a warning at the area too 
+PASS desktop-light and it goes 
+PASS desktop-light no sideways overflow: ES, all hotel fields {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light ES page 
+PASS desktop-light Start again clears the hotel 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 42 FAIL 0
+== fields-desktop-light-wifi
+PASS desktop-light the network shows on both sides 
+PASS desktop-light the password shows on both sides 
+PASS desktop-light the Wi-Fi does not change the link of the QR https://martinturco.com/arrive/#hotel=Casa+Luma&city=Lisbon
+PASS desktop-light the browser does not save the password 
+PASS desktop-light no sideways overflow: Wi-Fi {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light 3D view changes with the password 
+PASS desktop-light no sideways overflow: longest Wi-Fi {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light after a reload the network is there, the password is not 
+PASS desktop-light "See what your guests see" opens the welcome page 
+PASS desktop-light no Wi-Fi in the guest page, its address or the message 
+PASS desktop-light Start again clears the Wi-Fi 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 13 FAIL 0
+== fields-iphone-dark-bad
+PASS iphone-dark a bad link gives a warning and stays out: web http://casaluma.com That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS iphone-dark a bad link gives a warning and stays out: web casaluma That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS iphone-dark a bad link gives a warning and stays out: web https://user@casaluma.com That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS iphone-dark a bad link gives a warning and stays out: web javascript:alert(1) That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS iphone-dark a bad link gives a warning and stays out: map https://casaluma.com/maps That’s not a Google Maps link. Open your hotel in Google Maps, tap Share, and copy the link.
+PASS iphone-dark a bad link gives a warning and stays out: l1 https://x.example.com/aaaaaaaa That link is too long for the QR. Look for a shorter one. In Google Maps, tap Share to get it.
+PASS iphone-dark a good link takes the warning away 
+PASS iphone-dark no need to type https 
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 10 FAIL 0
+== fields-iphone-dark-links
+PASS iphone-dark the hotel fields wait for a hotel name 
+PASS iphone-dark a hotel name opens them 
+PASS iphone-dark the extra fields are folded 
+PASS iphone-dark and open with a tap 
+PASS iphone-dark in the link of the QR: web casaluma.com
+PASS iphone-dark in the link of the QR: map maps.app.goo.gl/Xy12AbCd34EfGh56
+PASS iphone-dark in the link of the QR: food 7:00–10:30, garden room
+PASS iphone-dark in the link of the QR: out 11 AM, ask us for later
+PASS iphone-dark in the link of the QR: desk Dial 0, or reception@casaluma.com
+PASS iphone-dark in the link of the QR: r1 The sunset from the hill
+PASS iphone-dark in the link of the QR: r2 The Sunday market
+PASS iphone-dark in the link of the QR: r3 The bakery on the corner
+PASS iphone-dark in the link of the QR: more Airport transfer, bikes, picnic
+PASS iphone-dark in the link of the QR: site yourcity.com/events
+PASS iphone-dark in the link of the QR: about What’s on in the city
+PASS iphone-dark in the link of the QR: l1 yourcity.com/parks/hill?view=west&time=evening
+PASS iphone-dark in the link of the QR: l2 sundaymarket.example.org/stalls
+PASS iphone-dark in the link of the QR: l3 www.cornerbakery.example.com/menu
+PASS iphone-dark in the link of the QR: hi ¡Hola! Make yourself at home
+PASS iphone-dark in the link of the QR: quiet 11 PM to 7 AM
+PASS iphone-dark in the link of the QR: rules No smoking inside, shoes off, please close the garden gate
+PASS iphone-dark no warning with good links 
+PASS iphone-dark no sideways overflow: all hotel fields {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark the meter shows the room You’ve used 84% of the room in this QR.
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 26 FAIL 0
+== fields-iphone-dark-logo
+PASS iphone-dark logo at the top 
+PASS iphone-dark logo inside the QR, both sides 
+PASS iphone-dark size, white background and "sparkles inside the QR" go away 
+PASS iphone-dark no sideways overflow: logo in the QR {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark 3D view changes with the place of the logo 
+PASS iphone-dark a very light logo gives a warning Your logo is very light, and the middle of the QR is white. Use a darker version, or put it at the top.
+PASS iphone-dark a dark logo does not 
+PASS iphone-dark with sparkles in the QR first, the logo takes the place 
+PASS iphone-dark the logo in the QR stays after a reload 0 dots differ in a way you can see
+PASS iphone-dark Take it off 
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 12 FAIL 0
+== fields-iphone-dark-peek
+PASS iphone-dark no small copy at the top 
+PASS iphone-dark the big card scrolls away {"top":-2320.109375,"bottom":-1962.953125,"peek":true,"x":376,"y":650,"w":390,"h":664,"s":2500}
+PASS iphone-dark the small copy shows, inside the screen 
+PASS iphone-dark the small copy changes with the card 
+PASS iphone-dark the small copy shows the side that you edit 
+PASS iphone-dark a tap goes back to the big card {"top":-0.109375,"bottom":357.046875,"peek":false,"x":0,"y":0,"w":390,"h":664,"s":180}
+PASS iphone-dark the focus is on the card 
+PASS iphone-dark at the end of the page it covers no button 
+PASS iphone-dark Enter on it works too 
+PASS iphone-dark from the flat view it goes back to the flat card 
+PASS iphone-dark no sideways overflow: after scroll {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark "Trip page" opens /arrive/ 
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 14 FAIL 0
+== fields-iphone-dark-typed
+PASS iphone-dark a card too small says so, with the number of letters That’s about 70 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper).
+PASS iphone-dark no sideways overflow: too long warning {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark the fields stay after a reload 
+PASS iphone-dark stays, with no warning: 7:00–10:30, terrace 7:00–10:30, terrace
+PASS iphone-dark and is on the guest page and in the message 
+PASS iphone-dark stays, with no warning: Spa — ask at the desk Spa — ask at the desk
+PASS iphone-dark and is on the guest page and in the message 
+PASS iphone-dark stays, with no warning: reception@casaluma.com reception@casaluma.com
+PASS iphone-dark and is on the guest page and in the message 
+PASS iphone-dark stays, with no warning: Ask Ana (ana.lopez+desk@casa-luma.co.uk), or call Ask Ana (ana.lopez+desk@casa-luma.co.uk), or call
+PASS iphone-dark and is on the guest page and in the message 
+PASS iphone-dark stays, with no warning: WhatsApp +351 912 345 678 WhatsApp +351 912 345 678
+PASS iphone-dark and is on the guest page and in the message 
+PASS iphone-dark stays, with no warning: Room phone: press #9 Room phone: press #9
+PASS iphone-dark and is on the guest page and in the message 
+PASS iphone-dark stays, with no warning: Miradouro da Graça (15 min walk) Miradouro da Graça (15 min walk)
+PASS iphone-dark and is on the guest page and in the message 
+PASS iphone-dark stays, with no warning: The "Feira da Ladra" market The 'Feira da Ladra' market
+PASS iphone-dark and is on the guest page and in the message 
+PASS iphone-dark stays, with no warning: Pastelaria nº 1 Pastelaria nº 1
+PASS iphone-dark and is on the guest page and in the message 
+PASS iphone-dark stays, with no warning: No pets. Pool: 25° all year No pets. Pool: 25° all year
+PASS iphone-dark and is on the guest page and in the message 
+PASS iphone-dark stays, with no warning: 11:00 a.m. 11:00 a.m.
+PASS iphone-dark and is on the guest page and in the message 
+PASS iphone-dark can not stay, and the hotel sees a warning: Welcome! 🌞 Welcome! | Some of that can’t go in the QR. Your guests will see: Welcome!
+PASS iphone-dark can not stay, and the hotel sees a warning: Book at www.casaluma.com today Book at today | Some of that can’t go in the QR. Your guests will see: Book at today
+PASS iphone-dark can not stay, and the hotel sees a warning: casaluma.com  | That can’t go in the QR. Use plain words, and put web addresses in the link fields.
+PASS iphone-dark can not stay, and the hotel sees a warning: <b>Market</b> b Market /b | Some of that can’t go in the QR. Your guests will see: b Market /b
+PASS iphone-dark can not stay, and the hotel sees a warning: No pets* No pets | Some of that can’t go in the QR. Your guests will see: No pets
+PASS iphone-dark can not stay, and the hotel sees a warning: mail me@evil.com/x now mail now | Some of that can’t go in the QR. Your guests will see: mail now
+PASS iphone-dark can not stay, and the hotel sees a warning: Casa 🌞 Luma Casa Luma | Some of that can’t go in the QR. Your guests will see: Casa Luma
+PASS iphone-dark no sideways overflow: warnings {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark a warning at the city too 
+PASS iphone-dark and it goes 
+PASS iphone-dark a warning at the area too 
+PASS iphone-dark and it goes 
+PASS iphone-dark no sideways overflow: ES, all hotel fields {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark ES page 
+PASS iphone-dark Start again clears the hotel 
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 42 FAIL 0
+== fields-iphone-dark-wifi
+PASS iphone-dark the network shows on both sides 
+PASS iphone-dark the password shows on both sides 
+PASS iphone-dark the Wi-Fi does not change the link of the QR https://martinturco.com/arrive/#hotel=Casa+Luma&city=Lisbon
+PASS iphone-dark the browser does not save the password 
+PASS iphone-dark no sideways overflow: Wi-Fi {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark 3D view changes with the password 
+PASS iphone-dark no sideways overflow: longest Wi-Fi {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark after a reload the network is there, the password is not 
+PASS iphone-dark "See what your guests see" opens the welcome page 
+PASS iphone-dark no Wi-Fi in the guest page, its address or the message 
+PASS iphone-dark Start again clears the Wi-Fi 
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 13 FAIL 0
+== fields-iphone-light-bad
+PASS iphone-light a bad link gives a warning and stays out: web http://casaluma.com That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS iphone-light a bad link gives a warning and stays out: web casaluma That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS iphone-light a bad link gives a warning and stays out: web https://user@casaluma.com That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS iphone-light a bad link gives a warning and stays out: web javascript:alert(1) That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS iphone-light a bad link gives a warning and stays out: map https://casaluma.com/maps That’s not a Google Maps link. Open your hotel in Google Maps, tap Share, and copy the link.
+PASS iphone-light a bad link gives a warning and stays out: l1 https://x.example.com/aaaaaaaa That link is too long for the QR. Look for a shorter one. In Google Maps, tap Share to get it.
+PASS iphone-light a good link takes the warning away 
+PASS iphone-light no need to type https 
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 10 FAIL 0
+== fields-iphone-light-links
+PASS iphone-light the hotel fields wait for a hotel name 
+PASS iphone-light a hotel name opens them 
+PASS iphone-light the extra fields are folded 
+PASS iphone-light and open with a tap 
+PASS iphone-light in the link of the QR: web casaluma.com
+PASS iphone-light in the link of the QR: map maps.app.goo.gl/Xy12AbCd34EfGh56
+PASS iphone-light in the link of the QR: food 7:00–10:30, garden room
+PASS iphone-light in the link of the QR: out 11 AM, ask us for later
+PASS iphone-light in the link of the QR: desk Dial 0, or reception@casaluma.com
+PASS iphone-light in the link of the QR: r1 The sunset from the hill
+PASS iphone-light in the link of the QR: r2 The Sunday market
+PASS iphone-light in the link of the QR: r3 The bakery on the corner
+PASS iphone-light in the link of the QR: more Airport transfer, bikes, picnic
+PASS iphone-light in the link of the QR: site yourcity.com/events
+PASS iphone-light in the link of the QR: about What’s on in the city
+PASS iphone-light in the link of the QR: l1 yourcity.com/parks/hill?view=west&time=evening
+PASS iphone-light in the link of the QR: l2 sundaymarket.example.org/stalls
+PASS iphone-light in the link of the QR: l3 www.cornerbakery.example.com/menu
+PASS iphone-light in the link of the QR: hi ¡Hola! Make yourself at home
+PASS iphone-light in the link of the QR: quiet 11 PM to 7 AM
+PASS iphone-light in the link of the QR: rules No smoking inside, shoes off, please close the garden gate
+PASS iphone-light no warning with good links 
+PASS iphone-light no sideways overflow: all hotel fields {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light the meter shows the room You’ve used 84% of the room in this QR.
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 26 FAIL 0
+== fields-iphone-light-logo
+PASS iphone-light logo at the top 
+PASS iphone-light logo inside the QR, both sides 
+PASS iphone-light size, white background and "sparkles inside the QR" go away 
+PASS iphone-light no sideways overflow: logo in the QR {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light 3D view changes with the place of the logo 
+PASS iphone-light a very light logo gives a warning Your logo is very light, and the middle of the QR is white. Use a darker version, or put it at the top.
+PASS iphone-light a dark logo does not 
+PASS iphone-light with sparkles in the QR first, the logo takes the place 
+PASS iphone-light the logo in the QR stays after a reload 0 dots differ in a way you can see
+PASS iphone-light Take it off 
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 12 FAIL 0
+== fields-iphone-light-peek
+PASS iphone-light no small copy at the top 
+PASS iphone-light the big card scrolls away {"top":-2320.109375,"bottom":-1962.953125,"peek":true,"x":376,"y":650,"w":390,"h":664,"s":2500}
+PASS iphone-light the small copy shows, inside the screen 
+PASS iphone-light the small copy changes with the card 
+PASS iphone-light the small copy shows the side that you edit 
+PASS iphone-light a tap goes back to the big card {"top":-0.109375,"bottom":357.046875,"peek":false,"x":0,"y":0,"w":390,"h":664,"s":180}
+PASS iphone-light the focus is on the card 
+PASS iphone-light at the end of the page it covers no button 
+PASS iphone-light Enter on it works too 
+PASS iphone-light from the flat view it goes back to the flat card 
+PASS iphone-light no sideways overflow: after scroll {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light "Trip page" opens /arrive/ 
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 14 FAIL 0
+== fields-iphone-light-typed
+PASS iphone-light a card too small says so, with the number of letters That’s about 70 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper).
+PASS iphone-light no sideways overflow: too long warning {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light the fields stay after a reload 
+PASS iphone-light stays, with no warning: 7:00–10:30, terrace 7:00–10:30, terrace
+PASS iphone-light and is on the guest page and in the message 
+PASS iphone-light stays, with no warning: Spa — ask at the desk Spa — ask at the desk
+PASS iphone-light and is on the guest page and in the message 
+PASS iphone-light stays, with no warning: reception@casaluma.com reception@casaluma.com
+PASS iphone-light and is on the guest page and in the message 
+PASS iphone-light stays, with no warning: Ask Ana (ana.lopez+desk@casa-luma.co.uk), or call Ask Ana (ana.lopez+desk@casa-luma.co.uk), or call
+PASS iphone-light and is on the guest page and in the message 
+PASS iphone-light stays, with no warning: WhatsApp +351 912 345 678 WhatsApp +351 912 345 678
+PASS iphone-light and is on the guest page and in the message 
+PASS iphone-light stays, with no warning: Room phone: press #9 Room phone: press #9
+PASS iphone-light and is on the guest page and in the message 
+PASS iphone-light stays, with no warning: Miradouro da Graça (15 min walk) Miradouro da Graça (15 min walk)
+PASS iphone-light and is on the guest page and in the message 
+PASS iphone-light stays, with no warning: The "Feira da Ladra" market The 'Feira da Ladra' market
+PASS iphone-light and is on the guest page and in the message 
+PASS iphone-light stays, with no warning: Pastelaria nº 1 Pastelaria nº 1
+PASS iphone-light and is on the guest page and in the message 
+PASS iphone-light stays, with no warning: No pets. Pool: 25° all year No pets. Pool: 25° all year
+PASS iphone-light and is on the guest page and in the message 
+PASS iphone-light stays, with no warning: 11:00 a.m. 11:00 a.m.
+PASS iphone-light and is on the guest page and in the message 
+PASS iphone-light can not stay, and the hotel sees a warning: Welcome! 🌞 Welcome! | Some of that can’t go in the QR. Your guests will see: Welcome!
+PASS iphone-light can not stay, and the hotel sees a warning: Book at www.casaluma.com today Book at today | Some of that can’t go in the QR. Your guests will see: Book at today
+PASS iphone-light can not stay, and the hotel sees a warning: casaluma.com  | That can’t go in the QR. Use plain words, and put web addresses in the link fields.
+PASS iphone-light can not stay, and the hotel sees a warning: <b>Market</b> b Market /b | Some of that can’t go in the QR. Your guests will see: b Market /b
+PASS iphone-light can not stay, and the hotel sees a warning: No pets* No pets | Some of that can’t go in the QR. Your guests will see: No pets
+PASS iphone-light can not stay, and the hotel sees a warning: mail me@evil.com/x now mail now | Some of that can’t go in the QR. Your guests will see: mail now
+PASS iphone-light can not stay, and the hotel sees a warning: Casa 🌞 Luma Casa Luma | Some of that can’t go in the QR. Your guests will see: Casa Luma
+PASS iphone-light no sideways overflow: warnings {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light a warning at the city too 
+PASS iphone-light and it goes 
+PASS iphone-light a warning at the area too 
+PASS iphone-light and it goes 
+PASS iphone-light no sideways overflow: ES, all hotel fields {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light ES page 
+PASS iphone-light Start again clears the hotel 
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 42 FAIL 0
+== fields-iphone-light-wifi
+PASS iphone-light the network shows on both sides 
+PASS iphone-light the password shows on both sides 
+PASS iphone-light the Wi-Fi does not change the link of the QR https://martinturco.com/arrive/#hotel=Casa+Luma&city=Lisbon
+PASS iphone-light the browser does not save the password 
+PASS iphone-light no sideways overflow: Wi-Fi {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light 3D view changes with the password 
+PASS iphone-light no sideways overflow: longest Wi-Fi {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light after a reload the network is there, the password is not 
+PASS iphone-light "See what your guests see" opens the welcome page 
+PASS iphone-light no Wi-Fi in the guest page, its address or the message 
+PASS iphone-light Start again clears the Wi-Fi 
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 13 FAIL 0
+== fields-narrow-dark-bad
+PASS narrow-dark a bad link gives a warning and stays out: web http://casaluma.com That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS narrow-dark a bad link gives a warning and stays out: web casaluma That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS narrow-dark a bad link gives a warning and stays out: web https://user@casaluma.com That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS narrow-dark a bad link gives a warning and stays out: web javascript:alert(1) That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS narrow-dark a bad link gives a warning and stays out: map https://casaluma.com/maps That’s not a Google Maps link. Open your hotel in Google Maps, tap Share, and copy the link.
+PASS narrow-dark a bad link gives a warning and stays out: l1 https://x.example.com/aaaaaaaa That link is too long for the QR. Look for a shorter one. In Google Maps, tap Share to get it.
+PASS narrow-dark a good link takes the warning away 
+PASS narrow-dark no need to type https 
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 10 FAIL 0
+== fields-narrow-dark-links
+PASS narrow-dark the hotel fields wait for a hotel name 
+PASS narrow-dark a hotel name opens them 
+PASS narrow-dark the extra fields are folded 
+PASS narrow-dark and open with a tap 
+PASS narrow-dark in the link of the QR: web casaluma.com
+PASS narrow-dark in the link of the QR: map maps.app.goo.gl/Xy12AbCd34EfGh56
+PASS narrow-dark in the link of the QR: food 7:00–10:30, garden room
+PASS narrow-dark in the link of the QR: out 11 AM, ask us for later
+PASS narrow-dark in the link of the QR: desk Dial 0, or reception@casaluma.com
+PASS narrow-dark in the link of the QR: r1 The sunset from the hill
+PASS narrow-dark in the link of the QR: r2 The Sunday market
+PASS narrow-dark in the link of the QR: r3 The bakery on the corner
+PASS narrow-dark in the link of the QR: more Airport transfer, bikes, picnic
+PASS narrow-dark in the link of the QR: site yourcity.com/events
+PASS narrow-dark in the link of the QR: about What’s on in the city
+PASS narrow-dark in the link of the QR: l1 yourcity.com/parks/hill?view=west&time=evening
+PASS narrow-dark in the link of the QR: l2 sundaymarket.example.org/stalls
+PASS narrow-dark in the link of the QR: l3 www.cornerbakery.example.com/menu
+PASS narrow-dark in the link of the QR: hi ¡Hola! Make yourself at home
+PASS narrow-dark in the link of the QR: quiet 11 PM to 7 AM
+PASS narrow-dark in the link of the QR: rules No smoking inside, shoes off, please close the garden gate
+PASS narrow-dark no warning with good links 
+PASS narrow-dark no sideways overflow: all hotel fields {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark the meter shows the room You’ve used 84% of the room in this QR.
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 26 FAIL 0
+== fields-narrow-dark-logo
+PASS narrow-dark logo at the top 
+PASS narrow-dark logo inside the QR, both sides 
+PASS narrow-dark size, white background and "sparkles inside the QR" go away 
+PASS narrow-dark no sideways overflow: logo in the QR {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark 3D view changes with the place of the logo 
+PASS narrow-dark a very light logo gives a warning Your logo is very light, and the middle of the QR is white. Use a darker version, or put it at the top.
+PASS narrow-dark a dark logo does not 
+PASS narrow-dark with sparkles in the QR first, the logo takes the place 
+PASS narrow-dark the logo in the QR stays after a reload 0 dots differ in a way you can see
+PASS narrow-dark Take it off 
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 12 FAIL 0
+== fields-narrow-dark-peek
+PASS narrow-dark no small copy at the top 
+PASS narrow-dark the big card scrolls away {"top":-2260.5625,"bottom":-1913.96875,"peek":true,"x":306,"y":626,"w":320,"h":640,"s":2500}
+PASS narrow-dark the small copy shows, inside the screen 
+PASS narrow-dark the small copy changes with the card 
+PASS narrow-dark the small copy shows the side that you edit 
+PASS narrow-dark a tap goes back to the big card {"top":0.4375,"bottom":347.03125,"peek":false,"x":0,"y":0,"w":320,"h":640,"s":239}
+PASS narrow-dark the focus is on the card 
+PASS narrow-dark at the end of the page it covers no button 
+PASS narrow-dark Enter on it works too 
+PASS narrow-dark from the flat view it goes back to the flat card 
+PASS narrow-dark no sideways overflow: after scroll {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark "Trip page" opens /arrive/ 
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 14 FAIL 0
+== fields-narrow-dark-typed
+PASS narrow-dark a card too small says so, with the number of letters That’s about 70 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper).
+PASS narrow-dark no sideways overflow: too long warning {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark the fields stay after a reload 
+PASS narrow-dark stays, with no warning: 7:00–10:30, terrace 7:00–10:30, terrace
+PASS narrow-dark and is on the guest page and in the message 
+PASS narrow-dark stays, with no warning: Spa — ask at the desk Spa — ask at the desk
+PASS narrow-dark and is on the guest page and in the message 
+PASS narrow-dark stays, with no warning: reception@casaluma.com reception@casaluma.com
+PASS narrow-dark and is on the guest page and in the message 
+PASS narrow-dark stays, with no warning: Ask Ana (ana.lopez+desk@casa-luma.co.uk), or call Ask Ana (ana.lopez+desk@casa-luma.co.uk), or call
+PASS narrow-dark and is on the guest page and in the message 
+PASS narrow-dark stays, with no warning: WhatsApp +351 912 345 678 WhatsApp +351 912 345 678
+PASS narrow-dark and is on the guest page and in the message 
+PASS narrow-dark stays, with no warning: Room phone: press #9 Room phone: press #9
+PASS narrow-dark and is on the guest page and in the message 
+PASS narrow-dark stays, with no warning: Miradouro da Graça (15 min walk) Miradouro da Graça (15 min walk)
+PASS narrow-dark and is on the guest page and in the message 
+PASS narrow-dark stays, with no warning: The "Feira da Ladra" market The 'Feira da Ladra' market
+PASS narrow-dark and is on the guest page and in the message 
+PASS narrow-dark stays, with no warning: Pastelaria nº 1 Pastelaria nº 1
+PASS narrow-dark and is on the guest page and in the message 
+PASS narrow-dark stays, with no warning: No pets. Pool: 25° all year No pets. Pool: 25° all year
+PASS narrow-dark and is on the guest page and in the message 
+PASS narrow-dark stays, with no warning: 11:00 a.m. 11:00 a.m.
+PASS narrow-dark and is on the guest page and in the message 
+PASS narrow-dark can not stay, and the hotel sees a warning: Welcome! 🌞 Welcome! | Some of that can’t go in the QR. Your guests will see: Welcome!
+PASS narrow-dark can not stay, and the hotel sees a warning: Book at www.casaluma.com today Book at today | Some of that can’t go in the QR. Your guests will see: Book at today
+PASS narrow-dark can not stay, and the hotel sees a warning: casaluma.com  | That can’t go in the QR. Use plain words, and put web addresses in the link fields.
+PASS narrow-dark can not stay, and the hotel sees a warning: <b>Market</b> b Market /b | Some of that can’t go in the QR. Your guests will see: b Market /b
+PASS narrow-dark can not stay, and the hotel sees a warning: No pets* No pets | Some of that can’t go in the QR. Your guests will see: No pets
+PASS narrow-dark can not stay, and the hotel sees a warning: mail me@evil.com/x now mail now | Some of that can’t go in the QR. Your guests will see: mail now
+PASS narrow-dark can not stay, and the hotel sees a warning: Casa 🌞 Luma Casa Luma | Some of that can’t go in the QR. Your guests will see: Casa Luma
+PASS narrow-dark no sideways overflow: warnings {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark a warning at the city too 
+PASS narrow-dark and it goes 
+PASS narrow-dark a warning at the area too 
+PASS narrow-dark and it goes 
+PASS narrow-dark no sideways overflow: ES, all hotel fields {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark ES page 
+PASS narrow-dark Start again clears the hotel 
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 42 FAIL 0
+== fields-narrow-dark-wifi
+PASS narrow-dark the network shows on both sides 
+PASS narrow-dark the password shows on both sides 
+PASS narrow-dark the Wi-Fi does not change the link of the QR https://martinturco.com/arrive/#hotel=Casa+Luma&city=Lisbon
+PASS narrow-dark the browser does not save the password 
+PASS narrow-dark no sideways overflow: Wi-Fi {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark 3D view changes with the password 
+PASS narrow-dark no sideways overflow: longest Wi-Fi {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark after a reload the network is there, the password is not 
+PASS narrow-dark "See what your guests see" opens the welcome page 
+PASS narrow-dark no Wi-Fi in the guest page, its address or the message 
+PASS narrow-dark Start again clears the Wi-Fi 
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 13 FAIL 0
+== fields-narrow-light-bad
+PASS narrow-light a bad link gives a warning and stays out: web http://casaluma.com That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS narrow-light a bad link gives a warning and stays out: web casaluma That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS narrow-light a bad link gives a warning and stays out: web https://user@casaluma.com That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS narrow-light a bad link gives a warning and stays out: web javascript:alert(1) That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.
+PASS narrow-light a bad link gives a warning and stays out: map https://casaluma.com/maps That’s not a Google Maps link. Open your hotel in Google Maps, tap Share, and copy the link.
+PASS narrow-light a bad link gives a warning and stays out: l1 https://x.example.com/aaaaaaaa That link is too long for the QR. Look for a shorter one. In Google Maps, tap Share to get it.
+PASS narrow-light a good link takes the warning away 
+PASS narrow-light no need to type https 
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 10 FAIL 0
+== fields-narrow-light-links
+PASS narrow-light the hotel fields wait for a hotel name 
+PASS narrow-light a hotel name opens them 
+PASS narrow-light the extra fields are folded 
+PASS narrow-light and open with a tap 
+PASS narrow-light in the link of the QR: web casaluma.com
+PASS narrow-light in the link of the QR: map maps.app.goo.gl/Xy12AbCd34EfGh56
+PASS narrow-light in the link of the QR: food 7:00–10:30, garden room
+PASS narrow-light in the link of the QR: out 11 AM, ask us for later
+PASS narrow-light in the link of the QR: desk Dial 0, or reception@casaluma.com
+PASS narrow-light in the link of the QR: r1 The sunset from the hill
+PASS narrow-light in the link of the QR: r2 The Sunday market
+PASS narrow-light in the link of the QR: r3 The bakery on the corner
+PASS narrow-light in the link of the QR: more Airport transfer, bikes, picnic
+PASS narrow-light in the link of the QR: site yourcity.com/events
+PASS narrow-light in the link of the QR: about What’s on in the city
+PASS narrow-light in the link of the QR: l1 yourcity.com/parks/hill?view=west&time=evening
+PASS narrow-light in the link of the QR: l2 sundaymarket.example.org/stalls
+PASS narrow-light in the link of the QR: l3 www.cornerbakery.example.com/menu
+PASS narrow-light in the link of the QR: hi ¡Hola! Make yourself at home
+PASS narrow-light in the link of the QR: quiet 11 PM to 7 AM
+PASS narrow-light in the link of the QR: rules No smoking inside, shoes off, please close the garden gate
+PASS narrow-light no warning with good links 
+PASS narrow-light no sideways overflow: all hotel fields {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light the meter shows the room You’ve used 84% of the room in this QR.
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 26 FAIL 0
+== fields-narrow-light-logo
+PASS narrow-light logo at the top 
+PASS narrow-light logo inside the QR, both sides 
+PASS narrow-light size, white background and "sparkles inside the QR" go away 
+PASS narrow-light no sideways overflow: logo in the QR {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light 3D view changes with the place of the logo 
+PASS narrow-light a very light logo gives a warning Your logo is very light, and the middle of the QR is white. Use a darker version, or put it at the top.
+PASS narrow-light a dark logo does not 
+PASS narrow-light with sparkles in the QR first, the logo takes the place 
+PASS narrow-light the logo in the QR stays after a reload 0 dots differ in a way you can see
+PASS narrow-light Take it off 
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 12 FAIL 0
+== fields-narrow-light-peek
+PASS narrow-light no small copy at the top 
+PASS narrow-light the big card scrolls away {"top":-2260.5625,"bottom":-1913.96875,"peek":true,"x":306,"y":626,"w":320,"h":640,"s":2500}
+PASS narrow-light the small copy shows, inside the screen 
+PASS narrow-light the small copy changes with the card 
+PASS narrow-light the small copy shows the side that you edit 
+PASS narrow-light a tap goes back to the big card {"top":0.4375,"bottom":347.03125,"peek":false,"x":0,"y":0,"w":320,"h":640,"s":239}
+PASS narrow-light the focus is on the card 
+PASS narrow-light at the end of the page it covers no button 
+PASS narrow-light Enter on it works too 
+PASS narrow-light from the flat view it goes back to the flat card 
+PASS narrow-light no sideways overflow: after scroll {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light "Trip page" opens /arrive/ 
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 14 FAIL 0
+== fields-narrow-light-typed
+PASS narrow-light a card too small says so, with the number of letters That’s about 70 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper).
+PASS narrow-light no sideways overflow: too long warning {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light the fields stay after a reload 
+PASS narrow-light stays, with no warning: 7:00–10:30, terrace 7:00–10:30, terrace
+PASS narrow-light and is on the guest page and in the message 
+PASS narrow-light stays, with no warning: Spa — ask at the desk Spa — ask at the desk
+PASS narrow-light and is on the guest page and in the message 
+PASS narrow-light stays, with no warning: reception@casaluma.com reception@casaluma.com
+PASS narrow-light and is on the guest page and in the message 
+PASS narrow-light stays, with no warning: Ask Ana (ana.lopez+desk@casa-luma.co.uk), or call Ask Ana (ana.lopez+desk@casa-luma.co.uk), or call
+PASS narrow-light and is on the guest page and in the message 
+PASS narrow-light stays, with no warning: WhatsApp +351 912 345 678 WhatsApp +351 912 345 678
+PASS narrow-light and is on the guest page and in the message 
+PASS narrow-light stays, with no warning: Room phone: press #9 Room phone: press #9
+PASS narrow-light and is on the guest page and in the message 
+PASS narrow-light stays, with no warning: Miradouro da Graça (15 min walk) Miradouro da Graça (15 min walk)
+PASS narrow-light and is on the guest page and in the message 
+PASS narrow-light stays, with no warning: The "Feira da Ladra" market The 'Feira da Ladra' market
+PASS narrow-light and is on the guest page and in the message 
+PASS narrow-light stays, with no warning: Pastelaria nº 1 Pastelaria nº 1
+PASS narrow-light and is on the guest page and in the message 
+PASS narrow-light stays, with no warning: No pets. Pool: 25° all year No pets. Pool: 25° all year
+PASS narrow-light and is on the guest page and in the message 
+PASS narrow-light stays, with no warning: 11:00 a.m. 11:00 a.m.
+PASS narrow-light and is on the guest page and in the message 
+PASS narrow-light can not stay, and the hotel sees a warning: Welcome! 🌞 Welcome! | Some of that can’t go in the QR. Your guests will see: Welcome!
+PASS narrow-light can not stay, and the hotel sees a warning: Book at www.casaluma.com today Book at today | Some of that can’t go in the QR. Your guests will see: Book at today
+PASS narrow-light can not stay, and the hotel sees a warning: casaluma.com  | That can’t go in the QR. Use plain words, and put web addresses in the link fields.
+PASS narrow-light can not stay, and the hotel sees a warning: <b>Market</b> b Market /b | Some of that can’t go in the QR. Your guests will see: b Market /b
+PASS narrow-light can not stay, and the hotel sees a warning: No pets* No pets | Some of that can’t go in the QR. Your guests will see: No pets
+PASS narrow-light can not stay, and the hotel sees a warning: mail me@evil.com/x now mail now | Some of that can’t go in the QR. Your guests will see: mail now
+PASS narrow-light can not stay, and the hotel sees a warning: Casa 🌞 Luma Casa Luma | Some of that can’t go in the QR. Your guests will see: Casa Luma
+PASS narrow-light no sideways overflow: warnings {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light a warning at the city too 
+PASS narrow-light and it goes 
+PASS narrow-light a warning at the area too 
+PASS narrow-light and it goes 
+PASS narrow-light no sideways overflow: ES, all hotel fields {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light ES page 
+PASS narrow-light Start again clears the hotel 
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 42 FAIL 0
+== fields-narrow-light-wifi
+PASS narrow-light the network shows on both sides 
+PASS narrow-light the password shows on both sides 
+PASS narrow-light the Wi-Fi does not change the link of the QR https://martinturco.com/arrive/#hotel=Casa+Luma&city=Lisbon
+PASS narrow-light the browser does not save the password 
+PASS narrow-light no sideways overflow: Wi-Fi {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light 3D view changes with the password 
+PASS narrow-light no sideways overflow: longest Wi-Fi {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light after a reload the network is there, the password is not 
+PASS narrow-light "See what your guests see" opens the welcome page 
+PASS narrow-light no Wi-Fi in the guest page, its address or the message 
+PASS narrow-light Start again clears the Wi-Fi 
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 13 FAIL 0
+== check-android-dark-keys
+PASS android-dark loads 200 
+PASS android-dark web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS android-dark light or dark colors rgb(28, 10, 23)
+PASS android-dark no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark arrow keys turn the card, and back % of the picture that differs: 12.38,0.00,8.00,0.00
+PASS android-dark Enter on Back 
+PASS android-dark Space on Front 
+PASS android-dark Home and End move the fold slider 
+PASS android-dark Tab reaches every control, each in view with a focus ring 56 of 55 [] missing 
+PASS android-dark the focus stays on the color after Enter 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 12 FAIL 0
+== check-android-dark-logo
+PASS android-dark loads 200 
+PASS android-dark web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS android-dark light or dark colors rgb(28, 10, 23)
+PASS android-dark no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark logo in: logo.svg front changes, back changes
+PASS android-dark its controls show 
+PASS android-dark logo out front changes, back changes
+PASS android-dark logo in: logo.png front changes, back changes
+PASS android-dark its controls show 
+PASS android-dark logo out front changes, back changes
+PASS android-dark logo in: logo.jpg front changes, back changes
+PASS android-dark its controls show 
+PASS android-dark logo out front changes, back changes
+PASS android-dark logo in: logo.webp front changes, back changes
+PASS android-dark its controls show 
+PASS android-dark a bad logo file gives a message, the logo stays 
+PASS android-dark no sideways overflow: bad logo message, own colors {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark logo size front changes, back changes
+PASS android-dark logo on white front changes, back changes
+PASS android-dark words with a logo (back) front same, back changes
+PASS android-dark colors with a logo front changes, back changes
+PASS android-dark sparkles with a logo front changes, back changes
+PASS android-dark legend with a logo (back) front same, back changes
+PASS android-dark size with a logo 
+PASS android-dark all choices stay after a reload 
+PASS android-dark 3D view changes: title 
+PASS android-dark 3D view changes: colors 
+PASS android-dark 3D view changes: sparkles 
+PASS android-dark 3D view changes: legend 
+PASS android-dark 3D view changes: size 
+PASS android-dark 3D view changes: logo out 
+PASS android-dark 3D view changes: table 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 34 FAIL 0
+== check-android-dark-sheet
+PASS android-dark loads 200 
+PASS android-dark web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS android-dark light or dark colors rgb(28, 10, 23)
+PASS android-dark no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark a title of your own (front) front changes, back same
+PASS android-dark a line of your own (front) front changes, back same
+PASS android-dark a legend of your own (front) front changes, back same
+PASS android-dark pick a legend front changes, back same
+PASS android-dark no legend front changes, back same
+PASS android-dark pick a ready text front changes, back same
+PASS android-dark the language of the front front changes, back same
+PASS android-dark a title of your own (back) front same, back changes
+PASS android-dark a legend (back) front same, back changes
+PASS android-dark the same on both sides front same, back changes
+PASS android-dark the side tabs go away 
+PASS android-dark a city front changes, back changes
+PASS android-dark an area front changes, back changes
+PASS android-dark colors: night front changes, back changes
+PASS android-dark colors: sea front changes, back changes
+PASS android-dark colors: paper front changes, back changes
+PASS android-dark your own background front changes, back changes
+PASS android-dark hard to read colors give a warning 
+PASS android-dark your own text color front changes, back changes
+PASS android-dark the warning goes 
+PASS android-dark lettering: modern front changes, back changes
+PASS android-dark lettering: classic front changes, back changes
+PASS android-dark sparkles inside the QR front changes, back changes
+PASS android-dark no sparkles front changes, back changes
+PASS android-dark sparkles by the title front changes, back changes
+PASS android-dark no skyline front changes, back changes
+PASS android-dark size s: sheet and papers 375x1310 a4,letter
+PASS android-dark size l: sheet and papers 525x1910 a3,tabloid
+PASS android-dark size m: sheet and papers 425x1410 a4
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 35 FAIL 0
+== check-android-dark-turn
+PASS android-dark loads 200 
+PASS android-dark web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS android-dark light or dark colors rgb(28, 10, 23)
+PASS android-dark no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark Side turns the card 
+PASS android-dark Back turns the card 
+PASS android-dark Front comes back to the same picture 
+PASS android-dark finger drag turns the card, the page does not move 
+PASS android-dark a finger swipe up on the card scrolls the page 84
+PASS android-dark the whole card shows at every fold cut at the bottom at fold 
+PASS android-dark tap on the slider folds the card 29
+PASS android-dark the card scrolls away on a phone 1500,-1317.96875,-948.8125,839
+PASS android-dark Flat shows the sheet 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 15 FAIL 0
+== check-android-dark-words
+PASS android-dark loads 200 
+PASS android-dark web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS android-dark light or dark colors rgb(28, 10, 23)
+PASS android-dark no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark typing in the middle of a title aXYbcd
+PASS android-dark Enter in the middle of the line keeps the cursor there "one x two"
+PASS android-dark Start again: back to the first card 
+PASS android-dark ES: every text of the page changes same: 
+PASS android-dark no sideways overflow: ES {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark ES words on the front 
+PASS android-dark no sideways overflow: ES, all controls open {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark ES stays after a reload 
+PASS android-dark back to EN 
+PASS android-dark no sideways overflow: very long words {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 16 FAIL 0
+== check-android-light-keys
+PASS android-light loads 200 
+PASS android-light web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS android-light light or dark colors rgb(255, 250, 245)
+PASS android-light no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light arrow keys turn the card, and back % of the picture that differs: 12.38,0.00,8.00,0.00
+PASS android-light Enter on Back 
+PASS android-light Space on Front 
+PASS android-light Home and End move the fold slider 
+PASS android-light Tab reaches every control, each in view with a focus ring 56 of 55 [] missing 
+PASS android-light the focus stays on the color after Enter 
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 12 FAIL 0
+== check-android-light-logo
+PASS android-light loads 200 
+PASS android-light web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS android-light light or dark colors rgb(255, 250, 245)
+PASS android-light no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light logo in: logo.svg front changes, back changes
+PASS android-light its controls show 
+PASS android-light logo out front changes, back changes
+PASS android-light logo in: logo.png front changes, back changes
+PASS android-light its controls show 
+PASS android-light logo out front changes, back changes
+PASS android-light logo in: logo.jpg front changes, back changes
+PASS android-light its controls show 
+PASS android-light logo out front changes, back changes
+PASS android-light logo in: logo.webp front changes, back changes
+PASS android-light its controls show 
+PASS android-light a bad logo file gives a message, the logo stays 
+PASS android-light no sideways overflow: bad logo message, own colors {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light logo size front changes, back changes
+PASS android-light logo on white front changes, back changes
+PASS android-light words with a logo (back) front same, back changes
+PASS android-light colors with a logo front changes, back changes
+PASS android-light sparkles with a logo front changes, back changes
+PASS android-light legend with a logo (back) front same, back changes
+PASS android-light size with a logo 
+PASS android-light all choices stay after a reload 
+PASS android-light 3D view changes: title 
+PASS android-light 3D view changes: colors 
+PASS android-light 3D view changes: sparkles 
+PASS android-light 3D view changes: legend 
+PASS android-light 3D view changes: size 
+PASS android-light 3D view changes: logo out 
+PASS android-light 3D view changes: table 
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 34 FAIL 0
+== check-android-light-sheet
+PASS android-light loads 200 
+PASS android-light web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS android-light light or dark colors rgb(255, 250, 245)
+PASS android-light no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light a title of your own (front) front changes, back same
+PASS android-light a line of your own (front) front changes, back same
+PASS android-light a legend of your own (front) front changes, back same
+PASS android-light pick a legend front changes, back same
+PASS android-light no legend front changes, back same
+PASS android-light pick a ready text front changes, back same
+PASS android-light the language of the front front changes, back same
+PASS android-light a title of your own (back) front same, back changes
+PASS android-light a legend (back) front same, back changes
+PASS android-light the same on both sides front same, back changes
+PASS android-light the side tabs go away 
+PASS android-light a city front changes, back changes
+PASS android-light an area front changes, back changes
+PASS android-light colors: night front changes, back changes
+PASS android-light colors: sea front changes, back changes
+PASS android-light colors: paper front changes, back changes
+PASS android-light your own background front changes, back changes
+PASS android-light hard to read colors give a warning 
+PASS android-light your own text color front changes, back changes
+PASS android-light the warning goes 
+PASS android-light lettering: modern front changes, back changes
+PASS android-light lettering: classic front changes, back changes
+PASS android-light sparkles inside the QR front changes, back changes
+PASS android-light no sparkles front changes, back changes
+PASS android-light sparkles by the title front changes, back changes
+PASS android-light no skyline front changes, back changes
+PASS android-light size s: sheet and papers 375x1310 a4,letter
+PASS android-light size l: sheet and papers 525x1910 a3,tabloid
+PASS android-light size m: sheet and papers 425x1410 a4
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 35 FAIL 0
+== check-android-light-turn
+PASS android-light loads 200 
+PASS android-light web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS android-light light or dark colors rgb(255, 250, 245)
+PASS android-light no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light Side turns the card 
+PASS android-light Back turns the card 
+PASS android-light Front comes back to the same picture 
+PASS android-light finger drag turns the card, the page does not move 
+PASS android-light a finger swipe up on the card scrolls the page 84
+PASS android-light the whole card shows at every fold cut at the bottom at fold 
+PASS android-light tap on the slider folds the card 29
+PASS android-light the card scrolls away on a phone 1500,-1317.96875,-948.8125,839
+PASS android-light Flat shows the sheet 
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 15 FAIL 0
+== check-android-light-words
+PASS android-light loads 200 
+PASS android-light web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS android-light light or dark colors rgb(255, 250, 245)
+PASS android-light no sideways overflow: start {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light typing in the middle of a title aXYbcd
+PASS android-light Enter in the middle of the line keeps the cursor there "one x two"
+PASS android-light Start again: back to the first card 
+PASS android-light ES: every text of the page changes same: 
+PASS android-light no sideways overflow: ES {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light ES words on the front 
+PASS android-light no sideways overflow: ES, all controls open {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light ES stays after a reload 
+PASS android-light back to EN 
+PASS android-light no sideways overflow: very long words {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 16 FAIL 0
+== check-desktop-dark-keys
+PASS desktop-dark loads 200 
+PASS desktop-dark web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS desktop-dark light or dark colors rgb(28, 10, 23)
+PASS desktop-dark no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark arrow keys turn the card, and back % of the picture that differs: 11.97,0.00,7.66,0.00
+PASS desktop-dark Enter on Back 
+PASS desktop-dark Space on Front 
+PASS desktop-dark Home and End move the fold slider 
+PASS desktop-dark Tab reaches every control, each in view with a focus ring 55 of 54 [] missing 
+PASS desktop-dark the focus stays on the color after Enter 
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 12 FAIL 0
+== check-desktop-dark-logo
+PASS desktop-dark loads 200 
+PASS desktop-dark web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS desktop-dark light or dark colors rgb(28, 10, 23)
+PASS desktop-dark no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark logo in: logo.svg front changes, back changes
+PASS desktop-dark its controls show 
+PASS desktop-dark logo out front changes, back changes
+PASS desktop-dark logo in: logo.png front changes, back changes
+PASS desktop-dark its controls show 
+PASS desktop-dark logo out front changes, back changes
+PASS desktop-dark logo in: logo.jpg front changes, back changes
+PASS desktop-dark its controls show 
+PASS desktop-dark logo out front changes, back changes
+PASS desktop-dark logo in: logo.webp front changes, back changes
+PASS desktop-dark its controls show 
+PASS desktop-dark a bad logo file gives a message, the logo stays 
+PASS desktop-dark no sideways overflow: bad logo message, own colors {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark logo size front changes, back changes
+PASS desktop-dark logo on white front changes, back changes
+PASS desktop-dark words with a logo (back) front same, back changes
+PASS desktop-dark colors with a logo front changes, back changes
+PASS desktop-dark sparkles with a logo front changes, back changes
+PASS desktop-dark legend with a logo (back) front same, back changes
+PASS desktop-dark size with a logo 
+PASS desktop-dark all choices stay after a reload 
+PASS desktop-dark 3D view changes: title 
+PASS desktop-dark 3D view changes: colors 
+PASS desktop-dark 3D view changes: sparkles 
+PASS desktop-dark 3D view changes: legend 
+PASS desktop-dark 3D view changes: size 
+PASS desktop-dark 3D view changes: logo out 
+PASS desktop-dark 3D view changes: table 
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 34 FAIL 0
+== check-desktop-dark-sheet
+PASS desktop-dark loads 200 
+PASS desktop-dark web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS desktop-dark light or dark colors rgb(28, 10, 23)
+PASS desktop-dark no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark a title of your own (front) front changes, back same
+PASS desktop-dark a line of your own (front) front changes, back same
+PASS desktop-dark a legend of your own (front) front changes, back same
+PASS desktop-dark pick a legend front changes, back same
+PASS desktop-dark no legend front changes, back same
+PASS desktop-dark pick a ready text front changes, back same
+PASS desktop-dark the language of the front front changes, back same
+PASS desktop-dark a title of your own (back) front same, back changes
+PASS desktop-dark a legend (back) front same, back changes
+PASS desktop-dark the same on both sides front same, back changes
+PASS desktop-dark the side tabs go away 
+PASS desktop-dark a city front changes, back changes
+PASS desktop-dark an area front changes, back changes
+PASS desktop-dark colors: night front changes, back changes
+PASS desktop-dark colors: sea front changes, back changes
+PASS desktop-dark colors: paper front changes, back changes
+PASS desktop-dark your own background front changes, back changes
+PASS desktop-dark hard to read colors give a warning 
+PASS desktop-dark your own text color front changes, back changes
+PASS desktop-dark the warning goes 
+PASS desktop-dark lettering: modern front changes, back changes
+PASS desktop-dark lettering: classic front changes, back changes
+PASS desktop-dark sparkles inside the QR front changes, back changes
+PASS desktop-dark no sparkles front changes, back changes
+PASS desktop-dark sparkles by the title front changes, back changes
+PASS desktop-dark no skyline front changes, back changes
+PASS desktop-dark size s: sheet and papers 375x1310 a4,letter
+PASS desktop-dark size l: sheet and papers 525x1910 a3,tabloid
+PASS desktop-dark size m: sheet and papers 425x1410 a4
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 35 FAIL 0
+== check-desktop-dark-turn
+PASS desktop-dark loads 200 
+PASS desktop-dark web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS desktop-dark light or dark colors rgb(28, 10, 23)
+PASS desktop-dark no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark Side turns the card 
+PASS desktop-dark Back turns the card 
+PASS desktop-dark Front comes back to the same picture 
+PASS desktop-dark mouse drag turns the card, the page does not move 
+PASS desktop-dark the card stops when the button is up 
+PASS desktop-dark the whole card shows at every fold cut at the bottom at fold 
+PASS desktop-dark mouse drag on the slider folds the card 29
+PASS desktop-dark the card stays in view while you scroll 1500,0,728,800
+PASS desktop-dark Flat shows the sheet 
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 15 FAIL 0
+== check-desktop-dark-words
+PASS desktop-dark loads 200 
+PASS desktop-dark web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS desktop-dark light or dark colors rgb(28, 10, 23)
+PASS desktop-dark no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark typing in the middle of a title aXYbcd
+PASS desktop-dark Enter in the middle of the line keeps the cursor there "one x two"
+PASS desktop-dark Start again: back to the first card 
+PASS desktop-dark ES: every text of the page changes same: 
+PASS desktop-dark no sideways overflow: ES {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark ES words on the front 
+PASS desktop-dark no sideways overflow: ES, all controls open {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark ES stays after a reload 
+PASS desktop-dark back to EN 
+PASS desktop-dark no sideways overflow: very long words {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 16 FAIL 0
+== check-desktop-light-keys
+PASS desktop-light loads 200 
+PASS desktop-light web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS desktop-light light or dark colors rgb(255, 250, 245)
+PASS desktop-light no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light arrow keys turn the card, and back % of the picture that differs: 11.97,0.00,7.66,0.00
+PASS desktop-light Enter on Back 
+PASS desktop-light Space on Front 
+PASS desktop-light Home and End move the fold slider 
+PASS desktop-light Tab reaches every control, each in view with a focus ring 55 of 54 [] missing 
+PASS desktop-light the focus stays on the color after Enter 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 12 FAIL 0
+== check-desktop-light-logo
+PASS desktop-light loads 200 
+PASS desktop-light web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS desktop-light light or dark colors rgb(255, 250, 245)
+PASS desktop-light no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light logo in: logo.svg front changes, back changes
+PASS desktop-light its controls show 
+PASS desktop-light logo out front changes, back changes
+PASS desktop-light logo in: logo.png front changes, back changes
+PASS desktop-light its controls show 
+PASS desktop-light logo out front changes, back changes
+PASS desktop-light logo in: logo.jpg front changes, back changes
+PASS desktop-light its controls show 
+PASS desktop-light logo out front changes, back changes
+PASS desktop-light logo in: logo.webp front changes, back changes
+PASS desktop-light its controls show 
+PASS desktop-light a bad logo file gives a message, the logo stays 
+PASS desktop-light no sideways overflow: bad logo message, own colors {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light logo size front changes, back changes
+PASS desktop-light logo on white front changes, back changes
+PASS desktop-light words with a logo (back) front same, back changes
+PASS desktop-light colors with a logo front changes, back changes
+PASS desktop-light sparkles with a logo front changes, back changes
+PASS desktop-light legend with a logo (back) front same, back changes
+PASS desktop-light size with a logo 
+PASS desktop-light all choices stay after a reload 
+PASS desktop-light 3D view changes: title 
+PASS desktop-light 3D view changes: colors 
+PASS desktop-light 3D view changes: sparkles 
+PASS desktop-light 3D view changes: legend 
+PASS desktop-light 3D view changes: size 
+PASS desktop-light 3D view changes: logo out 
+PASS desktop-light 3D view changes: table 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 34 FAIL 0
+== check-desktop-light-sheet
+PASS desktop-light loads 200 
+PASS desktop-light web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS desktop-light light or dark colors rgb(255, 250, 245)
+PASS desktop-light no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light a title of your own (front) front changes, back same
+PASS desktop-light a line of your own (front) front changes, back same
+PASS desktop-light a legend of your own (front) front changes, back same
+PASS desktop-light pick a legend front changes, back same
+PASS desktop-light no legend front changes, back same
+PASS desktop-light pick a ready text front changes, back same
+PASS desktop-light the language of the front front changes, back same
+PASS desktop-light a title of your own (back) front same, back changes
+PASS desktop-light a legend (back) front same, back changes
+PASS desktop-light the same on both sides front same, back changes
+PASS desktop-light the side tabs go away 
+PASS desktop-light a city front changes, back changes
+PASS desktop-light an area front changes, back changes
+PASS desktop-light colors: night front changes, back changes
+PASS desktop-light colors: sea front changes, back changes
+PASS desktop-light colors: paper front changes, back changes
+PASS desktop-light your own background front changes, back changes
+PASS desktop-light hard to read colors give a warning 
+PASS desktop-light your own text color front changes, back changes
+PASS desktop-light the warning goes 
+PASS desktop-light lettering: modern front changes, back changes
+PASS desktop-light lettering: classic front changes, back changes
+PASS desktop-light sparkles inside the QR front changes, back changes
+PASS desktop-light no sparkles front changes, back changes
+PASS desktop-light sparkles by the title front changes, back changes
+PASS desktop-light no skyline front changes, back changes
+PASS desktop-light size s: sheet and papers 375x1310 a4,letter
+PASS desktop-light size l: sheet and papers 525x1910 a3,tabloid
+PASS desktop-light size m: sheet and papers 425x1410 a4
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 35 FAIL 0
+== check-desktop-light-turn
+PASS desktop-light loads 200 
+PASS desktop-light web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS desktop-light light or dark colors rgb(255, 250, 245)
+PASS desktop-light no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light Side turns the card 
+PASS desktop-light Back turns the card 
+PASS desktop-light Front comes back to the same picture 
+PASS desktop-light mouse drag turns the card, the page does not move 
+PASS desktop-light the card stops when the button is up 
+PASS desktop-light the whole card shows at every fold cut at the bottom at fold 
+PASS desktop-light mouse drag on the slider folds the card 29
+PASS desktop-light the card stays in view while you scroll 1500,0,728,800
+PASS desktop-light Flat shows the sheet 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 15 FAIL 0
+== check-desktop-light-words
+PASS desktop-light loads 200 
+PASS desktop-light web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS desktop-light light or dark colors rgb(255, 250, 245)
+PASS desktop-light no sideways overflow: start {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light typing in the middle of a title aXYbcd
+PASS desktop-light Enter in the middle of the line keeps the cursor there "one x two"
+PASS desktop-light Start again: back to the first card 
+PASS desktop-light ES: every text of the page changes same: 
+PASS desktop-light no sideways overflow: ES {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light ES words on the front 
+PASS desktop-light no sideways overflow: ES, all controls open {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light ES stays after a reload 
+PASS desktop-light back to EN 
+PASS desktop-light no sideways overflow: very long words {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 16 FAIL 0
+== check-iphone-light-keys
+PASS iphone-light loads 200 
+PASS iphone-light web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS iphone-light light or dark colors rgb(255, 250, 245)
+PASS iphone-light no sideways overflow: start {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light arrow keys turn the card, and back % of the picture that differs: 10.53,0.00,6.76,0.00
+PASS iphone-light Enter on Back 
+PASS iphone-light Space on Front 
+PASS iphone-light Home and End move the fold slider 
+PASS iphone-light Tab reaches every control, each in view with a focus ring 56 of 55 [] missing 
+PASS iphone-light the focus stays on the color after Enter 
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 12 FAIL 0
+== check-iphone-light-turn
+PASS iphone-light loads 200 
+PASS iphone-light web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS iphone-light light or dark colors rgb(255, 250, 245)
+PASS iphone-light no sideways overflow: start {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light Side turns the card 
+PASS iphone-light Back turns the card 
+PASS iphone-light Front comes back to the same picture 
+PASS iphone-light finger drag turns the card, the page does not move 
+PASS iphone-light a finger swipe up on the card scrolls the page 87
+PASS iphone-light the whole card shows at every fold cut at the bottom at fold 
+PASS iphone-light tap on the slider folds the card 29
+PASS iphone-light the card scrolls away on a phone 1500,-1320.109375,-1027.953125,664
+PASS iphone-light Flat shows the sheet 
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 15 FAIL 0
+== check-narrow-light-keys
+PASS narrow-light loads 200 
+PASS narrow-light web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS narrow-light light or dark colors rgb(255, 250, 245)
+PASS narrow-light no sideways overflow: start {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light arrow keys turn the card, and back % of the picture that differs: 12.49,0.00,8.03,0.00
+PASS narrow-light Enter on Back 
+PASS narrow-light Space on Front 
+PASS narrow-light Home and End move the fold slider 
+PASS narrow-light Tab reaches every control, each in view with a focus ring 56 of 55 [] missing 
+PASS narrow-light the focus stays on the color after Enter 
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 12 FAIL 0
+== check-narrow-light-turn
+PASS narrow-light loads 200 
+PASS narrow-light web fonts load Federo,Figtree,IBM Plex Mono,Libre Caslon Text
+PASS narrow-light light or dark colors rgb(255, 250, 245)
+PASS narrow-light no sideways overflow: start {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light Side turns the card 
+PASS narrow-light Back turns the card 
+PASS narrow-light Front comes back to the same picture 
+PASS narrow-light finger drag turns the card, the page does not move 
+PASS narrow-light a finger swipe up on the card scrolls the page 85
+PASS narrow-light the whole card shows at every fold cut at the bottom at fold 
+PASS narrow-light tap on the slider folds the card 29
+PASS narrow-light the card scrolls away on a phone 1500,-1260.5625,-978.96875,640
+PASS narrow-light Flat shows the sheet 
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 15 FAIL 0
+== files-android-dark-logo
+PASS android-dark PDF downloads, and the page says so card-rome-letter.pdf 511894 bytes
+PASS android-dark PDF: 1 page of the right paper letter 215.9x279.4
+PASS android-dark QR reads: PDF front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS android-dark QR reads: PDF back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS android-dark PDF: front upright, back upside down 
+PASS android-dark PNG of the front downloads, and the page says so card-rome-front.png 305237 bytes
+PASS android-dark PNG of the front: right size in dots 1181x1575
+PASS android-dark QR reads: PNG front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS android-dark PNG in 3D, front downloads, and the page says so card-rome-3d.png 940860 bytes
+PASS android-dark PNG in 3D: 1600 x 1600 
+PASS android-dark QR reads: 3D picture, front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS android-dark PNG of the back downloads, and the page says so card-rome-back.png 309693 bytes
+PASS android-dark PNG of the back: right size in dots 1181x1575
+PASS android-dark QR reads: PNG back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS android-dark PNG in 3D, back downloads, and the page says so card-rome-3d.png 949835 bytes
+PASS android-dark QR reads: 3D picture, back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS android-dark the 3D view is the same after the downloads 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 19 FAIL 0
+== files-desktop-light-plain
+PASS desktop-light PDF downloads, and the page says so card-rome-a4.pdf 539906 bytes
+PASS desktop-light PDF: 1 page of the right paper a4 210.0x297.0
+PASS desktop-light QR reads: PDF front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS desktop-light QR reads: PDF back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS desktop-light PDF: front upright, back upside down 
+PASS desktop-light PNG of the front downloads, and the page says so card-rome-front.png 326703 bytes
+PASS desktop-light PNG of the front: right size in dots 1339x1701
+PASS desktop-light QR reads: PNG front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS desktop-light PNG in 3D, front downloads, and the page says so card-rome-3d.png 926950 bytes
+PASS desktop-light PNG in 3D: 1600 x 1600 
+PASS desktop-light QR reads: 3D picture, front https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS desktop-light PNG of the back downloads, and the page says so card-rome-back.png 332065 bytes
+PASS desktop-light PNG of the back: right size in dots 1339x1701
+PASS desktop-light QR reads: PNG back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS desktop-light PNG in 3D, back downloads, and the page says so card-rome-3d.png 941232 bytes
+PASS desktop-light QR reads: 3D picture, back https://martinturco.com/arrive/#city=Rome&area=Trastevere
+PASS desktop-light the 3D view is the same after the downloads 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 19 FAIL 0
+== files-iphone-light-logo
+PASS iphone-light PDF downloads, and the page says so card-rome-a4.pdf 507889 bytes
+PASS iphone-light PDF: 1 page of the right paper a4 210.0x297.0
+PASS iphone-light QR reads: PDF front https://martinturco.com/arrive/#city=Rome
+PASS iphone-light QR reads: PDF back https://martinturco.com/arrive/#city=Rome
+PASS iphone-light PDF: front upright, back upside down 
+PASS iphone-light PNG of the front downloads, and the page says so card-rome-front.png 301477 bytes
+PASS iphone-light PNG of the front: right size in dots 1181x1575
+PASS iphone-light QR reads: PNG front https://martinturco.com/arrive/#city=Rome
+PASS iphone-light PNG in 3D, front downloads, and the page says so card-rome-3d.png 937279 bytes
+PASS iphone-light PNG in 3D: 1600 x 1600 
+PASS iphone-light QR reads: 3D picture, front https://martinturco.com/arrive/#city=Rome
+PASS iphone-light PNG of the back downloads, and the page says so card-rome-back.png 308042 bytes
+PASS iphone-light PNG of the back: right size in dots 1181x1575
+PASS iphone-light QR reads: PNG back https://martinturco.com/arrive/#city=Rome
+PASS iphone-light PNG in 3D, back downloads, and the page says so card-rome-3d.png 948718 bytes
+PASS iphone-light QR reads: 3D picture, back https://martinturco.com/arrive/#city=Rome
+PASS iphone-light the 3D view is the same after the downloads 
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 19 FAIL 0
+== files-narrow-dark-plain
+PASS narrow-dark PDF downloads, and the page says so card-rome-a4.pdf 506670 bytes
+PASS narrow-dark PDF: 1 page of the right paper a4 210.0x297.0
+PASS narrow-dark QR reads: PDF front https://martinturco.com/arrive/#city=Rome
+PASS narrow-dark QR reads: PDF back https://martinturco.com/arrive/#city=Rome
+PASS narrow-dark PDF: front upright, back upside down 
+PASS narrow-dark PNG of the front downloads, and the page says so card-rome-front.png 326012 bytes
+PASS narrow-dark PNG of the front: right size in dots 1339x1701
+PASS narrow-dark QR reads: PNG front https://martinturco.com/arrive/#city=Rome
+PASS narrow-dark PNG in 3D, front downloads, and the page says so card-rome-3d.png 904807 bytes
+PASS narrow-dark PNG in 3D: 1600 x 1600 
+PASS narrow-dark QR reads: 3D picture, front https://martinturco.com/arrive/#city=Rome
+PASS narrow-dark PNG of the back downloads, and the page says so card-rome-back.png 334519 bytes
+PASS narrow-dark PNG of the back: right size in dots 1339x1701
+PASS narrow-dark QR reads: PNG back https://martinturco.com/arrive/#city=Rome
+PASS narrow-dark PNG in 3D, back downloads, and the page says so card-rome-3d.png 918258 bytes
+PASS narrow-dark QR reads: 3D picture, back https://martinturco.com/arrive/#city=Rome
+PASS narrow-dark the 3D view is the same after the downloads 
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 19 FAIL 0
+== qr-android-dark-l-a3-usual-plain
+PASS android-dark the 2 size messages agree You’ve used 33% of the room in this QR. |  |  | Your QR prints 49 mm wide.
+CARD l-a3-usual-plain fits You’ve used 33% of the room in this QR. Your QR prints 49 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS android-dark the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS android-dark the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS android-dark the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS android-dark the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS android-dark no QR gives a wrong link 
+PASS android-dark after the scan, every field is on the guest page and in the message 14 fields 
+PASS android-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 10 FAIL 0
+== qr-android-dark-l-tabloid-full-logo
+PASS android-dark the 2 size messages agree You’ve used 66% of the room in this QR. |  |  | Your QR prints 53 mm wide.
+CARD l-tabloid-full-logo fits You’ve used 66% of the room in this QR. Your QR prints 53 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS android-dark the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS android-dark the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS android-dark the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS android-dark the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS android-dark no QR gives a wrong link 
+PASS android-dark the Wi-Fi is not in the QR 
+PASS android-dark the Wi-Fi is not text in the PDF 
+PASS android-dark after the scan, every field is on the guest page and in the message 20 fields 
+PASS android-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 12 FAIL 0
+== qr-android-dark-m-a4-usual-sparks
+PASS android-dark the 2 size messages agree You’ve used 69% of the room in this QR. |  |  | Your QR prints 49 mm wide.
+CARD m-a4-usual-sparks fits You’ve used 69% of the room in this QR. Your QR prints 49 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS android-dark the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS android-dark the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS android-dark the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS android-dark the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS android-dark no QR gives a wrong link 
+PASS android-dark after the scan, every field is on the guest page and in the message 14 fields 
+PASS android-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 10 FAIL 0
+== qr-android-dark-s-a4-usual-logo
+PASS android-dark the 2 size messages agree  | That’s about 61 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). | That’s small, and some phones may not read it. Shorten your text, make the logo smaller, or pick a bigger card. | Your QR prints 39 mm wide.
+CARD s-a4-usual-logo too long That’s about 61 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). Your QR prints 39 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS android-dark the page says that this card is too full 
+PASS android-dark no QR gives a wrong link 
+PASS android-dark the Wi-Fi is not in the QR 
+PASS android-dark the Wi-Fi is not text in the PDF 
+PASS android-dark after the scan, every field is on the guest page and in the message 14 fields 
+PASS android-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 9 FAIL 0
+== qr-android-dark-s-letter-full-qrlogo
+PASS android-dark the 2 size messages agree  | That’s about 260 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). | That’s small, and some phones may not read it. Shorten your text, make the logo smaller, or pick a bigger card. | Your QR prints 50 mm wide.
+CARD s-letter-full-qrlogo too long That’s about 260 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). Your QR prints 50 mm wide. | PDF front: zxing ok jsqr not read | PDF back: zxing ok jsqr not read | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS android-dark the page says that this card is too full 
+PASS android-dark no QR gives a wrong link 
+PASS android-dark the Wi-Fi is not in the QR 
+PASS android-dark the Wi-Fi is not text in the PDF 
+PASS android-dark after the scan, every field is on the guest page and in the message 20 fields 
+PASS android-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS android-dark no console errors or warnings from the page  (driver messages: 4)
+PASS android-dark no failed requests 
+TOTAL android-dark 9 FAIL 0
+== qr-android-light-l-a3-full-logo
+PASS android-light the 2 size messages agree You’ve used 66% of the room in this QR. |  |  | Your QR prints 53 mm wide.
+CARD l-a3-full-logo fits You’ve used 66% of the room in this QR. Your QR prints 53 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS android-light the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS android-light the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS android-light the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS android-light the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS android-light no QR gives a wrong link 
+PASS android-light the Wi-Fi is not in the QR 
+PASS android-light the Wi-Fi is not text in the PDF 
+PASS android-light after the scan, every field is on the guest page and in the message 20 fields 
+PASS android-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 12 FAIL 0
+== qr-android-light-l-tabloid-usual-qrlogo
+PASS android-light the 2 size messages agree You’ve used 45% of the room in this QR. |  |  | Your QR prints 50 mm wide.
+CARD l-tabloid-usual-qrlogo fits You’ve used 45% of the room in this QR. Your QR prints 50 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS android-light the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS android-light the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS android-light the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS android-light the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS android-light no QR gives a wrong link 
+PASS android-light the Wi-Fi is not in the QR 
+PASS android-light the Wi-Fi is not text in the PDF 
+PASS android-light after the scan, every field is on the guest page and in the message 14 fields 
+PASS android-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 12 FAIL 0
+== qr-android-light-m-a4-usual-plain
+PASS android-light the 2 size messages agree You’ve used 50% of the room in this QR. |  |  | Your QR prints 42 mm wide.
+CARD m-a4-usual-plain fits You’ve used 50% of the room in this QR. Your QR prints 42 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS android-light the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS android-light the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS android-light the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS android-light the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS android-light no QR gives a wrong link 
+PASS android-light after the scan, every field is on the guest page and in the message 14 fields 
+PASS android-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 10 FAIL 0
+== qr-android-light-s-a4-full-qrlogo
+PASS android-light the 2 size messages agree  | That’s about 260 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). | That’s small, and some phones may not read it. Shorten your text, make the logo smaller, or pick a bigger card. | Your QR prints 50 mm wide.
+CARD s-a4-full-qrlogo too long That’s about 260 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). Your QR prints 50 mm wide. | PDF front: zxing ok jsqr not read | PDF back: zxing ok jsqr not read | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS android-light the page says that this card is too full 
+PASS android-light no QR gives a wrong link 
+PASS android-light the Wi-Fi is not in the QR 
+PASS android-light the Wi-Fi is not text in the PDF 
+PASS android-light after the scan, every field is on the guest page and in the message 20 fields 
+PASS android-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 9 FAIL 0
+== qr-android-light-s-letter-usual-sparks
+PASS android-light the 2 size messages agree You’ve used 99% of the room in this QR. |  |  | Your QR prints 49 mm wide.
+CARD s-letter-usual-sparks fits You’ve used 99% of the room in this QR. Your QR prints 49 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS android-light the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS android-light the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS android-light the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS android-light the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS android-light no QR gives a wrong link 
+PASS android-light after the scan, every field is on the guest page and in the message 14 fields 
+PASS android-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS android-light no console errors or warnings from the page  (driver messages: 4)
+PASS android-light no failed requests 
+TOTAL android-light 10 FAIL 0
+== qr-desktop-dark-l-a3-usual-qrlogo
+PASS desktop-dark the 2 size messages agree You’ve used 45% of the room in this QR. |  |  | Your QR prints 50 mm wide.
+CARD l-a3-usual-qrlogo fits You’ve used 45% of the room in this QR. Your QR prints 50 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS desktop-dark the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS desktop-dark the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS desktop-dark the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS desktop-dark the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS desktop-dark no QR gives a wrong link 
+PASS desktop-dark the Wi-Fi is not in the QR 
+PASS desktop-dark the Wi-Fi is not text in the PDF 
+PASS desktop-dark after the scan, every field is on the guest page and in the message 14 fields 
+PASS desktop-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 12 FAIL 0
+== qr-desktop-dark-l-tabloid-full-sparks
+PASS desktop-dark the 2 size messages agree You’ve used 75% of the room in this QR. |  |  | Your QR prints 62 mm wide.
+CARD l-tabloid-full-sparks fits You’ve used 75% of the room in this QR. Your QR prints 62 mm wide. | PDF front: zxing ok jsqr not read | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS desktop-dark the QR gives the exact link: PDF front PDF front: zxing ok jsqr not read
+PASS desktop-dark the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS desktop-dark the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS desktop-dark the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS desktop-dark no QR gives a wrong link 
+PASS desktop-dark after the scan, every field is on the guest page and in the message 20 fields 
+PASS desktop-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 10 FAIL 0
+== qr-desktop-dark-m-a4-full-logo
+PASS desktop-dark the 2 size messages agree  | That’s about 323 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). | That’s small, and some phones may not read it. Shorten your text, make the logo smaller, or pick a bigger card. | Your QR prints 40 mm wide.
+CARD m-a4-full-logo too long That’s about 323 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). Your QR prints 40 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS desktop-dark the page says that this card is too full 
+PASS desktop-dark no QR gives a wrong link 
+PASS desktop-dark the Wi-Fi is not in the QR 
+PASS desktop-dark the Wi-Fi is not text in the PDF 
+PASS desktop-dark after the scan, every field is on the guest page and in the message 20 fields 
+PASS desktop-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 9 FAIL 0
+== qr-desktop-dark-s-a4-usual-sparks
+PASS desktop-dark the 2 size messages agree You’ve used 99% of the room in this QR. |  |  | Your QR prints 49 mm wide.
+CARD s-a4-usual-sparks fits You’ve used 99% of the room in this QR. Your QR prints 49 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS desktop-dark the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS desktop-dark the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS desktop-dark the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS desktop-dark the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS desktop-dark no QR gives a wrong link 
+PASS desktop-dark after the scan, every field is on the guest page and in the message 14 fields 
+PASS desktop-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 10 FAIL 0
+== qr-desktop-dark-s-letter-usual-plain
+PASS desktop-dark the 2 size messages agree You’ve used 70% of the room in this QR. |  |  | Your QR prints 42 mm wide.
+CARD s-letter-usual-plain fits You’ve used 70% of the room in this QR. Your QR prints 42 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS desktop-dark the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS desktop-dark the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS desktop-dark the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS desktop-dark the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS desktop-dark no QR gives a wrong link 
+PASS desktop-dark after the scan, every field is on the guest page and in the message 14 fields 
+PASS desktop-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS desktop-dark no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-dark no failed requests 
+TOTAL desktop-dark 10 FAIL 0
+== qr-desktop-light-l-a3-full-sparks
+PASS desktop-light the 2 size messages agree You’ve used 75% of the room in this QR. |  |  | Your QR prints 62 mm wide.
+CARD l-a3-full-sparks fits You’ve used 75% of the room in this QR. Your QR prints 62 mm wide. | PDF front: zxing ok jsqr not read | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS desktop-light the QR gives the exact link: PDF front PDF front: zxing ok jsqr not read
+PASS desktop-light the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS desktop-light the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS desktop-light the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS desktop-light no QR gives a wrong link 
+PASS desktop-light after the scan, every field is on the guest page and in the message 20 fields 
+PASS desktop-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 10 FAIL 0
+== qr-desktop-light-l-tabloid-full-plain
+PASS desktop-light the 2 size messages agree You’ve used 55% of the room in this QR. |  |  | Your QR prints 53 mm wide.
+CARD l-tabloid-full-plain fits You’ve used 55% of the room in this QR. Your QR prints 53 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS desktop-light the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS desktop-light the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS desktop-light the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS desktop-light the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS desktop-light no QR gives a wrong link 
+PASS desktop-light after the scan, every field is on the guest page and in the message 20 fields 
+PASS desktop-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 10 FAIL 0
+== qr-desktop-light-m-a4-usual-qrlogo
+PASS desktop-light the 2 size messages agree You’ve used 81% of the room in this QR. |  |  | Your QR prints 49 mm wide.
+CARD m-a4-usual-qrlogo fits You’ve used 81% of the room in this QR. Your QR prints 49 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS desktop-light the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS desktop-light the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS desktop-light the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS desktop-light the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS desktop-light no QR gives a wrong link 
+PASS desktop-light the Wi-Fi is not in the QR 
+PASS desktop-light the Wi-Fi is not text in the PDF 
+PASS desktop-light after the scan, every field is on the guest page and in the message 14 fields 
+PASS desktop-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 12 FAIL 0
+== qr-desktop-light-s-a4-usual-plain
+PASS desktop-light the 2 size messages agree You’ve used 70% of the room in this QR. |  |  | Your QR prints 42 mm wide.
+CARD s-a4-usual-plain fits You’ve used 70% of the room in this QR. Your QR prints 42 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS desktop-light the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS desktop-light the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS desktop-light the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS desktop-light the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS desktop-light no QR gives a wrong link 
+PASS desktop-light after the scan, every field is on the guest page and in the message 14 fields 
+PASS desktop-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 10 FAIL 0
+== qr-desktop-light-s-letter-full-logo
+PASS desktop-light the 2 size messages agree  | That’s about 323 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). | That’s small, and some phones may not read it. Shorten your text, make the logo smaller, or pick a bigger card. | Your QR prints 40 mm wide.
+CARD s-letter-full-logo too long That’s about 323 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). Your QR prints 40 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr not read | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS desktop-light the page says that this card is too full 
+PASS desktop-light no QR gives a wrong link 
+PASS desktop-light the Wi-Fi is not in the QR 
+PASS desktop-light the Wi-Fi is not text in the PDF 
+PASS desktop-light after the scan, every field is on the guest page and in the message 20 fields 
+PASS desktop-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS desktop-light no console errors or warnings from the page  (driver messages: 4)
+PASS desktop-light no failed requests 
+TOTAL desktop-light 9 FAIL 0
+== qr-iphone-dark-l-a3-full-qrlogo
+PASS iphone-dark the 2 size messages agree You’ve used 75% of the room in this QR. |  |  | Your QR prints 62 mm wide.
+CARD l-a3-full-qrlogo fits You’ve used 75% of the room in this QR. Your QR prints 62 mm wide. | PDF front: zxing ok jsqr not read | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS iphone-dark the QR gives the exact link: PDF front PDF front: zxing ok jsqr not read
+PASS iphone-dark the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS iphone-dark the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS iphone-dark the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS iphone-dark no QR gives a wrong link 
+PASS iphone-dark the Wi-Fi is not in the QR 
+PASS iphone-dark the Wi-Fi is not text in the PDF 
+PASS iphone-dark after the scan, every field is on the guest page and in the message 20 fields 
+PASS iphone-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 12 FAIL 0
+== qr-iphone-dark-l-tabloid-usual-sparks
+PASS iphone-dark the 2 size messages agree You’ve used 45% of the room in this QR. |  |  | Your QR prints 50 mm wide.
+CARD l-tabloid-usual-sparks fits You’ve used 45% of the room in this QR. Your QR prints 50 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS iphone-dark the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS iphone-dark the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS iphone-dark the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS iphone-dark the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS iphone-dark no QR gives a wrong link 
+PASS iphone-dark after the scan, every field is on the guest page and in the message 14 fields 
+PASS iphone-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 10 FAIL 0
+== qr-iphone-dark-m-a4-usual-logo
+PASS iphone-dark the 2 size messages agree  | That’s about 61 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). | That’s small, and some phones may not read it. Shorten your text, make the logo smaller, or pick a bigger card. | Your QR prints 39 mm wide.
+CARD m-a4-usual-logo too long That’s about 61 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). Your QR prints 39 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS iphone-dark the page says that this card is too full 
+PASS iphone-dark no QR gives a wrong link 
+PASS iphone-dark the Wi-Fi is not in the QR 
+PASS iphone-dark the Wi-Fi is not text in the PDF 
+PASS iphone-dark after the scan, every field is on the guest page and in the message 14 fields 
+PASS iphone-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 9 FAIL 0
+== qr-iphone-dark-s-a4-full-sparks
+PASS iphone-dark the 2 size messages agree  | That’s about 260 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). | That’s small, and some phones may not read it. Shorten your text, make the logo smaller, or pick a bigger card. | Your QR prints 50 mm wide.
+CARD s-a4-full-sparks too long That’s about 260 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). Your QR prints 50 mm wide. | PDF front: zxing ok jsqr not read | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS iphone-dark the page says that this card is too full 
+PASS iphone-dark no QR gives a wrong link 
+PASS iphone-dark after the scan, every field is on the guest page and in the message 20 fields 
+PASS iphone-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 7 FAIL 0
+== qr-iphone-dark-s-letter-full-plain
+PASS iphone-dark the 2 size messages agree  | That’s about 94 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). | That’s small, and some phones may not read it. Shorten your text, make the logo smaller, or pick a bigger card. | Your QR prints 50 mm wide.
+CARD s-letter-full-plain too long That’s about 94 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). Your QR prints 50 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS iphone-dark the page says that this card is too full 
+PASS iphone-dark no QR gives a wrong link 
+PASS iphone-dark after the scan, every field is on the guest page and in the message 20 fields 
+PASS iphone-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS iphone-dark no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-dark no failed requests 
+TOTAL iphone-dark 7 FAIL 0
+== qr-iphone-light-l-a3-usual-sparks
+PASS iphone-light the 2 size messages agree You’ve used 45% of the room in this QR. |  |  | Your QR prints 50 mm wide.
+CARD l-a3-usual-sparks fits You’ve used 45% of the room in this QR. Your QR prints 50 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS iphone-light the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS iphone-light the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS iphone-light the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS iphone-light the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS iphone-light no QR gives a wrong link 
+PASS iphone-light after the scan, every field is on the guest page and in the message 14 fields 
+PASS iphone-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 10 FAIL 0
+== qr-iphone-light-l-tabloid-usual-plain
+PASS iphone-light the 2 size messages agree You’ve used 33% of the room in this QR. |  |  | Your QR prints 49 mm wide.
+CARD l-tabloid-usual-plain fits You’ve used 33% of the room in this QR. Your QR prints 49 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS iphone-light the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS iphone-light the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS iphone-light the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS iphone-light the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS iphone-light no QR gives a wrong link 
+PASS iphone-light after the scan, every field is on the guest page and in the message 14 fields 
+PASS iphone-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 10 FAIL 0
+== qr-iphone-light-m-a4-full-qrlogo
+PASS iphone-light the 2 size messages agree  | That’s about 172 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). | That’s small, and some phones may not read it. Shorten your text, make the logo smaller, or pick a bigger card. | Your QR prints 53 mm wide.
+CARD m-a4-full-qrlogo too long That’s about 172 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). Your QR prints 53 mm wide. | PDF front: zxing ok jsqr not read | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS iphone-light the page says that this card is too full 
+PASS iphone-light no QR gives a wrong link 
+PASS iphone-light the Wi-Fi is not in the QR 
+PASS iphone-light the Wi-Fi is not text in the PDF 
+PASS iphone-light after the scan, every field is on the guest page and in the message 20 fields 
+PASS iphone-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 9 FAIL 0
+== qr-iphone-light-s-a4-full-plain
+PASS iphone-light the 2 size messages agree  | That’s about 94 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). | That’s small, and some phones may not read it. Shorten your text, make the logo smaller, or pick a bigger card. | Your QR prints 50 mm wide.
+CARD s-a4-full-plain too long That’s about 94 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). Your QR prints 50 mm wide. | PDF front: zxing ok jsqr not read | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS iphone-light the page says that this card is too full 
+PASS iphone-light no QR gives a wrong link 
+PASS iphone-light after the scan, every field is on the guest page and in the message 20 fields 
+PASS iphone-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 7 FAIL 0
+== qr-iphone-light-s-letter-usual-logo
+PASS iphone-light the 2 size messages agree  | That’s about 61 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). | That’s small, and some phones may not read it. Shorten your text, make the logo smaller, or pick a bigger card. | Your QR prints 39 mm wide.
+CARD s-letter-usual-logo too long That’s about 61 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). Your QR prints 39 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS iphone-light the page says that this card is too full 
+PASS iphone-light no QR gives a wrong link 
+PASS iphone-light the Wi-Fi is not in the QR 
+PASS iphone-light the Wi-Fi is not text in the PDF 
+PASS iphone-light after the scan, every field is on the guest page and in the message 14 fields 
+PASS iphone-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS iphone-light no console errors or warnings from the page  (driver messages: 4)
+PASS iphone-light no failed requests 
+TOTAL iphone-light 9 FAIL 0
+== qr-narrow-dark-l-a3-full-plain
+PASS narrow-dark the 2 size messages agree You’ve used 55% of the room in this QR. |  |  | Your QR prints 53 mm wide.
+CARD l-a3-full-plain fits You’ve used 55% of the room in this QR. Your QR prints 53 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS narrow-dark the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS narrow-dark the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS narrow-dark the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS narrow-dark the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS narrow-dark no QR gives a wrong link 
+PASS narrow-dark after the scan, every field is on the guest page and in the message 20 fields 
+PASS narrow-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 10 FAIL 0
+== qr-narrow-dark-l-tabloid-usual-logo
+PASS narrow-dark the 2 size messages agree You’ve used 39% of the room in this QR. |  |  | Your QR prints 49 mm wide.
+CARD l-tabloid-usual-logo fits You’ve used 39% of the room in this QR. Your QR prints 49 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS narrow-dark the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS narrow-dark the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS narrow-dark the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS narrow-dark the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS narrow-dark no QR gives a wrong link 
+PASS narrow-dark the Wi-Fi is not in the QR 
+PASS narrow-dark the Wi-Fi is not text in the PDF 
+PASS narrow-dark after the scan, every field is on the guest page and in the message 14 fields 
+PASS narrow-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 12 FAIL 0
+== qr-narrow-dark-m-a4-full-sparks
+PASS narrow-dark the 2 size messages agree  | That’s about 89 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). | That’s small, and some phones may not read it. Shorten your text, make the logo smaller, or pick a bigger card. | Your QR prints 57 mm wide.
+CARD m-a4-full-sparks too long That’s about 89 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). Your QR prints 57 mm wide. | PDF front: zxing ok jsqr not read | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS narrow-dark the page says that this card is too full 
+PASS narrow-dark no QR gives a wrong link 
+PASS narrow-dark after the scan, every field is on the guest page and in the message 20 fields 
+PASS narrow-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 7 FAIL 0
+== qr-narrow-dark-s-a4-full-logo
+PASS narrow-dark the 2 size messages agree  | That’s about 323 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). | That’s small, and some phones may not read it. Shorten your text, make the logo smaller, or pick a bigger card. | Your QR prints 40 mm wide.
+CARD s-a4-full-logo too long That’s about 323 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). Your QR prints 40 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr not read | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS narrow-dark the page says that this card is too full 
+PASS narrow-dark no QR gives a wrong link 
+PASS narrow-dark the Wi-Fi is not in the QR 
+PASS narrow-dark the Wi-Fi is not text in the PDF 
+PASS narrow-dark after the scan, every field is on the guest page and in the message 20 fields 
+PASS narrow-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 9 FAIL 0
+== qr-narrow-dark-s-letter-usual-qrlogo
+PASS narrow-dark the 2 size messages agree You’ve used 99% of the room in this QR. |  |  | Your QR prints 49 mm wide.
+CARD s-letter-usual-qrlogo fits You’ve used 99% of the room in this QR. Your QR prints 49 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS narrow-dark the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS narrow-dark the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS narrow-dark the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS narrow-dark the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS narrow-dark no QR gives a wrong link 
+PASS narrow-dark the Wi-Fi is not in the QR 
+PASS narrow-dark the Wi-Fi is not text in the PDF 
+PASS narrow-dark after the scan, every field is on the guest page and in the message 14 fields 
+PASS narrow-dark after the scan: welcome, no Wi-Fi, no hotel links 
+PASS narrow-dark no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-dark no failed requests 
+TOTAL narrow-dark 12 FAIL 0
+== qr-narrow-light-l-a3-usual-logo
+PASS narrow-light the 2 size messages agree You’ve used 39% of the room in this QR. |  |  | Your QR prints 49 mm wide.
+CARD l-a3-usual-logo fits You’ve used 39% of the room in this QR. Your QR prints 49 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS narrow-light the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS narrow-light the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS narrow-light the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS narrow-light the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS narrow-light no QR gives a wrong link 
+PASS narrow-light the Wi-Fi is not in the QR 
+PASS narrow-light the Wi-Fi is not text in the PDF 
+PASS narrow-light after the scan, every field is on the guest page and in the message 14 fields 
+PASS narrow-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 12 FAIL 0
+== qr-narrow-light-l-tabloid-full-qrlogo
+PASS narrow-light the 2 size messages agree You’ve used 75% of the room in this QR. |  |  | Your QR prints 62 mm wide.
+CARD l-tabloid-full-qrlogo fits You’ve used 75% of the room in this QR. Your QR prints 62 mm wide. | PDF front: zxing ok jsqr not read | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS narrow-light the QR gives the exact link: PDF front PDF front: zxing ok jsqr not read
+PASS narrow-light the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS narrow-light the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS narrow-light the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS narrow-light no QR gives a wrong link 
+PASS narrow-light the Wi-Fi is not in the QR 
+PASS narrow-light the Wi-Fi is not text in the PDF 
+PASS narrow-light after the scan, every field is on the guest page and in the message 20 fields 
+PASS narrow-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 12 FAIL 0
+== qr-narrow-light-m-a4-full-plain
+PASS narrow-light the 2 size messages agree You’ve used 84% of the room in this QR. |  |  | Your QR prints 53 mm wide.
+CARD m-a4-full-plain fits You’ve used 84% of the room in this QR. Your QR prints 53 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS narrow-light the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS narrow-light the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS narrow-light the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS narrow-light the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS narrow-light no QR gives a wrong link 
+PASS narrow-light after the scan, every field is on the guest page and in the message 20 fields 
+PASS narrow-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 10 FAIL 0
+== qr-narrow-light-s-a4-usual-qrlogo
+PASS narrow-light the 2 size messages agree You’ve used 99% of the room in this QR. |  |  | Your QR prints 49 mm wide.
+CARD s-a4-usual-qrlogo fits You’ve used 99% of the room in this QR. Your QR prints 49 mm wide. | PDF front: zxing ok jsqr ok | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS narrow-light the QR gives the exact link: PDF front PDF front: zxing ok jsqr ok
+PASS narrow-light the QR gives the exact link: PDF back PDF back: zxing ok jsqr ok
+PASS narrow-light the QR gives the exact link: PNG front PNG front: zxing ok jsqr ok
+PASS narrow-light the QR gives the exact link: PNG back PNG back: zxing ok jsqr ok
+PASS narrow-light no QR gives a wrong link 
+PASS narrow-light the Wi-Fi is not in the QR 
+PASS narrow-light the Wi-Fi is not text in the PDF 
+PASS narrow-light after the scan, every field is on the guest page and in the message 14 fields 
+PASS narrow-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 12 FAIL 0
+== qr-narrow-light-s-letter-full-sparks
+PASS narrow-light the 2 size messages agree  | That’s about 260 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). | That’s small, and some phones may not read it. Shorten your text, make the logo smaller, or pick a bigger card. | Your QR prints 50 mm wide.
+CARD s-letter-full-sparks too long That’s about 260 letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper). Your QR prints 50 mm wide. | PDF front: zxing ok jsqr not read | PDF back: zxing ok jsqr ok | PNG front: zxing ok jsqr ok | PNG back: zxing ok jsqr ok
+PASS narrow-light the page says that this card is too full 
+PASS narrow-light no QR gives a wrong link 
+PASS narrow-light after the scan, every field is on the guest page and in the message 20 fields 
+PASS narrow-light after the scan: welcome, no Wi-Fi, no hotel links 
+PASS narrow-light no console errors or warnings from the page  (driver messages: 4)
+PASS narrow-light no failed requests 
+TOTAL narrow-light 7 FAIL 0
