@@ -1,5 +1,0 @@
-// A made-up hotel. "usual": the main fields, no links for the tips. "full": every field and every link.
-const usual={hotel:'Casa Luma',web:'https://casaluma.com/',map:'https://maps.app.goo.gl/Xy12AbCd34EfGh56',food:'7:00–10:30, garden room',out:'11 AM, ask us for later',desk:'Dial 0, day and night',r1:'The sunset from the hill',r2:'The Sunday market',r3:'The bakery on the corner',more:'Airport transfer, bikes, picnic',site:'https://yourcity.com/events',about:'What’s on in the city'};
-const full={...usual,desk:'Dial 0, or reception@casaluma.com',l1:'https://yourcity.com/parks/hill?view=west&time=evening',l2:'https://sundaymarket.example.org/stalls',l3:'https://www.cornerbakery.example.com/menu',hi:'¡Hola! Make yourself at home',quiet:'11 PM to 7 AM',rules:'No smoking inside, shoes off, please close the garden gate'};
-const place={city:'Lisbon',area:'Alfama'},wifi={net:'CasaLuma_Guest-5G',key:'S3cret&Pass#99'};
-module.exports={usual,full,place,wifi,TEXT:['hotel','food','out','desk','r1','r2','r3','more','about','hi','quiet','rules'],LINKS:['web','map','l1','l2','l3','site']};
