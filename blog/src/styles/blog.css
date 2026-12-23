@@ -35,7 +35,7 @@ body .aurora-field { opacity: .5; }
 
 .site-shell { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
 .wrap { width: min(100% - 3.5rem, 62rem); margin-inline: auto; }
-main { flex: 1; padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+main { flex: 1; padding-block: clamp(3.5rem, 8vw, 6.5rem); overflow-wrap: break-word; }
 .skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 10; padding: .7rem 1rem; background: var(--orange); color: #08090c; font-weight: 700; transform: translateY(-160%); }
 .skip-link:focus { transform: translateY(0); }
 
