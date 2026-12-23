@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make your table card</title>
+<meta name="description" content="Design a folded table card with your QR, turn it around in 3D and save it ready to print.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Libre+Caslon+Text&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf5,#1c0a17);--ink:light-dark(#3d0d1f,#fbe6d8);--soft:light-dark(#7b4a57,#cfa5a3);
+--line:light-dark(#e7c9bd,#53263a);--card:light-dark(#ffffff,#2a1021);
+--wine:light-dark(#6a1a33,#f7b39b);--onwine:light-dark(#ffffff,#2a0d1c);--tram:#ffc62e;--ontram:#3d0d1f;--warn:light-dark(#a3123a,#ffb0a0);--stage:44svh}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Federo,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,9vw,46px)}h2{font-size:25px}
+p{margin:0}
+.intro{padding:14px 20px 20px}.intro p{margin-top:8px;max-width:44ch}
+.lang{display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px}
+button,.file,select{font:600 16px/1.25 Figtree,system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.lang button{min-width:48px;padding:0 10px;border-color:transparent;background:transparent}
+.lang button[aria-pressed=true]{border-color:currentColor}
+:focus-visible,.file:focus-within{outline:3px solid var(--tram);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--onwine)}
+.lang [aria-pressed=true]{background:transparent;color:var(--ink)}
+
+.stage{background:var(--bg);border-bottom:1.5px solid var(--line)}
+.view{position:relative;height:var(--stage);min-height:220px;overflow:hidden;background:#d9cfc6}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gl{touch-action:pan-y;cursor:grab}#gl:active{cursor:grabbing}
+#gl:focus-visible{outline-offset:-4px;box-shadow:none}
+#sheet{object-fit:contain;padding:10px}
+.turn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 20px}
+.turn button{padding:6px 4px}
+
+/* On a phone the big card scrolls away, so you have the screen for the form. A small copy stays in the corner and takes you back. */
+#peek{position:fixed;z-index:2;right:14px;bottom:14px;width:58px;height:74px;min-height:0;padding:0;border-radius:8px;border:2px solid var(--card);box-shadow:0 2px 10px rgba(60,10,30,.4);overflow:hidden;background:var(--card)}
+#peek canvas{display:block;width:100%;height:100%;object-fit:cover}
+#logomore:not([hidden]){display:grid;gap:14px}
+.home{margin-inline-end:auto;display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600}
+.controls{padding:26px 20px 96px;display:grid;gap:40px}
+section{display:grid;gap:14px}
+.note{color:var(--soft);font-size:15px}
+.warn:empty{margin-top:-14px}
+.warn{color:var(--warn);font-weight:600;font-size:15px}
+label.f{display:block;font-weight:600}label.f span{font-weight:400;color:var(--soft)}
+input[type=text],input[type=url],textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--soft);background:var(--card);color:var(--ink);font:500 17px/1.35 Figtree,system-ui,sans-serif;resize:vertical}
+::placeholder{color:var(--soft);opacity:1}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--wine)}
+input[type=color]{display:block;width:100%;height:50px;margin-top:6px;padding:4px;border-radius:12px;border:1.5px solid var(--soft);background:var(--card);cursor:pointer}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row>button{font-weight:500;overflow-wrap:anywhere}
+.tabs button{min-height:50px}
+.recs{display:grid;gap:10px}.recs legend{margin-bottom:0}.recs .f{position:relative}.recs .n{position:absolute;z-index:1;inset:12px auto auto 14px;width:24px;height:24px;border-radius:50%;background:var(--wine);color:var(--onwine);font-size:14px;line-height:24px;text-align:center}.recs .f:not(.sub) input{margin:0;padding-inline-start:48px}.recs .sub{padding-inline-start:48px}.recs .sub+.warn{padding-inline-start:48px}
+.f.sub span{font-size:14px}.f.sub input{min-height:44px;padding-block:8px;font-size:16px}
+.extra summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}.extra[open]{display:grid;gap:14px}.extra .f~.f{margin-top:14px}.extra .warn{margin-top:8px}.extra .warn:empty{margin:0}
+.meter p{font-weight:600}.meter i{display:block;height:10px;margin-top:8px;border-radius:5px;background:var(--line);overflow:hidden}.meter b{display:block;height:100%;background:var(--wine)}.meter.over b{background:var(--warn)}
+.link{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;text-decoration:none}
+label.check{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:500;cursor:pointer}
+label.check input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--wine)}
+.file{display:inline-flex;align-items:center;position:relative}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.swatches button{padding:6px 2px 8px;font-size:14px;font-weight:500;display:grid;gap:6px;justify-items:center}
+.swatches i{width:36px;height:44px;border-radius:6px;border:1.5px solid var(--line)}
+.sizes button{display:grid;text-align:start;gap:2px;width:100%;padding:12px 16px}.sizes{display:grid;gap:10px}
+.sizes small{font-size:14px;font-weight:400}
+.save button{width:100%;min-height:58px;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 18px}
+.save small{font-size:14px;font-weight:500;text-align:end}
+#pdf{background:var(--tram);border-color:var(--tram);color:var(--ontram)}
+#said{min-height:1.5em;font-weight:600}
+ol{margin:0;padding-inline-start:1.3em;display:grid;gap:4px}
+
+@media(min-width:900px){
+html{scroll-padding-top:24px}
+#peek{display:none}
+main{display:grid;grid-template-columns:minmax(0,1fr) 460px;grid-template-rows:auto 1fr}
+.stage{position:sticky;top:0;grid-column:1;grid-row:1/3;height:100vh;display:flex;flex-direction:column;border-bottom:0;border-inline-end:1.5px solid var(--line)}
+.view{flex:1;height:auto}
+.turn{padding:14px 24px;grid-template-columns:repeat(4,120px);justify-content:center}
+.intro{grid-column:2;grid-row:1;padding:18px 32px 6px}.controls{grid-column:2;grid-row:2;padding:26px 32px 64px}
+h1{font-size:44px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="intro">
+<div class="lang" role="group" aria-label="Language / Idioma"><a class="home" href="/arrive/" data-t="home"></a><button id="en" lang="en" aria-label="English">EN</button><button id="es" lang="es" aria-label="Español">ES</button></div>
+<h1 data-t="h1"></h1><p data-t="sub"></p>
+</div>
+<div class="stage">
+<div class="view"><canvas id="gl" tabindex="0" role="img" data-a="turnme"></canvas><canvas id="sheet" role="img" data-a="sheetalt" hidden></canvas></div>
+<div class="turn"><button id="v-front" data-t="front"></button><button id="v-side" data-t="aside"></button><button id="v-back" data-t="back"></button><button id="v-sheet" data-t="flat"></button></div>
+</div>
+<div class="controls">
+<p class="warn" id="nogl" data-t="nogl" hidden></p>
+
+<section id="see"><h2 data-t="see"></h2>
+<label class="f" for="fold"><b data-t="foldit"></b><input id="fold" type="range" min="0" max="100" value="100"></label>
+<fieldset><legend data-t="table"></legend><div class="row" id="tables"></div></fieldset>
+</section>
+
+<section><h2 data-t="where"></h2>
+<label class="f" for="h-hotel"><b data-t="h_hotel"></b><input type="text" id="h-hotel" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="e-hotel"></label><p class="warn" id="e-hotel" role="status"></p><p class="note" id="namehint" data-t="namehint"></p>
+<label class="f" for="city"><b data-t="city"></b><input type="text" id="city" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="e-city"></label><p class="warn" id="e-city" role="status"></p>
+<label class="f" for="area"><b data-t="area"></b> <span data-t="optional"></span><input type="text" id="area" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="e-area"></label><p class="warn" id="e-area" role="status"></p>
+<p class="note" id="nocity" data-t="nocity"></p>
+</section>
+
+<section><h2 data-t="logo"></h2>
+<p class="note" data-t="logonote"></p>
+<div class="row"><span class="file"><span id="pick"></span><input type="file" id="logofile" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-a="addlogo"></span><button id="nologo" data-t="nologo" hidden></button></div>
+<div id="logomore" class="details" hidden><fieldset><legend data-t="logoat"></legend><div class="row" id="logoats"></div></fieldset>
+<div id="logotop"><label class="f" for="logosize"><b data-t="logosize"></b><input id="logosize" type="range" min="6" max="20" value="11"></label>
+<label class="check"><input type="checkbox" id="plate"><span data-t="plate"></span></label></div></div>
+<p class="warn" id="logopale" role="status"></p>
+<p class="warn" id="logobad" role="status"></p>
+</section>
+
+<section id="details" hidden><h2 data-t="know"></h2>
+<p class="note" data-t="knownote"></p>
+<label class="f" for="h-web"><b data-t="h_web"></b><input type="url" id="h-web" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="e-web"></label><p class="warn" id="e-web" role="status"></p>
+<label class="f" for="h-map"><b data-t="h_map"></b><input type="url" id="h-map" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="e-map"></label><p class="warn" id="e-map" role="status"></p>
+<label class="f" for="h-food"><b data-t="h_food"></b><input type="text" id="h-food" maxlength="40" autocomplete="off" aria-describedby="e-food"></label><p class="warn" id="e-food" role="status"></p>
+<label class="f" for="h-out"><b data-t="h_out"></b><input type="text" id="h-out" maxlength="50" autocomplete="off" aria-describedby="e-out"></label><p class="warn" id="e-out" role="status"></p>
+<label class="f" for="h-desk"><b data-t="h_desk"></b><input type="text" id="h-desk" maxlength="50" autocomplete="off" aria-describedby="e-desk"></label><p class="warn" id="e-desk" role="status"></p>
+<fieldset class="recs"><legend data-t="recs"></legend>
+<label class="f" for="h-r1"><b class="n">1</b><input type="text" id="h-r1" maxlength="60" autocomplete="off" aria-describedby="e-r1"></label><p class="warn" id="e-r1" role="status"></p>
+<label class="f sub" for="h-l1"><span data-t="linkto"></span><input type="url" id="h-l1" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="e-l1"></label><p class="warn" id="e-l1" role="status"></p>
+<label class="f" for="h-r2"><b class="n">2</b><input type="text" id="h-r2" maxlength="60" autocomplete="off" aria-describedby="e-r2"></label><p class="warn" id="e-r2" role="status"></p>
+<label class="f sub" for="h-l2"><span data-t="linkto"></span><input type="url" id="h-l2" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="e-l2"></label><p class="warn" id="e-l2" role="status"></p>
+<label class="f" for="h-r3"><b class="n">3</b><input type="text" id="h-r3" maxlength="60" autocomplete="off" aria-describedby="e-r3"></label><p class="warn" id="e-r3" role="status"></p>
+<label class="f sub" for="h-l3"><span data-t="linkto"></span><input type="url" id="h-l3" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="e-l3"></label><p class="warn" id="e-l3" role="status"></p>
+</fieldset>
+<label class="f" for="h-more"><b data-t="h_more"></b><input type="text" id="h-more" maxlength="80" autocomplete="off" aria-describedby="e-more"></label><p class="warn" id="e-more" role="status"></p>
+<label class="f" for="h-site"><b data-t="h_site"></b><input type="url" id="h-site" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="e-site"></label><p class="warn" id="e-site" role="status"></p>
+<label class="f" for="h-about"><b data-t="h_about"></b><input type="text" id="h-about" maxlength="40" autocomplete="off" aria-describedby="e-about"></label><p class="warn" id="e-about" role="status"></p>
+<details class="extra"><summary data-t="extra"></summary>
+<label class="f" for="h-hi"><b data-t="h_hi"></b><input type="text" id="h-hi" maxlength="80" autocomplete="off" aria-describedby="e-hi"></label><p class="warn" id="e-hi" role="status"></p>
+<label class="f" for="h-quiet"><b data-t="h_quiet"></b><input type="text" id="h-quiet" maxlength="30" autocomplete="off" aria-describedby="e-quiet"></label><p class="warn" id="e-quiet" role="status"></p>
+<label class="f" for="h-rules"><b data-t="h_rules"></b><textarea id="h-rules" rows="2" maxlength="80" aria-describedby="e-rules"></textarea></label><p class="warn" id="e-rules" role="status"></p>
+</details>
+<div class="meter"><p id="room" role="status"></p><i><b id="bar"></b></i></div><p class="warn" id="full" role="status"></p>
+<p class="note" data-t="reprint"></p>
+<div class="row"><a id="try" class="link" target="_blank" rel="noopener" data-t="try"></a></div>
+</section>
+
+<section><h2 data-t="wifi"></h2>
+<p class="note" data-t="wifinote"></p>
+<div class="two"><label class="f" for="w-net"><b data-t="wnet"></b><input type="text" id="w-net" maxlength="32" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+<label class="f" for="w-key"><b data-t="wkey"></b><input type="text" id="w-key" maxlength="63" autocomplete="off" autocapitalize="none" spellcheck="false"></label></div>
+</section>
+
+<section><h2 data-t="say"></h2>
+<label class="check"><input type="checkbox" id="same"><span data-t="same"></span></label>
+<div class="two tabs" id="tabs"><button id="t-0" data-t="tfront"></button><button id="t-1" data-t="tback"></button></div>
+<fieldset><legend data-t="ready"></legend>
+<div class="row" id="slang" style="margin-bottom:10px"><button id="s-en" lang="en">English</button><button id="s-es" lang="es">Español</button></div>
+<div class="row" id="presets"></div></fieldset>
+<p class="note" data-t="edit"></p>
+<label class="f" for="title"><b data-t="title"></b><input type="text" id="title" maxlength="60" autocomplete="off"></label>
+<label class="f" for="line"><b data-t="line"></b><textarea id="line" rows="2" maxlength="130"></textarea></label>
+<label class="f" for="legend"><b data-t="legend"></b> <span data-t="optional"></span><input type="text" id="legend" maxlength="90" autocomplete="off"></label>
+<fieldset><legend data-t="legends"></legend><div class="row" id="legends"></div></fieldset>
+</section>
+
+<section><h2 data-t="look"></h2>
+<fieldset><legend data-t="colors"></legend><div class="swatches" id="themes"></div></fieldset>
+<div id="own" hidden><div class="two"><label class="f" for="own-a"><b data-t="owna"></b><input type="color" id="own-a"></label><label class="f" for="own-ink"><b data-t="ownink"></b><input type="color" id="own-ink"></label></div></div>
+<p class="warn" id="pale" role="status"></p>
+<fieldset><legend data-t="font"></legend><div class="row" id="fonts"></div></fieldset>
+<fieldset><legend data-t="sparks"></legend><div class="row" id="sparks"></div></fieldset>
+<label class="check"><input type="checkbox" id="sky"><span data-t="skyline"></span></label>
+</section>
+
+<section><h2 data-t="size"></h2>
+<div class="sizes" id="sizes"></div>
+<fieldset><legend data-t="paper"></legend><div class="row" id="papers"></div></fieldset>
+<p class="note" id="qrsize"></p><p class="warn" id="qrwarn" role="status"></p>
+</section>
+
+<section class="save"><h2 data-t="save"></h2>
+<button id="pdf"><span data-t="pdf"></span><small id="pdfon"></small></button>
+<button id="png3d"><span data-t="png3d"></span><small>PNG</small></button>
+<button id="pngface"><span id="facename"></span><small>PNG</small></button>
+<p id="said" role="status"></p>
+<ol class="note" id="steps"></ol>
+<p class="note" data-t="private"></p>
+<div class="row"><button id="reset" data-t="reset"></button></div>
+</section>
+</div>
+</main>
+<button id="peek" data-a="peek" hidden><canvas></canvas></button>
+<script>
+{
+const $=i=>document.getElementById(i);
+/* ---------- Words ---------- */
+// Page text talks to one person. {ready} texts are for the guest who finds the card, so they talk to the guest.
+const T={
+en:{h1:"Make your table card",sub:"Put your words and your logo on it, turn it around, and print it when you like what you see.",
+front:"Front",aside:"Side",back:"Back",flat:"Flat",turnme:"Your card in 3D. Drag it, or use the arrow keys, to turn it.",sheetalt:"Your card flat, before you fold it",
+nogl:"Your browser can’t show the 3D view, so you’re looking at the flat card. You can still save it for print.",
+see:"See it on a table",foldit:"Slide to fold it and unfold it",table:"What table is it on?",tables:{light:"Light",wood:"Wood",dark:"Dark"},
+where:"Where will it stand?",city:"Which city?",area:"Which neighborhood?",optional:"(optional)",hintCity:"Rome, for example",hintArea:"Trastevere, for example",
+nocity:"We put this in the QR, so your guests find it already filled in. Leave the city empty and they type their own.",
+h_hotel:"What’s your hotel called?",nearby:"We put this in the QR, so your guests’ AI knows where they are.",namehint:"Type it, and you can add breakfast, check-out and your team’s tips. No hotel? Leave it empty.",know:"What should your guests know?",knownote:"Your guests are in the room when they scan this. Everything you fill in here goes to their own AI, so they can ask about it. Fill in what you like and skip the rest.",
+h_web:"Your website",h_map:"Your Google Maps link",h_food:"Breakfast: when and where?",h_out:"Check-out: what time, and can they stay longer?",h_desk:"How do they reach you?",recs:"What does your team recommend?",linkto:"Its link, if it has one",h_more:"What can they book with you?",h_site:"A website they’ll find useful",h_about:"What’s on that site?",
+extra:"More, if you have room",h_hi:"How do you greet them?",h_quiet:"Quiet hours",h_rules:"House rules",
+hints:{hotel:"Casa Luma, for example",web:"casaluma.com",map:"maps.app.goo.gl/…",food:"7:00-10:30, garden room",out:"11 AM, ask us for later",desk:"Dial 0, day and night",r1:"The sunset from the hill",r2:"The Sunday market",r3:"The bakery on the corner",l1:"",l2:"",l3:"",more:"Airport transfer, bikes, picnic",site:"yourcity.com/events",about:"What’s on in the city",hi:"Make yourself at home!",quiet:"11 PM to 7 AM",rules:"No smoking inside"},
+badlink:"That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.",badmap:"That’s not a Google Maps link. Open your hotel in Google Maps, tap Share, and copy the link.",lost:v=>v?`Some of that can’t go in the QR. Your guests will see: ${v}`:"That can’t go in the QR. Use plain words, and put web addresses in the link fields.",longlink:"That link is too long for the QR. Look for a shorter one. In Google Maps, tap Share to get it.",
+room:n=>`You’ve used ${n}% of the room in this QR.`,full:n=>`That’s about ${n} letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper).`,reprint:"All of this lives inside the QR. If you change something later, print a new card. Anyone can scan it, so leave out passwords and anything private.",try:"See what your guests see",
+wifi:"Do you want the Wi-⁠Fi on the card?",wifinote:"We only print it on the card. It never goes in the QR, to the AI, or to us. We don’t save the password either, so type it again if you come back later.",wnet:"Network",wkey:"Password",
+say:"What should it say?",same:"Say the same on both sides",tfront:"Front side",tback:"Back side",ready:"Start from one of these",edit:"Then change any word you like.",
+title:"Title",line:"The line under it",legend:"Small line at the bottom",legends:"Or pick a ready one",none:"No line",
+logo:"Do you have a logo?",logonote:"Add it if you want, at the top of the card or inside the QR. It stays on your device, we never upload it.",logoat:"Where do you want it?",logoats:{top:"At the top",qr:"Inside the QR"},logolost:"Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.",logopale:"Your logo is very light, and the middle of the QR is white. Use a darker version, or put it at the top.",home:"Trip page",peek:"Go back to your card",addlogo:"Choose your logo",changelogo:"Change your logo",nologo:"Take it off",logosize:"How big?",plate:"Put it on a white background",logobad:"We couldn’t open that file. Try a PNG, a JPG or an SVG.",
+look:"How should it look?",colors:"Colors",themes:{dusk:"Dusk",night:"Night",sea:"Sea",paper:"White",own:"Yours"},owna:"Background",ownink:"Text",pale:"Your text is hard to read on that background. Try a darker or a lighter one.",
+font:"Title lettering",fonts:{poster:"Poster",modern:"Modern",classic:"Classic"},sparks:"Where do you want the sparkles?",sparkles:{title:"By the title",qr:"Inside the QR",off:"No sparkles"},skyline:"Show the city skyline",
+size:"How big is it?",sizes:{s:"Small",m:"Medium",l:"Large"},sizeline:(w,h,p)=>`${w} × ${h} mm each side, prints on ${p}`,or:" or ",paper:"What paper do you have?",papers:{a4:"A4",letter:"US Letter",a3:"A3",tabloid:"US Tabloid"},
+qrsize:n=>`Your QR prints ${n} mm wide.`,qrsmall:"That’s small, and some phones may not read it. Shorten your text, make the logo smaller, or pick a bigger card.",
+save:"Happy with it? Save it",pdf:"Save it for print",png3d:"Picture in 3D",pngface:s=>s?"Picture of the back":"Picture of the front",saved:n=>`Done! Look for ${n} in your downloads.`,failed:"We couldn’t save it. Try again, or try another browser.",working:"One moment, we’re making your file…",
+steps:["Print it at 100%, on thick paper (200 g or more).","Cut along the marks.","Fold it back at the 3 fold marks.","Put glue on the white tab, press the base onto it, and stand it up."],
+sheet:{cut:"Cut",fold:"Fold back",glue:"Glue here",rule:"This line is 50 mm. If yours is not, print again at 100%."},
+private:"Try the QR with your own phone before you print a lot of them.",reset:"Start again"},
+es:{h1:"Haz tu tarjeta de mesa",sub:"Ponle tus palabras y tu logo, gírala, e imprímela cuando te guste cómo queda.",
+front:"Frente",aside:"Lado",back:"Dorso",flat:"Plana",turnme:"Tu tarjeta en 3D. Arrástrala, o usa las flechas, para girarla.",sheetalt:"Tu tarjeta plana, antes de doblarla",
+nogl:"Tu navegador no puede mostrar la vista 3D, así que ves la tarjeta plana. Igual puedes guardarla para imprimir.",
+see:"Mírala en una mesa",foldit:"Desliza para doblarla y desdoblarla",table:"¿En qué mesa está?",tables:{light:"Clara",wood:"Madera",dark:"Oscura"},
+where:"¿Dónde va a estar?",city:"¿En qué ciudad?",area:"¿En qué barrio?",optional:"(opcional)",hintCity:"Por ejemplo, Roma",hintArea:"Por ejemplo, Trastevere",
+nocity:"Lo ponemos en el QR, así tus huéspedes lo encuentran ya completo. Deja la ciudad vacía, y ellos escriben la suya.",
+h_hotel:"¿Cómo se llama tu hotel?",nearby:"Lo ponemos en el QR, así la IA de tus huéspedes sabe dónde están.",namehint:"Escríbelo, y puedes agregar el desayuno, el check-out y los consejos de tu equipo. ¿No tienes hotel? Déjalo vacío.",know:"¿Qué quieres contarles a tus huéspedes?",knownote:"Tus huéspedes están en la habitación cuando escanean esto. Todo lo que completes aquí le llega a su propia IA, así pueden preguntarle. Completa lo que quieras y salta lo demás.",
+h_web:"Tu sitio web",h_map:"Tu enlace de Google Maps",h_food:"Desayuno: ¿cuándo y dónde?",h_out:"Check-out: ¿a qué hora, y pueden quedarse más?",h_desk:"¿Cómo te contactan?",recs:"¿Qué recomienda tu equipo?",linkto:"Su enlace, si tiene",h_more:"¿Qué pueden reservar contigo?",h_site:"Una web que les sirva",h_about:"¿Qué hay en ese sitio?",
+extra:"Más, si te queda lugar",h_hi:"¿Cómo los saludas?",h_quiet:"Horas de silencio",h_rules:"Reglas de la casa",
+hints:{hotel:"Por ejemplo, Casa Luma",web:"casaluma.com",map:"maps.app.goo.gl/…",food:"7:00-10:30, en el jardín",out:"11:00, consúltanos por más tarde",desk:"Marca 0, a toda hora",r1:"El atardecer desde la colina",r2:"La feria del domingo",r3:"La panadería de la esquina",l1:"",l2:"",l3:"",more:"Traslado al aeropuerto, bicis, picnic",site:"tuciudad.com/agenda",about:"Qué hay en la ciudad",hi:"¡Estás en tu casa!",quiet:"23:00 a 7:00",rules:"No fumar adentro"},
+badlink:"Eso no parece una dirección web que podamos usar. Tiene que empezar con https, como https://casaluma.com.",badmap:"Ese no es un enlace de Google Maps. Abre tu hotel en Google Maps, toca Compartir y copia el enlace.",lost:v=>v?`Una parte de eso no puede ir en el QR. Tus huéspedes van a ver: ${v}`:"Eso no puede ir en el QR. Usa palabras simples, y pon las direcciones web en los campos de enlaces.",longlink:"Ese enlace es muy largo para el QR. Busca uno más corto. En Google Maps, toca Compartir para obtenerlo.",
+room:n=>`Usaste el ${n}% del lugar en este QR.`,full:n=>`Son unas ${n} letras de más para esta tarjeta, y algunos teléfonos quizá no la lean. Acorta algo, quita el logo o elige una más grande (la Grande necesita papel A3 o Tabloide).`,reprint:"Todo esto vive dentro del QR. Si después cambias algo, imprime una tarjeta nueva. Cualquiera puede escanearla, así que no pongas claves ni nada privado.",try:"Mira lo que ven tus huéspedes",
+wifi:"¿Quieres el Wi-⁠Fi en la tarjeta?",wifinote:"Solo lo imprimimos en la tarjeta. Nunca va en el QR, ni a la IA, ni a nosotros. Tampoco guardamos la clave: si vuelves más tarde, escríbela otra vez.",wnet:"Red",wkey:"Clave",
+say:"¿Qué quieres que diga?",same:"Que diga lo mismo de los dos lados",tfront:"Lado del frente",tback:"Lado del dorso",ready:"Empieza con uno de estos",edit:"Después cambia las palabras que quieras.",
+title:"Título",line:"La línea de abajo",legend:"Leyenda al pie",legends:"O elige una leyenda",none:"Sin leyenda",
+logo:"¿Tienes un logo?",logonote:"Agrégalo si quieres, arriba de la tarjeta o dentro del QR. Se queda en tu dispositivo, nunca lo subimos.",logoat:"¿Dónde lo quieres?",logoats:{top:"Arriba",qr:"Dentro del QR"},logolost:"Tu logo casi no se ve sobre este fondo. Prueba con o sin el fondo blanco, o elige otros colores.",logopale:"Tu logo es muy claro, y el centro del QR es blanco. Usa una versión más oscura, o ponlo arriba.",home:"Página del viaje",peek:"Volver a tu tarjeta",addlogo:"Elige tu logo",changelogo:"Cambia tu logo",nologo:"Quítalo",logosize:"¿De qué tamaño?",plate:"Ponerlo sobre fondo blanco",logobad:"No pudimos abrir ese archivo. Prueba con un PNG, un JPG o un SVG.",
+look:"¿Cómo quieres que se vea?",colors:"Colores",themes:{dusk:"Ocaso",night:"Noche",sea:"Mar",paper:"Blanco",own:"Tuyos"},owna:"Fondo",ownink:"Texto",pale:"Tu texto se lee mal sobre ese fondo. Prueba con uno más oscuro o más claro.",
+font:"Letra del título",fonts:{poster:"Afiche",modern:"Moderna",classic:"Clásica"},sparks:"¿Dónde quieres los destellos?",sparkles:{title:"Junto al título",qr:"Dentro del QR",off:"Sin destellos"},skyline:"Mostrar la silueta de la ciudad",
+size:"¿De qué tamaño es?",sizes:{s:"Chica",m:"Mediana",l:"Grande"},sizeline:(w,h,p)=>`${w} × ${h} mm cada lado, se imprime en ${p}`,or:" o ",paper:"¿Qué papel tienes?",papers:{a4:"A4",letter:"Carta",a3:"A3",tabloid:"Tabloide"},
+qrsize:n=>`Tu QR se imprime de ${n} mm de ancho.`,qrsmall:"Es chico, y algunos teléfonos quizá no lo lean. Acorta tu texto, achica el logo o elige una tarjeta más grande.",
+save:"¿Te gusta? Guárdala",pdf:"Guardar para imprimir",png3d:"Imagen en 3D",pngface:s=>s?"Imagen del dorso":"Imagen del frente",saved:n=>`¡Listo! Busca ${n} en tus descargas.`,failed:"No pudimos guardarla. Prueba otra vez, o con otro navegador.",working:"Un momento, estamos haciendo tu archivo…",
+steps:["Imprímela al 100%, en papel grueso (200 g o más).","Corta por las marcas.","Dóblala hacia atrás en las 3 marcas de doblez.","Pon pegamento en la solapa blanca, apoya la base encima y ponla de pie."],
+sheet:{cut:"Cortar",fold:"Doblar hacia atrás",glue:"Pegar aquí",rule:"Esta línea mide 50 mm. Si la tuya no, imprime de nuevo al 100%."},
+private:"Prueba el QR con tu propio teléfono antes de imprimir muchas.",reset:"Empezar de nuevo"}};
+// Ready-made texts, by the language of the side. c is the city and h the hotel, or empty.
+const READY={
+en:{sets:[c=>[c?`Let’s plan your trip to ${c}`:"Let’s plan your trip","Scan me, and your own AI writes your city guide."],
+c=>["What shall we do today?","Scan me, and your own AI tells you what to see and do."],
+c=>["Are you hungry?","Scan me, and your own AI finds typical dishes and places open nearby."],
+c=>[c?`New in ${c}?`:"New in town?","Scan me for how to get around, what to see and where to eat."],
+(c,h)=>[h||c?`Welcome to ${h||c}!`:"Welcome!","Your own AI can show you around. Scan me and tell it what you like."]],
+wifi:["Wi-Fi","Password"],legends:["Open your camera and point it here","Works with ChatGPT, Claude or Gemini","Need a hand? Ask us at the front desk"]},
+es:{sets:[c=>[c?`Preparemos tu viaje a ${c}`:"Preparemos tu viaje","Escanéame, y tu propia IA te escribe la guía de la ciudad."],
+c=>["¿Qué hacemos hoy?","Escanéame, y tu propia IA te dice qué ver y qué hacer."],
+c=>["¿Tienes hambre?","Escanéame, y tu propia IA busca platos típicos y lugares abiertos cerca."],
+c=>[c?`¿Primera vez en ${c}?`:"¿Primera vez aquí?","Escanéame para saber cómo moverte, qué ver y dónde comer."],
+(c,h)=>[h||c?`¡Te damos la bienvenida a ${h||c}!`:"¡Te damos la bienvenida!","Tu propia IA puede mostrarte la ciudad. Escanéame y cuéntale qué te gusta."]],
+wifi:["Wi-Fi","Clave"],legends:["Abre la cámara y apunta aquí","Funciona con ChatGPT, Claude o Gemini","¿Necesitas ayuda? Pregúntanos en recepción"]}};
+
+/* ---------- What the card is made of ---------- */
+const GUIDE="https://martinturco.com/arrive/";
+// All sizes in mm. One strip of paper: glue tab, back (upside down), front, base.
+const SIZES={s:{w:75,h:100,base:50,tab:12,papers:["a4","letter"]},m:{w:85,h:108,base:54,tab:12,papers:["a4"]},l:{w:105,h:148,base:72,tab:14,papers:["a3","tabloid"]}};
+const PAPERS={a4:[210,297],letter:[215.9,279.4],a3:[297,420],tabloid:[279.4,431.8]};
+const BLEED=3;
+const THEMES={
+dusk:{a:"#f59c86",b:"#fde0bd",ink:"#3d0d1f",spark:"#8a2a45",stone:"#6a1a33",stone2:"#8a2a45",lit:"#ffd98a",sand:"#d9825f",water:"#c8596a",glint:"#f7b39b"},
+night:{a:"#260b22",b:"#8a3349",ink:"#fbe6d8",spark:"#ffd06a",stone:"#16060f",stone2:"#2a0d1c",lit:"#ffd06a",sand:"#6b2c44",water:"#3a1229",glint:"#9c4557"},
+sea:{a:"#7fc8cf",b:"#f3eed3",ink:"#0c3341",spark:"#0f5a70",stone:"#0f3f52",stone2:"#25697b",lit:"#ffe08a",sand:"#d3a86c",water:"#3f95a3",glint:"#a5d8d3"},
+paper:{a:"#ffffff",b:"#ffffff",ink:"#3d0d1f",spark:"#d99a00",stone:"#3d0d1f",stone2:"#7a4152",lit:"#ffe3a0",sand:"#d8b9a8",water:"#a9707e",glint:"#eddcd6"}};
+const FONTS={poster:["Federo",400,1],modern:["Figtree",600,.88],classic:["Libre Caslon Text",400,.82]};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(x,y,k)=>{const a=rgb(x),b=rgb(y);return"#"+a.map((v,i)=>Math.round(v+(b[i]-v)*k).toString(16).padStart(2,"0")).join("")};
+const lum=h=>{const[r,g,b]=rgb(h).map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+const contrast=(x,y)=>{const a=lum(x),b=lum(y);return(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+// Your own two colors: the drawing takes its tones from them.
+function theme(){
+  if(S.theme!=="own")return THEMES[S.theme];
+  const a=S.ownA,ink=S.ownInk,dark=lum(ink)<lum(a)?ink:mix(a,"#000000",.55);
+  return{a,b:mix(a,"#ffffff",.25),ink,spark:ink,stone:dark,stone2:mix(dark,a,.28),lit:"#ffe3a0",sand:mix(dark,a,.62),water:mix(dark,a,.5),glint:mix(a,"#ffffff",.4)};
+}
+const place=s=>[...String(s??"").normalize("NFC").replace(/[^\p{L}\p{M}\p{N} .,'’()\/-]/gu," ").replace(/\s+/g," ").trim()].slice(0,40).join("").trim();
+// What a hotel can put in the QR. These limits and checks are the same as on the guest page: keep them equal.
+const LIMITS={hotel:40,food:40,out:50,desk:50,r1:60,r2:60,r3:60,more:80,about:40,hi:80,quiet:30,rules:80},LINKS=["web","map","l1","l2","l3","site"],LONGEST=120;
+// An email address can stay, a web address in a text goes away. Double quotes become single ones.
+const MAIL=/^[('’]?(?!www\.)[a-z0-9][a-z0-9._+-]*@([a-z0-9-]+\.)+[a-z]{2,}[.,;:!?)'’]*$/i;
+const plain=s=>String(s??"").normalize("NFC").replace(/["“”„«»]/g,"'").replace(/\s+/g," ").trim();
+const fact=(s,n)=>[...plain(s).replace(/[^\p{L}\p{M}\p{N} .,;:!?¿¡'’()\/&%+€$£°@#_–—-]/gu," ").replace(/\S+/g,w=>MAIL.test(w)?w:/@|:\/\/|www\.|\.\p{L}{2,}/iu.test(w)?" ":w.replace(/_|#(?!\d)/g," ")).replace(/\s+/g," ").trim()].slice(0,n).join("").trim();
+// A link must be a normal https address of a named site. "map" must be Google Maps. Anything else goes away.
+function link(s,k){
+  s=String(s??"").trim();if(!s||s.length>LONGEST||/[\s\\<>"'`{}|^“”]/.test(s))return"";
+  try{
+    const u=new URL(/^[a-z][a-z0-9+.-]*:/i.test(s)?s:"https://"+s);
+    if(u.protocol!=="https:"||u.username||u.password||u.port||!/^([a-z0-9-]+\.)+[a-z][a-z0-9-]*[a-z0-9]$/.test(u.hostname)||u.href.length>2*LONGEST)return"";
+    if(k==="map"&&!/^(maps\.app\.goo\.gl\/.|goo\.gl\/maps\/.|(www\.)?google\.(com|[a-z]{2}|com?\.[a-z]{2})\/maps|maps\.google\.(com|[a-z]{2}|com?\.[a-z]{2})\/)/.test(u.href.slice(8)))return"";
+    return u.href;
+  }catch{return""}
+}
+const FIELDS=[...Object.keys(LIMITS),...LINKS];
+const detail=k=>LINKS.includes(k)?link(S.hotel[k],k):fact(S.hotel[k],LIMITS[k]);
+// The guest page adds "https://" by itself, and characters that need no code stay as they are. That keeps the QR small.
+const short=u=>u.slice(8).replace(/^([^\/?#]+)\/$/,"$1");
+const enc=v=>encodeURIComponent(v).replace(/%(2C|3A|2F|3B|3F|24|40)/g,x=>decodeURIComponent(x)).replace(/%20/g,"+");
+function address(){
+  const p=[],add=(k,v)=>{if(v)p.push(k+"="+enc(v))},h=detail("hotel");
+  add("hotel",h);add("city",place(S.city));add("area",place(S.area));
+  if(h)for(const k of FIELDS)if(k!=="hotel")add(k,LINKS.includes(k)?short(detail(k)):detail(k));
+  return GUIDE+(p.length?"#"+p.join("&"):"");
+}
+
+/* ---------- QR code (ISO 18004, bytes). Level M, or Q with sparkles in the middle ---------- */
+const ECC={M:[[10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28],[1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49]],
+Q:[[13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30,28,30,30,30,30,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],[1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20,23,23,25,27,29,34,34,35,38,40,43,45,48,51,53,56,59,62,65,68]]};
+const SQUARE=.54; // mm. In a simulated phone photo from 30 cm, smaller squares start to fail.
+const rawBits=v=>{let r=(16*v+128)*v+64;if(v>1){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>6)r-=36}return r};
+// How many bytes fit in a QR of n squares a side or less
+function holds(n,level){const v=Math.min(40,Math.floor((n-17)/4));return v<1?0:(rawBits(v)>>3)-ECC[level][0][v-1]*ECC[level][1][v-1]-(v<10?2:3)}
+function qr(text,level){
+  const data=[...new TextEncoder().encode(text)],[eccLen,blocks]=ECC[level];
+  const room=v=>(rawBits(v)>>3)-eccLen[v-1]*blocks[v-1];
+  let v=1;while(v<41&&4+(v<10?8:16)+data.length*8>room(v)*8)v++;
+  if(v>40)throw Error("too long");
+  // Data bits, end mark and padding
+  let bits=[];const put=(x,n)=>{for(let i=n-1;i>=0;i--)bits.push(x>>>i&1)};
+  put(4,4);put(data.length,v<10?8:16);data.forEach(b=>put(b,8));
+  const cap=room(v)*8;put(0,Math.min(4,cap-bits.length));while(bits.length%8)bits.push(0);
+  for(let p=0xec;bits.length<cap;p^=0xec^0x11)put(p,8);
+  const bytes=[];for(let i=0;i<bits.length;i+=8)bytes.push(parseInt(bits.slice(i,i+8).join(""),2));
+  // Error correction (Reed-Solomon)
+  const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=z<<1^(z>>>7)*0x11d;z^=(y>>>i&1)*x}return z};
+  const ne=eccLen[v-1],nb=blocks[v-1],gen=Array(ne).fill(0);gen[ne-1]=1;
+  for(let i=0,r=1;i<ne;i++,r=mul(r,2))for(let j=0;j<ne;j++){gen[j]=mul(gen[j],r);if(j+1<ne)gen[j]^=gen[j+1]}
+  const total=rawBits(v)>>3,short=nb-total%nb,len=Math.floor(total/nb),parts=[];
+  for(let i=0,k=0;i<nb;i++){
+    const d=bytes.slice(k,k+=len-ne+(i<short?0:1)),e=Array(ne).fill(0);
+    for(const b of d){const f=b^e.shift();e.push(0);gen.forEach((g,j)=>e[j]^=mul(g,f))}
+    parts.push([d,e]);
+  }
+  const code=[];
+  for(let i=0;i<=len-ne;i++)parts.forEach(([d])=>i<d.length&&code.push(d[i]));
+  for(let i=0;i<ne;i++)parts.forEach(([,e])=>code.push(e[i]));
+  // Fixed patterns
+  const n=v*4+17,m=Array.from({length:n},()=>Array(n).fill(0)),fixed=m.map(r=>r.map(()=>0));
+  const set=(x,y,d)=>{if(x>=0&&y>=0&&x<n&&y<n){m[y][x]=+d;fixed[y][x]=1}};
+  for(let i=0;i<n;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+  for(const[cx,cy]of[[3,3],[n-4,3],[3,n-4]])for(let y=-4;y<5;y++)for(let x=-4;x<5;x++){const d=Math.max(Math.abs(x),Math.abs(y));set(cx+x,cy+y,d!==2&&d!==4)}
+  if(v>1){
+    const k=Math.floor(v/7)+2,step=v===32?26:Math.ceil((v*4+4)/(k*2-2))*2,pos=[6];
+    for(let p=n-7;pos.length<k;p-=step)pos.splice(1,0,p);
+    pos.forEach((py,i)=>pos.forEach((px,j)=>{if(!(i===0&&j===0||i===0&&j===k-1||i===k-1&&j===0))for(let y=-2;y<3;y++)for(let x=-2;x<3;x++)set(px+x,py+y,Math.max(Math.abs(x),Math.abs(y))!==1)}));
+  }
+  const format=mask=>{
+    const d=(level==="M"?0:3)<<3|mask;let r=d;for(let i=0;i<10;i++)r=r<<1^(r>>>9)*0x537;
+    const b=(d<<10|r)^0x5412,at=i=>b>>>i&1;
+    for(let i=0;i<6;i++)set(8,i,at(i));set(8,7,at(6));set(8,8,at(7));set(7,8,at(8));for(let i=9;i<15;i++)set(14-i,8,at(i));
+    for(let i=0;i<8;i++)set(n-1-i,8,at(i));for(let i=8;i<15;i++)set(8,n-15+i,at(i));set(8,n-8,1);
+  };
+  format(0);
+  if(v>6){let r=v;for(let i=0;i<12;i++)r=r<<1^(r>>>11)*0x1f25;const b=v<<12|r;for(let i=0;i<18;i++){const a=n-11+i%3,c=Math.floor(i/3);set(a,c,b>>>i&1);set(c,a,b>>>i&1)}}
+  // The data goes in a zigzag
+  let i=0;
+  for(let right=n-1;right>=1;right-=2){if(right===6)right=5;
+    for(let k=0;k<n;k++)for(let j=0;j<2;j++){const x=right-j,y=(right+1&2)===0?n-1-k:k;if(!fixed[y][x]&&i<code.length*8){m[y][x]=code[i>>3]>>>7-(i&7)&1;i++}}}
+  // The mask with the lowest penalty
+  const M=[(x,y)=>(x+y)%2,(x,y)=>y%2,x=>x%3,(x,y)=>(x+y)%3,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2,(x,y)=>x*y%2+x*y%3,(x,y)=>(x*y%2+x*y%3)%2,(x,y)=>((x+y)%2+x*y%3)%2];
+  const flip=k=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!fixed[y][x]&&!M[k](x,y))m[y][x]^=1};
+  const cost=()=>{
+    let c=0,dark=0;const lines=[...m,...m.map((_,x)=>m.map(r=>r[x]))];
+    for(const l of lines){let run=1;for(let x=1;x<=n;x++){if(x<n&&l[x]===l[x-1])run++;else{if(run>4)c+=run-2;run=1}}
+      const s="0000"+l.join("")+"0000";for(const p of["10111010000","00001011101"])for(let q=s.indexOf(p);q>=0;q=s.indexOf(p,q+1))c+=40}
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++){dark+=m[y][x];if(x&&y&&m[y][x]===m[y-1][x]&&m[y][x]===m[y][x-1]&&m[y][x]===m[y-1][x-1])c+=3}
+    return c+Math.floor(Math.abs(dark*20-n*n*10)/(n*n))*10;
+  };
+  let best=0,low=Infinity;
+  for(let k=0;k<8;k++){flip(k);format(k);const c=cost();if(c<low){low=c;best=k}flip(k)}
+  flip(best);format(best);
+  return m;
+}
+
+/* ---------- Drawing ---------- */
+// The same skyline as on the guide page.
+const SKY=`<defs><g id="wing"><path fill="{stone2}" d="M60 320V262l14-20h250v78z"/><path fill="{stone}" d="M60 320v-50h270v50zM58 272v-34l8-6 3-44 3 44 8 6v34zM108 272v-34l8-6 3-44 3 44 8 6v34zM68 250l27-26 27 26zM206 272v-40l10-7 4-52 4 52 10 7v40zM300 272v-62l12-9 5-74 5 74 12 9v62z"/><path stroke="{lit}" stroke-width="12" stroke-dasharray="9 13" d="M72 288h250"/></g><path id="hills" fill="{glint}" d="M-1 330V262H0c90-46 150-30 240-52s180-6 270 4 190-16 290 26h1v90z"/></defs><circle cx="520" cy="96" r="32" fill="{lit}" opacity=".75"/><g opacity=".55"><use href="#hills"/><use href="#hills" transform="scale(-1 1)"/><use href="#hills" transform="matrix(-1 0 0 1 1600 0)"/><use href="#hills" x="-1600"/><use href="#hills" x="1600"/></g><g><path fill="{sand}" d="M-30 300L76 188l106 112zM40 300L148 150l108 150z"/><path fill="{stone2}" opacity=".55" d="M76 188l22 112h84zM148 150l26 150h82z"/></g><path fill="{stone2}" fill-rule="evenodd" d="M620 62l3 26h4l2 48 6 44h-4c4 36 16 80 34 120h-24c-3-18-11-28-21-28s-18 10-21 28h-24c18-40 30-84 34-120h-4l6-44 2-48h4zM614 188l-6 44h24l-6-44zM617 142l-3 32h12l-3-32z"/><path fill="{stone2}" d="M600 180h40v7h-40zM591 232h58v8h-58zM612 134h16v6h-16z"/><path fill="{stone2}" d="M190 300V176h12v-12h34v12h10v124zM300 300V160h8v-12h8c0-26 5-40 9-48l3-30 3 30c4 8 9 22 9 48h8v12h6v140z"/><path fill="{stone}" d="M236 300V178h8v-46h8V98h8V82h6l3-44 3 44h6v16h8v34h8v46h8v122z"/><path fill="none" stroke="{lit}" stroke-width="3" d="M319 146q9-18 18 0M322 130q6-14 12 0M324 116q4-10 8 0"/><g stroke="{lit}" stroke-width="7" stroke-dasharray="5 7"><path d="M199 188h42M199 204h42M199 236h29M260 108h17M253 144h29M253 160h29M245 192h53M245 208h53M245 240h53M308 170h41M308 186h41M308 218h41"/></g><g transform="translate(-22)"><path fill="{stone}" d="M704 300v-26h52v26zM709 262v-26h42v26zM714 226v-24h32v24zM719 192v-20h22v20zM729 146V108h2v38z"/><path fill="{stone2}" d="M688 278q14-3 18-16h48q4 13 18 16l-2 4h-80zM694 241q13-3 16-15h40q3 12 16 15l-2 4h-68zM700 205q11-3 14-13h32q3 10 14 13l-2 4h-56zM706 176q14-6 23-30h2q9 24 23 30l-2 4h-44z"/><path stroke="{lit}" stroke-width="9" stroke-dasharray="5 6" d="M717 254h27M720 219h21M714 291h33"/></g><g transform="translate(250 152.8) scale(.46)"><use href="#wing"/><use href="#wing" transform="matrix(-1 0 0 1 800 0)"/><path fill="{stone2}" d="M340 320V214h120v106z"/><path fill="{stone}" d="M344 216c0-58 26-84 50-92l2-22 4-54 4 54 2 22c24 8 50 34 50 92zM334 236h132v-20H334z"/><path fill="none" stroke="{stone2}" stroke-width="5" d="M370 214c0-44 12-70 26-86M430 214c0-44-12-70-26-86"/><path stroke="{lit}" stroke-width="30" stroke-dasharray="10 12" d="M351 262h98"/></g><path fill="{stone}" d="M0 300v-26h34v26zM650 300v-16h26v16zM744 300v-24h26v24zM766 300v-34h34v34z"/><path fill="{water}" d="M-1600 296h4000v104h-4000z"/><path stroke="{stone2}" stroke-width="2" d="M-1600 246h4000"/><g transform="translate(-222)"><path fill="none" stroke="#3d0d1f" stroke-width="3" d="M396 266l10-10-10-10"/><path fill="#ffc62e" d="M262 295v-22q0-8 8-8h78v30zM352 295v-30h96v30zM452 295v-30h78q8 0 8 8v22z"/><path fill="#fff4d6" d="M262 283h86v3h-86zM352 283h96v3h-96zM452 283h86v3h-86z"/><path stroke="#4a1a2c" stroke-width="10" stroke-dasharray="14 4" d="M272 275h72M358 275h86M458 275h72"/><path fill="#4a1a2c" d="M348 270h4v24h-4zM448 270h4v24h-4zM274 295h20v5h-20zM318 295h20v5h-20zM366 295h20v5h-20zM414 295h20v5h-20zM462 295h20v5h-20zM506 295h20v5h-20z"/></g>`;
+const cache={sky:{},logo:null};
+const newCanvas=(w,h)=>{const c=document.createElement("canvas");c.width=Math.round(w);c.height=Math.round(h);return c};
+// Takes off the empty border that many logo files have, so the logo gets the size you pick.
+function trim(c){
+  const{width:w,height:h}=c,d=c.getContext("2d").getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<0)throw Error("empty");
+  const o=newCanvas(x1-x0+1,y1-y0+1);o.getContext("2d").drawImage(c,-x0,-y0);return o;
+}
+// Is the logo so light that you can't see it on white?
+function pale(i){
+  const c=newCanvas(40,40),x=c.getContext("2d");x.drawImage(i,0,0,40,40);const d=x.getImageData(0,0,40,40).data;let sum=0,all=0;
+  for(let p=0;p<d.length;p+=4){const a=d[p+3]/255;all+=a;sum+=a*(.3*d[p]+.59*d[p+1]+.11*d[p+2])/255}
+  return all>0&&sum/all>.88;
+}
+// Is most of the logo so close to the color behind it that you can't see it?
+function faint(i,back){
+  const c=newCanvas(40,40),x=c.getContext("2d");x.drawImage(i,0,0,40,40);const d=x.getImageData(0,0,40,40).data;let lost=0,all=0;
+  for(let p=0;p<d.length;p+=4){const a=d[p+3]/255;if(a<.1)continue;all+=a;if(contrast("#"+[0,1,2].map(k=>d[p+k].toString(16).padStart(2,"0")).join(""),back)<1.7)lost+=a}
+  return all>0&&lost/all>.5;
+}
+const loadImage=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+// 800 units are the whole skyline. It gets wider at both sides, never cut.
+async function skyline(t,wide,px){
+  const key=JSON.stringify([t.stone,t.stone2,t.sand,wide,px]);
+  if(cache.sky.key===key)return cache.sky.img;
+  const h=Math.round(px*274/wide),svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${h}" viewBox="${400-wide/2} 28 ${wide} 274">${SKY.replace(/{(\w+)}/g,(_,k)=>t[k])}</svg>`;
+  const img=await loadImage("data:image/svg+xml,"+encodeURIComponent(svg));
+  cache.sky={key,img};return img;
+}
+// The classic sparkles: one big star and two small ones, each with four points.
+function sparkles(c,x,y,s,color){
+  c.fillStyle=color;
+  for(const[cx,cy,r]of[[.42,.57,.42],[.85,.17,.17],[.87,.86,.12]]){
+    const X=x+cx*s,Y=y+cy*s,R=r*s,k=R*.13;
+    c.beginPath();c.moveTo(X,Y-R);c.quadraticCurveTo(X+k,Y-k,X+R,Y);c.quadraticCurveTo(X+k,Y+k,X,Y+R);c.quadraticCurveTo(X-k,Y+k,X-R,Y);c.quadraticCurveTo(X-k,Y-k,X,Y-R);c.fill();
+  }
+}
+// Breaks text into lines, and makes it smaller until it fits.
+function fit(c,text,font,size,min,width,maxLines,tail=0){
+  const words=text.trim().split(/\s+/).filter(Boolean);
+  for(let s=size;;s-=size*.04){
+    c.font=font(s);
+    const lines=[];let l="";
+    for(const w of words){const n=l?l+" "+w:w;if(l&&c.measureText(n).width>width){lines.push(l);l=w}else l=n}
+    if(l)lines.push(l);
+    const ok=lines.length<=maxLines&&lines.every((l,i)=>c.measureText(l).width+(i===lines.length-1?tail*s:0)<=width);
+    if(ok||s<=min){
+      // A word that is wider than the card, even at the smallest size: cut it, so it never runs off the paper.
+      const cut=l=>{if(c.measureText(l).width<=width)return l;while(l.length>1&&c.measureText(l+"…").width>width)l=l.slice(0,-1);return l+"…"};
+      return{lines:lines.map(cut),size:s,ok};
+    }
+  }
+}
+function words(side){
+  const x=S.sides[S.same?0:side],r=READY[x.lang],[title,line]=r.sets[x.set](place(S.city),detail("hotel"));
+  return{title:x.title??title,line:x.line??line,legend:x.legend??(x.pick<0?"":r.legends[x.pick])};
+}
+// The middle of the QR has room for one thing: the logo or the sparkles.
+const logoIn=()=>!!S.logo&&S.logoAt==="qr",sparkAt=()=>S.sparks==="qr"&&logoIn()?"title":S.sparks,level=()=>logoIn()||S.sparks==="qr"?"Q":"M";
+// Where each thing goes on one side, in mm. The QR takes the room that is left, and it has priority over the skyline.
+function layout(c,side,z=1,most=false){ // most: the biggest QR that this side can take
+
+  const{w,h}=SIZES[S.size],u=w/85,pad=6*u,inner=w-2*pad,t=words(side),L={u,w,h};
+  const[face,weight,scale]=FONTS[S.font],titleFont=s=>`${weight} ${s}px "${face}", Georgia, serif`,body=s=>`500 ${s}px Figtree, system-ui, sans-serif`;
+  let y=pad;
+  if(S.logo&&cache.logo&&!logoIn()){
+    const k=Math.min(S.logoSize*u/cache.logo.height,inner*.8/cache.logo.width);
+    const lw=cache.logo.width*k,lh=cache.logo.height*k,p=S.plate?1.6*u:0;
+    L.logo={x:(w-lw)/2,y:y+p,w:lw,h:lh,p};y+=lh+2*p+2.6*u;
+  }
+  const star=sparkAt()==="title"?1.05:0;
+  if(t.title.trim()){const big=9.4*u*scale*z,one=fit(c,t.title,titleFont,big,big*(L.logo?.6:.72),inner,1,star),f=one.ok?one:fit(c,t.title,titleFont,big,5*u,inner,2,star);L.title={...f,y,font:titleFont,star:star*f.size,lh:f.size*1.1};y+=f.lines.length*L.title.lh+1.4*u}
+  else if(star){L.title={lines:[""],size:9*u,y,font:titleFont,star:9*u,lh:9*u};y+=10*u}
+  if(t.line.trim()){const f=fit(c,t.line,body,4.3*u*Math.max(z,.84),3*u,inner,3);L.line={...f,y,font:body,lh:f.size*1.32};y+=f.lines.length*L.line.lh+1*u}
+  let bottom=h;
+  if(S.net||S.key){ // as the hotel typed it, in letters that you can't mix up, and never cut
+    const n=READY[S.sides[S.same?0:side].lang].wifi,items=[[n[0],S.net],[n[1],S.key]].filter(([,v])=>v),lab=s=>`500 ${s}px Figtree, system-ui, sans-serif`,val=s=>`500 ${s}px "IBM Plex Mono", monospace`;
+    const wide=(s,[a,v])=>{c.font=lab(s);const x=c.measureText(a).width+s*.5;c.font=val(s);return x+c.measureText(v).width};
+    const one=s=>items.reduce((t,i)=>t+wide(s,i),0)+(items.length-1)*s*1.6;
+    let s1=3.3*u,rows=[items];if(one(s1)>inner){const k=s1*inner/one(s1);if(k>=2.6*u)s1=k;else{rows=items.map(i=>[i]);s1=Math.min(s1,...items.map(i=>s1*inner/wide(s1,i)))}}
+    const lh=s1*1.4,sh=rows.length*lh+3*u;bottom-=sh;L.wifi={rows,size:s1,lh,y:bottom,h:sh,lab,val,wide};
+  }
+  if(t.legend.trim()){const f=fit(c,t.legend,body,3.5*u,2.7*u,inner,2),lh=f.size*1.3,sh=f.lines.length*lh+(L.wifi?3*u:4.4*u);bottom-=sh;L.legend={...f,y:bottom,h:sh,font:body,lh}}
+  else if(S.sky&&!L.wifi){bottom-=3.5*u;L.legend={lines:[],y:bottom,h:3.5*u}}
+  const room=bottom-y-3.4*u,full=w*274/800,need=most?w:(readCode().n+8)*SQUARE*1.02,want=Math.min(Math.max(w*.52,Math.min(w*.72,need)),room-9*u);
+  if(S.sky){const sh=Math.max(9*u,Math.min(full,room-want));L.sky={y:bottom-sh,h:sh,wide:w*274/sh};bottom-=sh}
+  const q=Math.max(8*u,Math.min(bottom-y-3.4*u,Math.max(w*.66,Math.min(w*.78,need))));
+  if(q<Math.max(w*.42,Math.min(w*.78,need))&&z>.7)return layout(c,side,z-.12,most); // a full card: smaller words, so the QR stays big
+  L.qr={s:q,x:(w-q)/2,y:y+(bottom-y-q)/2+(S.sky?-.4*u:0)};
+  return L;
+}
+// The QR is always dark on white, whatever the colors are, so that phones read it.
+const qrInk=t=>lum(t.ink)<.05?t.ink:lum(t.stone)<.05?t.stone:"#22101a";
+let code=null;
+// The biggest QR has a limit too. Past it, the card keeps a plain QR on the screen, the page says so, and nothing gets saved.
+const tooLong=()=>new TextEncoder().encode(address()).length>holds(177,level());
+function readCode(){
+  const l=level(),a=tooLong()?GUIDE:address(),shape=logoIn()&&cache.logo?Math.min(2.4,Math.max(1/2.4,cache.logo.width/cache.logo.height)):1,key=[a,l,shape].join(" ");
+  if(code?.key!==key){
+    const m=qr(a,l),n=m.length,odd=v=>Math.floor(v/2)*2+1,side=l==="Q"?n*.205:0;
+    // An empty place in the middle, about 4% of the QR, in the shape of the logo. Level Q can lose much more than that.
+    code={key,m,n,gw:side&&odd(side*Math.sqrt(shape)),gh:side&&odd(side/Math.sqrt(shape))};
+  }
+  return code;
+}
+function modules(L){ // dark squares in mm: x, y, width, height. They overlap a hair, so no light line shows between them.
+  const{m,n,gw,gh}=readCode(),k=L.qr.s/(n+8),out=[];
+  const on=(x,y)=>m[y][x]&&!(gw&&Math.abs(x-(n-1)/2)<gw/2&&Math.abs(y-(n-1)/2)<gh/2);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(on(x,y)){let r=1;while(x+r<n&&on(x+r,y))r++;out.push([L.qr.x+(4+x)*k,L.qr.y+(4+y)*k,(r+.04)*k,1.04*k]);x+=r}
+  return out;
+}
+// One side of the card, upright, in mm. c is already scaled. bleed adds color past the two cut edges.
+async function drawFace(c,side,px,bleed=0){
+  const t=theme(),L=layout(c,side),logo=cache.logo,{w,h,u}=L, // the logo can go away while the skyline loads
+    img=L.sky&&await skyline(t,Math.ceil(L.sky.wide*(1+2*BLEED/w)),Math.round(Math.min(2400,px*(1+2*BLEED/w))));
+  c.save();c.beginPath();c.rect(-bleed,0,w+2*bleed,h);c.clip();
+  const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,t.a);g.addColorStop(1,t.b);c.fillStyle=g;c.fillRect(-bleed,0,w+2*bleed,h);
+  if(img)c.drawImage(img,-BLEED,L.sky.y,w+2*BLEED,L.sky.h);
+  c.textAlign="center";c.textBaseline="alphabetic";
+  if(L.legend){
+    c.fillStyle=t.stone;c.fillRect(-bleed,L.legend.y-.05,w+2*bleed,h-L.legend.y+.1);
+    c.fillStyle=contrast(t.stone,"#ffffff")>4.5?"#ffffff":"#1a1015";
+    if(L.legend.size){c.font=L.legend.font(L.legend.size);L.legend.lines.forEach((l,i)=>c.fillText(l,w/2,L.legend.y+2.2*u+L.legend.lh*(i+.77)))}
+  }
+  if(L.wifi){
+    const f=L.wifi,s=f.size;c.fillStyle=t.stone;c.fillRect(-bleed,f.y-.05,w+2*bleed,h-f.y+.1);c.fillStyle=contrast(t.stone,"#ffffff")>4.5?"#ffffff":"#1a1015";c.textAlign="left";
+    f.rows.forEach((row,i)=>{let x=(w-row.reduce((a,b)=>a+f.wide(s,b),0)-(row.length-1)*s*1.6)/2;const y=f.y+(L.legend?.6:1.5)*u+f.lh*(i+.74);
+      for(const[a,v]of row){c.font=f.lab(s);c.globalAlpha=.8;c.fillText(a,x,y);c.globalAlpha=1;x+=c.measureText(a).width+s*.5;c.font=f.val(s);c.fillText(v,x,y);x+=c.measureText(v).width+s*1.6}});
+    c.textAlign="center";
+  }
+  if(L.logo){const l=L.logo;if(l.p){c.fillStyle="#ffffff";c.beginPath();c.roundRect(l.x-l.p*1.4,l.y-l.p,l.w+l.p*2.8,l.h+l.p*2,1.6*u);c.fill()}c.drawImage(logo,l.x,l.y,l.w,l.h)}
+  if(L.title){
+    c.fillStyle=t.ink;c.font=L.title.font(L.title.size);
+    L.title.lines.forEach((l,i)=>{const last=i===L.title.lines.length-1&&L.title.star,x=w/2-(last?L.title.star/2:0),y=L.title.y+L.title.lh*(i+.8);
+      c.fillStyle=t.ink;c.fillText(l,x,y);
+      if(last){const s=L.title.star*.82;sparkles(c,l?x+c.measureText(l).width/2+L.title.star*.18:w/2-s/2,y-L.title.size*.78,s,t.spark)}});
+  }
+  if(L.line){c.fillStyle=t.ink;c.font=L.line.font(L.line.size);L.line.lines.forEach((l,i)=>c.fillText(l,w/2,L.line.y+L.line.lh*(i+.78)))}
+  const q=L.qr;c.fillStyle="#ffffff";c.beginPath();c.roundRect(q.x,q.y,q.s,q.s,q.s*.05);c.fill();
+  c.fillStyle=qrInk(t);for(const[x,y,a,b]of modules(L))c.fillRect(x,y,a,b);
+  const{gw,gh,n}=readCode(),k=q.s/(n+8);
+  if(gw&&logoIn()){if(logo){const z=Math.min((gw-1)*k/logo.width,(gh-1)*k/logo.height);c.drawImage(logo,q.x+(q.s-logo.width*z)/2,q.y+(q.s-logo.height*z)/2,logo.width*z,logo.height*z)}}
+  else if(gw){const s=k*(gw-1);sparkles(c,q.x+(q.s-s)/2,q.y+(q.s-s)/2,s,lum(t.spark)<.3?t.spark:qrInk(t))}
+  c.restore();return L;
+}
+// The flat strip: tab, back upside down, front, base. Returns the layouts with their place on the strip.
+async function drawStrip(c,px,bleed){
+  const{w,h,base,tab}=SIZES[S.size],t=theme();
+  c.fillStyle="#ffffff";c.fillRect(-bleed,0,w+2*bleed,tab);
+  c.save();c.translate(w,tab+h);c.rotate(Math.PI);const back=await drawFace(c,1,px,bleed);c.restore();
+  c.save();c.translate(0,tab+h);const front=await drawFace(c,0,px,bleed);c.restore();
+  c.fillStyle=t.stone;c.fillRect(-bleed,tab+2*h-.05,w+2*bleed,base+.05);
+  return{front,back};
+}
+
+/* ---------- 3D ---------- */
+const view={yaw:-.5,pitch:.2,fold:1,to:null};
+const gl=$("gl").getContext("webgl",{antialias:true,preserveDrawingBuffer:false});
+const VS=`attribute vec3 p,n;attribute vec3 q;uniform mat4 m;varying vec3 P,N,Q;void main(){P=p;N=n;Q=q;gl_Position=m*vec4(p,1.);}`;
+// Light: one soft window light and the light of the room. Each point looks at both through the 4 panels of the card,
+// so shadows on the table, and the darker inside of the card, come from the real shape.
+const FS=`precision highp float;varying vec3 P,N,Q;uniform vec3 O[4],A[4],B[4],flat3;uniform sampler2D F,K;uniform float count;uniform int ground;uniform vec3 back;uniform vec2 turn;
+float hit(vec3 o,vec3 d){float v=1.;for(int i=0;i<4;i++){vec3 n=cross(A[i],B[i]);float k=dot(n,d);if(abs(k)<1e-5)continue;float t=dot(O[i]-o,n)/k;if(t<.004)continue;
+vec3 r=o+t*d-O[i];float a=dot(r,A[i])/dot(A[i],A[i]),b=dot(r,B[i])/dot(B[i],B[i]),s=.01+min(t,1.)*.09;
+v*=1.-smoothstep(-s,s,a)*smoothstep(-s,s,1.-a)*smoothstep(-s,s,b)*smoothstep(-s,s,1.-b);}return v;}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);vec4 h=fract(sin(vec4(dot(i,vec2(127.1,311.7)),dot(i+vec2(1,0),vec2(127.1,311.7)),dot(i+vec2(0,1),vec2(127.1,311.7)),dot(i+1.,vec2(127.1,311.7))))*43758.5);return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);}
+vec3 table(vec2 p){if(ground==0)return vec3(.80,.77,.73);if(ground==2)return vec3(.055,.05,.06);
+float plank=floor(p.y*.9),x=p.x*.55+plank*3.7;float g=noise(vec2(x*2.2,p.y*26.+noise(vec2(x*1.4,p.y*5.))*5.));float r=noise(vec2(x*.6,p.y*3.+plank*9.));
+vec3 c=mix(vec3(.36,.17,.075),vec3(.56,.31,.15),g*.55+r*.45);float e=abs(fract(p.y*.9)-.5);return c*(.72+.28*smoothstep(.5,.488,e))*(.93+.1*noise(vec2(plank*7.,1.)));}
+// The light and the table stay where they are, and the card turns on the table.
+vec3 spin(vec3 v){return vec3(v.x*turn.x-v.z*turn.y,v.y,v.x*turn.y+v.z*turn.x);}
+vec3 unspin(vec3 v){return vec3(v.x*turn.x+v.z*turn.y,v.y,v.z*turn.x-v.x*turn.y);}
+void main(){vec3 n=normalize(N),c;float id=Q.z;
+if(id<.5)c=vec3(.86,.85,.83);else if(id<1.5)c=pow(texture2D(F,Q.xy).rgb,vec3(2.2));else if(id<2.5)c=pow(texture2D(K,Q.xy).rgb,vec3(2.2));else if(id<3.5)c=flat3;else c=table(spin(P).xz);
+vec3 o=P+n*.004,L=normalize(unspin(vec3(-.6,1.2,1.05))),U=normalize(cross(L,vec3(0,1,0))),V=cross(L,U);
+vec3 u=normalize(cross(n,abs(n.y)<.9?vec3(0,1,0):vec3(1,0,0))),w=cross(n,u);
+float key=0.,sky=0.;
+for(int i=0;i<40;i++){float f=float(i);if(f>=count)break;float k=(f+.5)/count,a=f*2.39996;vec2 d=sqrt(k)*vec2(cos(a),sin(a));
+vec3 l=normalize(L+(U*d.x+V*d.y)*.3);key+=max(dot(n,l),0.)*hit(o,l);
+vec3 h=u*d.x+w*d.y+n*sqrt(1.-k);sky+=hit(o,h)*mix(.55,1.,smoothstep(-.3,.3,h.y));}
+key/=count;sky/=count;
+vec3 r=c*(key*vec3(.74,.72,.68)+sky*vec3(.40,.405,.41)+.10);
+if(id>3.5){float d=length(P.xz);r=mix(r,back,smoothstep(2.6,6.5,d));}
+gl_FragColor=vec4(pow(clamp(r,0.,1.),vec3(1./2.2)),1.);}`;
+// What shows behind the table, in light values. It is the table's own tone, so the table has no hard edge.
+const TABLES={light:[0,[.74,.71,.67]],wood:[1,[.33,.18,.095]],dark:[2,[.05,.046,.055]]};
+let G=null;
+function startGL(){
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o)||"shader");return o};
+  const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error("link");
+  gl.useProgram(p);gl.enable(gl.DEPTH_TEST);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  ["p","n","q"].forEach((a,i)=>{const l=gl.getAttribLocation(p,a);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,36,i*12)});
+  const aniso=gl.getExtension("EXT_texture_filter_anisotropic");
+  const tex=[0,1].map(i=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    return t});
+  const at=n=>gl.getUniformLocation(p,n);
+  gl.uniform1i(at("F"),0);gl.uniform1i(at("K"),1);
+  G={at:Object.fromEntries(["m","O","A","B","flat3","count","ground","back","turn"].map(n=>[n,at(/[OAB]/.test(n)?n+"[0]":n)])),tex};
+}
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const ease=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+// The card at any moment of the fold. 1 unit = 100 mm. y is up, z comes to you, the top fold is at z = 0.
+// Each panel: where it starts and its angle in the side view. fold 0 is the flat sheet, 1 is the card on the table.
+function shape(fold){
+  const s=SIZES[S.size],w=s.w/100,h=s.h/100,b=s.base/100,tab=s.tab/100,end=Math.PI/2-Math.asin(b/2/h);
+  const phi=end*ease(0,.75,fold),turnTab=(Math.PI-end-.02)*ease(.2,.7,fold),turnBase=(Math.PI-end)*ease(.4,1,fold);
+  const panel=(z,y,sign,angle,len,id,tag,t0,t1)=>({y,z,sign,t0,t1,dy:Math.sin(angle),dz:sign*Math.cos(angle),len,id,ny:Math.cos(angle),nz:-sign*Math.sin(angle),w,tag});
+  const y=0,front=panel(0,y,1,-phi,h,1,"front",2*phi,turnBase),back=panel(0,y,-1,-phi,h,2,"back",2*phi,turnTab);
+  const base=panel(front.z+front.dz*h,y+front.dy*h,1,-phi-turnBase,b,3,"base",turnBase,0),tb=panel(back.z+back.dz*h,y+back.dy*h,-1,-phi-turnTab,tab,0,"tab",turnTab,0);
+  const all=[front,back,base,tb],low=Math.min(...all.flatMap(p=>[p.y,p.y+p.dy*p.len]))-.006;
+  all.forEach(p=>p.y-=low);
+  if(fold===1)tb.y+=.0045; // the tab lies on the base, inside
+  return all;
+}
+// Each panel has the thickness of the paper. At a fold, the inside is shorter than the outside, so panels never cross.
+function mesh(panels){
+  const v=[],T=.0035,quad=(a,b,c,d,n,uv,id)=>{for(const[p,i]of[[a,0],[b,1],[c,2],[a,0],[c,2],[d,3]])v.push(...p,...n,...uv[i],id)};
+  const none=[[0,0],[0,0],[0,0],[0,0]];
+  for(const p of panels){
+    const i0=T*Math.tan(p.t0/2),i1=p.len-T*Math.tan(p.t1/2),x=p.w/2,x2=p.tag==="tab"?x*.86:x,at=(X,l,o)=>[X,p.y+p.dy*l+p.ny*o,p.z+p.dz*l+p.nz*o],n=[0,p.ny,p.nz],m=[0,-p.ny,-p.nz];
+    // Outside, printed. Seen from outside, the back has its left at +x.
+    const L=p.sign>0?0:1,R=1-L;
+    quad(at(-x,0,0),at(x,0,0),at(x2,p.len,0),at(-x2,p.len,0),n,[[L,1],[R,1],[R,0],[L,0]],p.id);
+    quad(at(-x,i0,-T),at(x,i0,-T),at(x2,i1,-T),at(-x2,i1,-T),m,none,0);
+    quad(at(x,0,0),at(x,i0,-T),at(x2,i1,-T),at(x2,p.len,0),[1,0,0],none,0);
+    quad(at(-x,0,0),at(-x,i0,-T),at(-x2,i1,-T),at(-x2,p.len,0),[-1,0,0],none,0);
+    if(!p.t1)quad(at(-x2,p.len,0),at(x2,p.len,0),at(x2,p.len,-T),at(-x2,p.len,-T),[0,p.dy,p.dz],none,0);
+  }
+  const g=14;quad([-g,0,-g],[g,0,-g],[g,0,g],[-g,0,g],[0,1,0],none,4);
+  return new Float32Array(v);
+}
+function render(W,H,count){
+  const panels=shape(view.fold),k=ease(.1,.9,view.fold),fov=.5,aspect=W/H;
+  const ends=i=>panels.flatMap(p=>i?[p.z,p.z+p.dz*p.len]:[p.y,p.y+p.dy*p.len]),[y0,y1,z0,z1]=[0,1].flatMap(i=>[Math.min(...ends(i)),Math.max(...ends(i))]);
+  const R=Math.hypot(panels[0].w,y1-y0,z1-z0)*.47;
+  const pitch=Math.min(1.5,view.pitch+(1-k)*.62),e=1/Math.tan(fov/2),n=.1,far=60;
+  const mid=[0,(y0+y1)*.49,(z0+z1)/2],z=[Math.sin(view.yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(view.yaw)*Math.cos(pitch)],x=unit(cross([0,1,0],z)),y=cross(z,x);
+  // Far enough that each corner of each panel stays inside the picture, with a small margin.
+  const corners=panels.flatMap(p=>[0,p.len].flatMap(l=>[-1,1].map(s=>sub([s*p.w/2,p.y+p.dy*l,p.z+p.dz*l],mid))));
+  const dist=Math.max(R/Math.sin(fov/2)/Math.min(1,aspect*1.08),...corners.map(q=>dot(q,z)+e/.95*Math.max(Math.abs(dot(q,y)),Math.abs(dot(q,x))/aspect)));
+  const eye=mid.map((v,i)=>v+z[i]*dist);
+  const V=[x,y,z],P=[[e/aspect,0,0,0],[0,e,0,0],[0,0,(far+n)/(n-far),2*far*n/(n-far)],[0,0,-1,0]];
+  const M=new Float32Array(16),VM=[...V.map(a=>[...a,-dot(a,eye)]),[0,0,0,1]];
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++)M[c*4+r]=P[r].reduce((t,v,i)=>t+v*VM[i][c],0);
+  const[id,back]=TABLES[S.table],dir=p=>[0,p.dy*p.len,p.dz*p.len],flat=rgb(theme().stone).map(v=>(v/255)**2.2);
+  gl.viewport(0,0,W,H);gl.clearColor(...back.map(v=>v**(1/2.2)),1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix4fv(G.at.m,false,M);gl.uniform2f(G.at.turn,Math.cos(view.yaw),Math.sin(view.yaw));gl.uniform3fv(G.at.flat3,flat);gl.uniform3fv(G.at.back,back);gl.uniform1i(G.at.ground,id);gl.uniform1f(G.at.count,count);
+  gl.uniform3fv(G.at.O,panels.flatMap(p=>[-p.w/2,p.y-p.ny*.00175,p.z-p.nz*.00175]));gl.uniform3fv(G.at.A,panels.flatMap(p=>[p.w,0,0]));gl.uniform3fv(G.at.B,panels.flatMap(dir));
+  const v=mesh(panels);gl.bufferData(gl.ARRAY_BUFFER,v,gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,v.length/9);
+}
+// The two sides as pictures for the 3D view. Square, so that every phone can make small versions of them.
+async function paint(size){
+  const{w,h}=SIZES[S.size],max=gl.getParameter(gl.MAX_TEXTURE_SIZE),n=Math.min(size,max>=2048?2048:1024),done=[];
+  for(const side of[0,1]){const c=newCanvas(n,n),x=c.getContext("2d");x.scale(n/w,n/h);await drawFace(x,side,n);done.push(c)}
+  return()=>{gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);done.forEach((c,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,G.tex[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+    gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)})};
+}
+
+/* ---------- Files ---------- */
+const blobOf=(c,type,q)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error("no picture")),type,q));
+// A one-page PDF. The picture is 400 dots per inch, and the QR on top of it is made of real shapes, so it prints sharp.
+async function makePDF(){
+  const s=SIZES[S.size],{w,h,base,tab}=s,total=tab+2*h+base,[pw,ph]=PAPERS[S.paper],x0=(pw-w)/2,y0=(ph-total)/2,d=400/25.4,t=theme(),W=T[lang].sheet;
+  const c=newCanvas((w+2*BLEED)*d,(total-tab)*d),x=c.getContext("2d");
+  x.scale(c.width/(w+2*BLEED),c.height/(total-tab));x.translate(BLEED,-tab);
+  const L=await drawStrip(x,Math.round(w*d),BLEED);
+  const jpg=new Uint8Array(await(await blobOf(c,"image/jpeg",.95)).arrayBuffer());
+  const mm=72/25.4,N=v=>(+v.toFixed(3)).toString(),X=v=>N((x0+v)*mm),Y=v=>N((ph-y0-v)*mm); // strip mm to page points, y up
+  const col=(hex,op)=>rgb(hex).map(v=>N(v/255)).join(" ")+" "+op;
+  const esc=s=>s.replace(/[’‘]/g,"'").replace(/[\\()]/g,"\\$&"),text=(v,x,y,size,al=0)=>{const wd=v.length*size*.5/mm;return`BT /F1 ${size} Tf ${X(x-al*wd)} ${Y(y)} Td (${esc(v)}) Tj ET`};
+  const line=(a,b,c2,d2)=>`${X(a)} ${Y(b)} m ${X(c2)} ${Y(d2)} l S`;
+  const out=[`q ${N((w+2*BLEED)*mm)} 0 0 ${N((total-tab)*mm)} ${X(-BLEED)} ${Y(total)} cm /I Do Q`,col(qrInk(t),"rg")];
+  const box=(a,b,c2,d2)=>out.push(`${X(a)} ${Y(b+d2)} ${N(c2*mm)} ${N(d2*mm)} re`);
+  modules(L.front).forEach(([a,b,c2,d2])=>box(a,tab+h+b,c2,d2));
+  modules(L.back).forEach(([a,b,c2,d2])=>box(w-a-c2,tab+h-b-d2,c2,d2)); // turned half a circle
+  out.push("f","0 g 0 G .4 w");
+  // Cut marks at the four corners, the outline of the glue tab, and a dashed mark at each fold
+  const m=Math.min(4,y0-3),in1=w*.07;
+  for(const a of[0,w])out.push(line(a,total+.6,a,total+m));
+  for(const[a,g]of[[-BLEED-1,-1],[w+BLEED+1,1]])out.push(line(a,total,a+5*g,total),line(a,tab,a+2*g,tab));
+  out.push(line(0,tab,in1,0),line(in1,0,w-in1,0),line(w-in1,0,w,tab),text(W.glue,w/2,tab*.6,9,.5));
+  out.push("[3 2] 0 d");
+  const folds=[tab,tab+h,tab+2*h];
+  for(const f of folds)out.push(line(-BLEED-1,f,-BLEED-9,f),line(w+BLEED+1,f,w+BLEED+9,f));
+  out.push("[] 0 d");
+  for(const f of folds)out.push(text(W.fold,w+BLEED+11,f+1,8));
+  out.push(text(W.cut,w+BLEED+8,total+1,8));
+  // How to make it, in the margin, and a ruler to check the printed size
+  let y=tab+12;const left=-x0+6,wide=x0-BLEED-8;
+  const wrap=(v,size)=>{const n=Math.floor(wide*mm/(size*.52)),r=[];let l="";for(const k of v.split(" ")){if(l&&(l+" "+k).length>n){r.push(l);l=k}else l=l?l+" "+k:k}return[...r,l]};
+  T[lang].steps.forEach((v,i)=>{wrap(i+1+". "+v,8).forEach(l=>{out.push(text(l,left,y,8));y+=4});y+=2.5});
+  y=tab+h+14;const r=Math.min(50,wide);if(r===50){out.push(line(left,y,left+50,y),line(left,y-1.5,left,y+1.5),line(left+50,y-1.5,left+50,y+1.5));y+=6;wrap(W.rule,8).forEach(l=>{out.push(text(l,left,y,8));y+=4})}
+  // The file itself
+  const bytes=v=>Uint8Array.from(v,k=>k.charCodeAt(0)&255),parts=[],at=[];let size=0;
+  const add=v=>{const b=typeof v==="string"?bytes(v):v;parts.push(b);size+=b.length},obj=(i,...v)=>{at[i]=size;add(i+" 0 obj\n");v.forEach(add);add("\nendobj\n")};
+  const body=out.join("\n");
+  add("%PDF-1.4\n%\xe2\xe3\xcf\xd3\n");
+  obj(1,"<</Type/Catalog/Pages 2 0 R/ViewerPreferences<</PrintScaling/None>>>>");obj(2,"<</Type/Pages/Kids[3 0 R]/Count 1>>");
+  obj(3,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${N(pw*mm)} ${N(ph*mm)}]/Contents 4 0 R/Resources<</XObject<</I 5 0 R>>/Font<</F1 6 0 R>>>>>>`);
+  obj(4,`<</Length ${body.length}>>\nstream\n`,body,"\nendstream");
+  obj(5,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>\nstream\n`,jpg,"\nendstream");
+  obj(6,"<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>");
+  const start=size;add("xref\n0 7\n0000000000 65535 f \n"+at.slice(1).map(v=>String(v).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<</Size 7/Root 1 0 R>>\nstartxref\n${start}\n%%EOF`);
+  return new Blob(parts,{type:"application/pdf"});
+}
+async function facePNG(side){
+  const{w,h}=SIZES[S.size],d=400/25.4,c=newCanvas(w*d,h*d),x=c.getContext("2d");x.scale(c.width/w,c.height/h);await drawFace(x,side,c.width);return blobOf(c,"image/png");
+}
+async function scenePNG(){
+  const c=$("gl"),W=c.width,H=c.height;(await paint(2048))();
+  c.width=c.height=1600;render(1600,1600,40);const b=blobOf(c,"image/png"); // read at once, before the browser clears it
+  const r=await b;c.width=W;c.height=H;look();return r;
+}
+async function save(name,blob){
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
+
+/* ---------- Your choices ---------- */
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("card."+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("card."+k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem("card."+k)}catch{}}};
+const known=l=>Object.hasOwn(T,l);
+let lang=[store.get("lang",""),...(navigator.languages??[]).map(l=>l.split("-")[0].toLowerCase()),"en"].find(known),tab=0;
+const fresh=()=>({city:"",area:"",hotel:{},net:"",key:"",same:false,sides:[lang,lang==="en"?"es":"en"].map(l=>({lang:l,set:0,pick:0})),logo:"",logoAt:"top",logoSize:11,plate:false,theme:"dusk",ownA:"#1f4d3a",ownInk:"#fff6df",font:"poster",sparks:"title",sky:true,size:"m",paper:"a4",table:"light"});
+// Saved choices can be old or changed by hand, so each one is checked.
+function clean(o){
+  const d=fresh(),is=(k,list)=>list.includes(o?.[k])?o[k]:d[k],str=(v,n)=>typeof v==="string"?v.slice(0,n):undefined,hex=k=>/^#[0-9a-f]{6}$/i.test(o?.[k])?o[k]:d[k];
+  const size=is("size",Object.keys(SIZES));
+  return{city:str(o?.city,40)??"",area:str(o?.area,40)??"",hotel:Object.fromEntries(FIELDS.map(k=>[k,str(o?.hotel?.[k],LIMITS[k]??300)??""])),net:str(o?.net,32)??"",key:"",same:!!o?.same,
+    sides:d.sides.map((s,i)=>{const x=o?.sides?.[i];return{lang:known(x?.lang)?x.lang:s.lang,set:[0,1,2,3,4].includes(x?.set)?x.set:0,pick:[-1,0,1,2].includes(x?.pick)?x.pick:0,title:str(x?.title,60),line:str(x?.line,130),legend:str(x?.legend,90)}}),
+    logo:/^data:image\/png;base64,/.test(o?.logo)?o.logo:"",logoAt:is("logoAt",["top","qr"]),logoSize:Math.min(20,Math.max(6,+o?.logoSize||11)),plate:!!o?.plate,theme:is("theme",[...Object.keys(THEMES),"own"]),ownA:hex("ownA"),ownInk:hex("ownInk"),
+    font:is("font",Object.keys(FONTS)),sparks:is("sparks",["title","qr","off"]),sky:o?.sky??true?true:false,size,paper:SIZES[size].papers.includes(o?.paper)?o.paper:SIZES[size].papers[0],table:is("table",Object.keys(TABLES))};
+}
+let S=clean(store.get("design",null));
+
+/* ---------- The page ---------- */
+let sheetOn=!gl,job=0,later=0,frame=0;
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function look(count=12){ // draws the 3D view, quick while it moves and finer when it stops
+  if(!G||sheetOn)return;
+  cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
+    const c=$("gl"),r=Math.min(devicePixelRatio||1,2)*(count<20?.75:1),W=Math.max(1,Math.round(c.clientWidth*r)),H=Math.max(1,Math.round(c.clientHeight*r));
+    if(c.width!==W||c.height!==H){c.width=W;c.height=H}
+    render(W,H,count);
+    if(count<20){clearTimeout(later);later=setTimeout(()=>look(36),160)}
+  });
+}
+async function drawSheet(){
+  const c=$("sheet"),{w,h,base,tab}=SIZES[S.size],k=5,o=newCanvas(w*k,(tab+2*h+base)*k),x=o.getContext("2d");
+  x.scale(k,k);await drawStrip(x,w*k,0);
+  x.strokeStyle="rgba(255,255,255,.9)";x.lineWidth=.5;x.setLineDash([2,1.5]);for(const y of[tab+h,tab+2*h]){x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke()}
+  c.width=o.width;c.height=o.height;c.getContext("2d").drawImage(o,0,0);
+}
+async function drawPeek(){
+  const{w,h}=SIZES[S.size],c=$("peek").firstElementChild,o=newCanvas(w*2.4,h*2.4),x=o.getContext("2d");x.scale(o.width/w,o.height/h);
+  await drawFace(x,S.same?0:tab,o.width);c.width=o.width;c.height=o.height;c.getContext("2d").drawImage(o,0,0);
+}
+let fine=0;
+async function redraw(){ // after any change of the design
+  const me=++job;store.set("design",{...S,key:""}); // the Wi-Fi password is never saved
+  if(S.logo!==cache.src){cache.src=S.logo;cache.logo=S.logo?await loadImage(S.logo).catch(()=>null):null;cache.pale=cache.logo&&pale(cache.logo)}
+  const lost=cache.logo&&!logoIn()&&faint(cache.logo,S.plate?"#ffffff":theme().a)?T[lang].logolost:"";
+  $("logopale").textContent=logoIn()&&cache.pale?T[lang].logopale:lost;
+  const L=layout(newCanvas(1,1).getContext("2d"),S.same?0:tab);
+  const both=[0,1].map(i=>layout(newCanvas(1,1).getContext("2d"),i).qr.s),least=Math.min(...both),n=readCode().n;
+  $("qrsize").textContent=T[lang].qrsize(Math.round(L.qr.s*n/(n+8)));
+  $("qrwarn").textContent=least*n/(n+8)<24||least/(n+8)<SQUARE?T[lang].qrsmall:"";
+  // How much of the QR is used, for the side with less room
+  const top=Math.min(...[0,1].map(i=>layout(newCanvas(1,1).getContext("2d"),i,1,true).qr.s)),cap=holds(Math.floor(top/SQUARE)-8,level()),used=new TextEncoder().encode(address()).length;
+  $("room").textContent=used>cap?"":T[lang].room(Math.round(used/cap*100));$("bar").style.width=Math.min(100,used/cap*100)+"%";$("bar").closest(".meter").classList.toggle("over",used>cap);$("full").textContent=used>cap?T[lang].full(used-cap):"";
+  const t=theme();$("pale").textContent=S.theme==="own"&&Math.min(contrast(t.ink,t.a),contrast(t.ink,t.b))<4.5?T[lang].pale:lost;
+  drawPeek();
+  if(sheetOn)await drawSheet();
+  if(G){const up=await paint(1024);if(me!==job)return;up();look();
+    clearTimeout(fine);fine=setTimeout(async()=>{const up=await paint(2048);if(me===job){up();look(36)}},350)}
+}
+function turn(yaw,pitch=.2,fold=null){
+  setSheet(false);cancelAnimationFrame(view.to);
+  const from={...view},t0=performance.now(),ms=still?0:650;
+  let dy=(yaw-from.yaw)%(2*Math.PI);if(dy>Math.PI)dy-=2*Math.PI;if(dy<-Math.PI)dy+=2*Math.PI;
+  const step=now=>{const k=ms?ease(0,1,(now-t0)/ms):1;view.yaw=from.yaw+dy*k;view.pitch=from.pitch+(pitch-from.pitch)*k;if(fold!==null)setFold(from.fold+(fold-from.fold)*k);look();if(k<1)view.to=requestAnimationFrame(step)};
+  step(t0);
+}
+function setFold(f){view.fold=f;$("fold").value=Math.round(f*100)}
+function press(id){for(const b of["front","side","back","sheet"])$("v-"+b).setAttribute("aria-pressed","v-"+b===id)}
+function setSheet(on){if(!gl)on=true;sheetOn=on;$("gl").hidden=on;$("sheet").hidden=!on}
+const SPOTS={front:[-.42,.2],side:[-1.25,.24],back:[Math.PI-.42,.2]};
+function go(spot){press("v-"+spot);turn(...SPOTS[spot],1)}
+// A row of buttons where one is chosen
+function choose(box,items,now,pick,inside){
+  $(box).replaceChildren(...items.map(([id,label])=>{const b=document.createElement("button");b.type="button";b.id=box+"-"+id;if(inside)inside(b,id,label);else b.textContent=label;b.setAttribute("aria-pressed",id===now);
+    b.onclick=()=>{pick(id);panel();$(b.id)?.focus();redraw()};return b}));
+}
+function panel(){ // puts the choices on the page
+  const t=T[lang],side=S.sides[S.same?0:tab],r=READY[side.lang],w=words(S.same?0:tab),city=place(S.city);
+  document.documentElement.lang=lang;document.title=t.h1;
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  document.querySelectorAll("[data-a]").forEach(e=>e.setAttribute("aria-label",t[e.dataset.a]));
+  for(const l of["en","es"]){$(l).setAttribute("aria-pressed",l===lang);$("s-"+l).setAttribute("aria-pressed",l===side.lang)}
+  $("city").placeholder=t.hintCity;$("area").placeholder=t.hintArea;
+  $("tabs").hidden=S.same;for(const i of[0,1])$("t-"+i).setAttribute("aria-pressed",i===tab);
+  const put=(id,v)=>{if($(id).value!==v)$(id).value=v};
+  for(const k of FIELDS){put("h-"+k,S.hotel[k]??"");$("h-"+k).placeholder=t.hints[k]}
+  for(const k of LINKS){const v=(S.hotel[k]??"").trim();$("e-"+k).textContent=!v||detail(k)?"":v.length>LONGEST?t.longlink:k==="map"&&link(v)?t.badmap:t.badlink}
+  // Text that can't go in the QR never goes away in silence
+  for(const k in LIMITS){const v=detail(k);$("e-"+k).textContent=v===plain(S.hotel[k])?"":t.lost(v)}
+  for(const k of["city","area"]){const v=place(S[k]);$("e-"+k).textContent=v===plain(S[k])?"":t.lost(v)}
+  put("w-net",S.net);put("w-key",S.key);$("details").hidden=!detail("hotel");$("namehint").hidden=!!detail("hotel");if(detail("hotel"))$("nocity").textContent=t.nearby;$("try").href=address();
+  put("city",S.city);put("area",S.area);put("title",w.title);put("line",w.line);put("legend",w.legend);put("own-a",S.ownA);put("own-ink",S.ownInk);put("logosize",String(S.logoSize));
+  $("same").checked=S.same;$("sky").checked=S.sky;$("plate").checked=S.plate;
+  choose("presets",r.sets.map((f,i)=>[i,f(city,detail("hotel"))[0]]),side.title===undefined&&side.line===undefined?side.set:-1,i=>{side.set=i;delete side.title;delete side.line});
+  choose("legends",[...r.legends.map((l,i)=>[i,l]),[-1,t.none]],side.legend===undefined?side.pick:-2,i=>{side.pick=i;delete side.legend});
+  choose("tables",Object.entries(t.tables),S.table,k=>S.table=k);
+  choose("fonts",Object.entries(t.fonts),S.font,k=>S.font=k,(b,k,l)=>{b.textContent=l;b.style.fontFamily=`"${FONTS[k][0]}",serif`;b.style.fontWeight=FONTS[k][1]});
+  choose("logoats",Object.entries(t.logoats),S.logoAt,k=>S.logoAt=k);$("logotop").hidden=logoIn();
+  choose("sparks",Object.entries(t.sparkles).filter(([k])=>k!=="qr"||!logoIn()),sparkAt(),k=>S.sparks=k);
+  choose("themes",Object.entries(t.themes),S.theme,k=>S.theme=k,(b,k,l)=>{const i=document.createElement("i"),c=THEMES[k]??{a:S.ownA,b:S.ownA,stone:S.ownInk};i.style.background=`linear-gradient(${c.a},${c.b} 74%,${c.stone} 74%)`;b.append(i,l)});
+  choose("sizes",Object.entries(t.sizes),S.size,k=>{S.size=k;if(!SIZES[k].papers.includes(S.paper))S.paper=SIZES[k].papers[0]},(b,k,l)=>{const m=document.createElement("small"),s=SIZES[k];m.textContent=t.sizeline(s.w,s.h,s.papers.map(p=>t.papers[p]).join(t.or));b.append(l,m)});
+  choose("papers",SIZES[S.size].papers.map(p=>[p,t.papers[p]]),S.paper,k=>S.paper=k);
+  $("own").hidden=S.theme!=="own";$("pick").textContent=S.logo?t.changelogo:t.addlogo;$("nologo").hidden=$("logomore").hidden=!S.logo;
+  $("pdfon").textContent="PDF, "+t.papers[S.paper];$("facename").textContent=t.pngface(S.same?0:tab);
+  $("steps").replaceChildren(...t.steps.map(s=>{const l=document.createElement("li");l.textContent=s;return l}));
+  $("said").textContent="";
+}
+const change=f=>{f();panel();redraw()};
+for(const k of FIELDS)$("h-"+k).oninput=()=>change(()=>S.hotel[k]=$("h-"+k).value);
+$("w-net").oninput=()=>change(()=>S.net=$("w-net").value);$("w-key").oninput=()=>change(()=>S.key=$("w-key").value);
+for(const id of["city","area"])$(id).oninput=()=>change(()=>S[id]=$(id).value);
+for(const id of["title","line","legend"])$(id).oninput=()=>{
+  const e=$(id),at=e.selectionStart;
+  if(e.value.includes("\n")){e.value=e.value.replace(/\n/g," ");e.setSelectionRange(at,at)} // the cursor stays where you type
+  change(()=>S.sides[S.same?0:tab][id]=e.value);
+};
+for(const id of["same","sky","plate"])$(id).onchange=()=>change(()=>S[id]=$(id).checked);
+for(const l of["en","es"]){
+  $(l).onclick=()=>{lang=l;store.set("lang",l);panel();redraw()};
+  $("s-"+l).onclick=()=>change(()=>{const s=S.sides[S.same?0:tab];s.lang=l;delete s.title;delete s.line;delete s.legend});
+}
+for(const i of[0,1])$("t-"+i).onclick=()=>{tab=i;panel();redraw();if(!sheetOn)go(i?"back":"front")};
+$("own-a").oninput=()=>{S.ownA=$("own-a").value;redraw()};$("own-ink").oninput=()=>{S.ownInk=$("own-ink").value;redraw()};
+$("logosize").oninput=()=>{S.logoSize=+$("logosize").value;redraw()};
+$("logofile").onchange=async()=>{
+  const f=$("logofile").files[0];if(!f)return;
+  $("logobad").textContent="";const url=URL.createObjectURL(f);
+  try{ // keep a PNG of 1200 dots at most: sharp enough, and small enough to remember
+    const i=await loadImage(url),w=i.naturalWidth||i.width||600,h=i.naturalHeight||i.height||600,k=Math.min(1200/Math.max(w,h),f.type==="image/svg+xml"?1e9:1),c=newCanvas(Math.max(1,w*k),Math.max(1,h*k));
+    c.getContext("2d").drawImage(i,0,0,c.width,c.height);const png=trim(c).toDataURL("image/png");change(()=>S.logo=png);
+  }catch{$("logobad").textContent=T[lang].logobad}
+  URL.revokeObjectURL(url);$("logofile").value="";
+};
+$("nologo").onclick=()=>{change(()=>S.logo="");$("logofile").focus()};
+$("fold").oninput=()=>{setSheet(false);press("");cancelAnimationFrame(view.to);view.fold=$("fold").value/100;look()};
+for(const s in SPOTS)$("v-"+s).onclick=()=>go(s);
+$("v-sheet").onclick=()=>{setSheet(true);press("v-sheet");drawSheet()};
+$("gl").onpointerdown=e=>{
+  const c=$("gl");try{c.setPointerCapture(e.pointerId)}catch{}cancelAnimationFrame(view.to);let x=e.clientX,y=e.clientY;
+  c.onpointermove=m=>{view.yaw-=(m.clientX-x)*.009;view.pitch=Math.min(1.2,Math.max(.03,view.pitch+(m.clientY-y)*.006));x=m.clientX;y=m.clientY;press("");look()};
+  c.onpointerup=c.onpointercancel=()=>{c.onpointermove=null};
+};
+$("gl").onkeydown=e=>{
+  const k={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(!k)return;
+  e.preventDefault();cancelAnimationFrame(view.to);view.yaw+=k[0];view.pitch=Math.min(1.2,Math.max(.03,view.pitch+k[1]));press("");look();
+};
+const fileName=(what,ext)=>["card",place(S.city).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),what].filter(Boolean).join("-")+"."+ext;
+async function keep(name,make){
+  if(tooLong()){$("said").textContent=$("full").textContent;return}
+  $("said").textContent=T[lang].working;
+  try{await save(name,await make());$("said").textContent=T[lang].saved(name)}catch(e){$("said").textContent=T[lang].failed;console.error(e)}
+}
+$("pdf").onclick=()=>keep(fileName(S.paper,"pdf"),makePDF);
+$("png3d").onclick=()=>keep(fileName("3d","png"),scenePNG);
+$("pngface").onclick=()=>{const s=S.same?0:tab;keep(fileName(s?"back":"front","png"),()=>facePNG(s))};
+$("reset").onclick=()=>{store.del("design");S=fresh();tab=0;panel();redraw();if(gl)go("front")};
+
+if(gl){try{startGL()}catch(e){console.error(e);G=null}}
+if(!G){sheetOn=true;$("nogl").hidden=false;$("see").hidden=true;$("png3d").hidden=true;for(const s in SPOTS)$("v-"+s).hidden=true}
+$("gl").addEventListener("webglcontextlost",e=>e.preventDefault());
+$("gl").addEventListener("webglcontextrestored",()=>{startGL();redraw()});
+$("peek").onclick=()=>{document.querySelector(".stage").scrollIntoView({behavior:still?"auto":"smooth"});$(sheetOn?"v-sheet":"gl").focus({preventScroll:true})};
+if(globalThis.IntersectionObserver)new IntersectionObserver(([e])=>$("peek").hidden=e.isIntersecting||e.boundingClientRect.top>0).observe(document.querySelector(".stage"));
+addEventListener("resize",()=>look());
+setSheet(sheetOn);press(sheetOn?"v-sheet":"v-front");panel();
+// Text on a canvas needs its fonts first. If they don't come, the card uses the phone's own.
+const fonts=Object.values(FONTS).map(([f,w])=>`${w} 40px "${f}"`).concat('500 40px "Figtree"','500 40px "IBM Plex Mono"');
+Promise.race([Promise.all(fonts.map(f=>document.fonts.load(f,"Aéñ¿"))),new Promise(r=>setTimeout(r,3000))]).catch(()=>{}).then(redraw).then(()=>{
+  if(G){view.yaw=-.42;if(!still){view.fold=0;turn(-.42,.2,1)}}
+});
+document.fonts.addEventListener?.("loadingdone",()=>redraw());
+}
+</script>
+</body>
+</html>
