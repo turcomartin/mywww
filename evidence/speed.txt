@@ -1,0 +1,15 @@
+SPEED hotel now fast4g ready ms 551 all 559,551,433,564,507 first text 440 on first screen true button y over time [[433,494]] cls 0.001 fonts 7 page kB 14.6
+SPEED hotel now fast3g ready ms 877 all 852,877,867,887,886 first text 680 on first screen true button y over time [[867,494]] cls 0.228 fonts 7 page kB 14.6
+SPEED hotel now slow3g ready ms 2499 all 2511,2441,2502,2499,2455 first text 2140 on first screen true button y over time [[2502,494]] cls 0.911 fonts 7 page kB 14.6
+SPEED hotel before fast4g ready ms 771 all 771,805,804,760,707 first text 580 on first screen false button y over time [[804,1988]] cls 0.911 fonts 7 page kB 14.2
+SPEED hotel before fast3g ready ms 1529 all 1563,1504,1529,1518,1581 first text 1364 on first screen false button y over time [[1529,1988]] cls 0.911 fonts 7 page kB 14.2
+SPEED hotel before slow3g ready ms 4475 all 4484,4475,4533,4371,4395 first text 4260 on first screen false button y over time [[4533,1988]] cls 0.911 fonts 7 page kB 14.2
+SPEED hotel main fast4g ready ms 720 all 720,3058,705,678,721 first text 604 on first screen false button y over time [[705,2014],[919,1990]] cls 0.932 fonts 7 page kB 10.7
+SPEED hotel main fast3g ready ms 1535 all 1550,1535,1520,1474,1550 first text 1384 on first screen false button y over time [[1520,2014],[2090,1990]] cls 0.932 fonts 7 page kB 10.7
+SPEED hotel main slow3g ready ms 4424 all 4424,4344,4467,4397,4454 first text 4256 on first screen false button y over time [[4467,2014],[7216,1990]] cls 0.932 fonts 7 page kB 10.7
+SPEED trip now fast4g ready ms 522 all 489,522,562,433,572 first text 460 on first screen true button y over time [[562,565]] cls 0.001 fonts 7 page kB 14.6
+SPEED trip now fast3g ready ms 906 all 958,894,929,873,906 first text 720 on first screen true button y over time [[929,565]] cls 0.910 fonts 7 page kB 14.6
+SPEED trip now slow3g ready ms 2448 all 2492,2443,2448,2452,2420 first text 2148 on first screen true button y over time [[2448,565]] cls 0.910 fonts 7 page kB 14.6
+SPEED trip main fast4g ready ms 682 all 690,669,682,681,723 first text 576 on first screen false button y over time [[682,1969],[809,1945]] cls 0.933 fonts 7 page kB 10.7
+SPEED trip main fast3g ready ms 1499 all 1493,1526,1499,1484,1500 first text 1352 on first screen false button y over time [[1499,1969],[2125,1945]] cls 0.933 fonts 7 page kB 10.7
+SPEED trip main slow3g ready ms 4397 all 4422,4371,4289,4397,4438 first text 4256 on first screen false button y over time [[4289,1969],[6929,1945]] cls 0.933 fonts 7 page kB 10.7
