@@ -11,7 +11,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#fffaf5,#1c0a17);--ink:light-dark(#3d0d1f,#fbe6d8);--soft:light-dark(#7b4a57,#cfa5a3);
 --line:light-dark(#e7c9bd,#53263a);--card:light-dark(#ffffff,#2a1021);
---wine:light-dark(#6a1a33,#f7b39b);--onwine:light-dark(#ffffff,#2a0d1c);--tram:#ffc62e;--ontram:#3d0d1f;--warn:light-dark(#a3123a,#ffb0a0);--stage:44svh}
+--wine:light-dark(#6a1a33,#f7b39b);--onwine:light-dark(#ffffff,#2a0d1c);--tram:#ffc62e;--ontram:#3d0d1f;--warn:light-dark(#a3123a,#ffb0a0);--stage:36svh}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -42,7 +42,17 @@ button,.file,select{font:600 16px/1.25 Figtree,system-ui,sans-serif;min-height:4
 #peek canvas{display:block;width:100%;height:100%;object-fit:cover}
 #logomore:not([hidden]){display:grid;gap:14px}
 .home{margin-inline-end:auto;display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600}
-.controls{padding:26px 20px 96px;display:grid;gap:40px}
+.controls{padding:14px 20px 96px;display:grid;gap:38px}
+/* What you can skip stays closed, one line each. */
+.folds{display:grid;gap:10px}.fold:not(#see){border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:0 16px}#see{margin-bottom:-14px}
+.fold summary{min-height:60px;padding:10px 0;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;cursor:pointer;list-style:none}.fold summary::-webkit-details-marker{display:none}#see summary{min-height:44px;padding:4px 0}
+.fold summary::after{content:"+";grid-area:1/2/3/3;font-size:24px;line-height:1}.fold[open]>summary::after{content:"–"}
+.fold small{color:var(--soft);font-size:14px;line-height:1.35}
+h3{font:600 17px/1.3 Figtree,system-ui,sans-serif;margin:0}
+.in{display:grid;gap:14px;padding:4px 0 18px}
+#stop{border:1.5px solid var(--warn);border-radius:12px;padding:14px 16px}#stop p{font-weight:600}#fixes{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+#fixes button{display:block;width:100%;min-height:44px;padding:6px 0;border:0;background:none;color:var(--warn);font-size:15px;text-align:start;text-decoration:underline;text-underline-offset:3px}
+#said:empty{margin-top:-14px;min-height:0}
 section{display:grid;gap:14px}
 .note{color:var(--soft);font-size:15px}
 .warn:empty{margin-top:-14px}
@@ -58,7 +68,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px;font-wei
 .tabs button{min-height:50px}
 .recs{display:grid;gap:10px}.recs legend{margin-bottom:0}.recs .f{position:relative}.recs .n{position:absolute;z-index:1;inset:12px auto auto 14px;width:24px;height:24px;border-radius:50%;background:var(--wine);color:var(--onwine);font-size:14px;line-height:24px;text-align:center}.recs .f:not(.sub) input{margin:0;padding-inline-start:48px}.recs .sub{padding-inline-start:48px}.recs .sub+.warn{padding-inline-start:48px}
 .f.sub span{font-size:14px}.f.sub input{min-height:44px;padding-block:8px;font-size:16px}
-.extra summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}.extra[open]{display:grid;gap:14px}.extra .f~.f{margin-top:14px}.extra .warn{margin-top:8px}.extra .warn:empty{margin:0}
+.extra summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
 .meter p{font-weight:600}.meter i{display:block;height:10px;margin-top:8px;border-radius:5px;background:var(--line);overflow:hidden}.meter b{display:block;height:100%;background:var(--wine)}.meter.over b{background:var(--warn)}
 .link{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;text-decoration:none}
 label.check{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:500;cursor:pointer}
@@ -69,10 +79,11 @@ label.check input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--w
 .swatches i{width:36px;height:44px;border-radius:6px;border:1.5px solid var(--line)}
 .sizes button{display:grid;text-align:start;gap:2px;width:100%;padding:12px 16px}.sizes{display:grid;gap:10px}
 .sizes small{font-size:14px;font-weight:400}
-.save button{width:100%;min-height:58px;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 18px}
-.save small{font-size:14px;font-weight:500;text-align:end}
+.save>button:not(#reset),#pics button{width:100%;min-height:58px;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 18px}
+.save button small{font-size:14px;font-weight:500;text-align:end}
 #pdf{background:var(--tram);border-color:var(--tram);color:var(--ontram)}
 #said{min-height:1.5em;font-weight:600}
+#reset{justify-self:start;border:0;background:none;padding:0;color:var(--soft);font-weight:500;text-decoration:underline;text-underline-offset:3px}
 ol{margin:0;padding-inline-start:1.3em;display:grid;gap:4px}
 
 @media(min-width:900px){
@@ -100,29 +111,23 @@ h1{font-size:44px}
 <div class="controls">
 <p class="warn" id="nogl" data-t="nogl" hidden></p>
 
-<section id="see"><h2 data-t="see"></h2>
+<details class="fold" id="see"><summary><h3 data-t="see"></h3><small data-t="seesub"></small></summary><div class="in">
 <label class="f" for="fold"><b data-t="foldit"></b><input id="fold" type="range" min="0" max="100" value="100"></label>
 <fieldset><legend data-t="table"></legend><div class="row" id="tables"></div></fieldset>
-</section>
+</div></details>
 
-<section><h2 data-t="where"></h2>
+<section id="start"><h2 data-t="where"></h2>
 <label class="f" for="h-hotel"><b data-t="h_hotel"></b><input type="text" id="h-hotel" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="e-hotel"></label><p class="warn" id="e-hotel" role="status"></p><p class="note" id="namehint" data-t="namehint"></p>
 <label class="f" for="city"><b data-t="city"></b><input type="text" id="city" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="e-city"></label><p class="warn" id="e-city" role="status"></p>
 <label class="f" for="area"><b data-t="area"></b> <span data-t="optional"></span><input type="text" id="area" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="e-area"></label><p class="warn" id="e-area" role="status"></p>
 <p class="note" id="nocity" data-t="nocity"></p>
+<p class="note" data-t="kept"></p>
+<div class="row" id="jumprow" hidden><button id="jump" data-t="jump"></button></div>
 </section>
 
-<section><h2 data-t="logo"></h2>
-<p class="note" data-t="logonote"></p>
-<div class="row"><span class="file"><span id="pick"></span><input type="file" id="logofile" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-a="addlogo"></span><button id="nologo" data-t="nologo" hidden></button></div>
-<div id="logomore" class="details" hidden><fieldset><legend data-t="logoat"></legend><div class="row" id="logoats"></div></fieldset>
-<div id="logotop"><label class="f" for="logosize"><b data-t="logosize"></b><input id="logosize" type="range" min="6" max="20" value="11"></label>
-<label class="check"><input type="checkbox" id="plate"><span data-t="plate"></span></label></div></div>
-<p class="warn" id="logopale" role="status"></p>
-<p class="warn" id="logobad" role="status"></p>
-</section>
-
-<section id="details" hidden><h2 data-t="know"></h2>
+<section id="extras"><h2 data-t="yours"></h2><p class="note" style="margin-top:-6px" data-t="yoursnote"></p>
+<div class="folds">
+<details class="fold" id="details" hidden><summary><h3 data-t="know"></h3><small data-t="knowsub"></small></summary><div class="in">
 <p class="note" data-t="knownote"></p>
 <label class="f" for="h-web"><b data-t="h_web"></b><input type="url" id="h-web" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="e-web"></label><p class="warn" id="e-web" role="status"></p>
 <label class="f" for="h-map"><b data-t="h_map"></b><input type="url" id="h-map" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="e-map"></label><p class="warn" id="e-map" role="status"></p>
@@ -137,28 +142,34 @@ h1{font-size:44px}
 <label class="f" for="h-r3"><b class="n">3</b><input type="text" id="h-r3" maxlength="60" autocomplete="off" aria-describedby="e-r3"></label><p class="warn" id="e-r3" role="status"></p>
 <label class="f sub" for="h-l3"><span data-t="linkto"></span><input type="url" id="h-l3" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="e-l3"></label><p class="warn" id="e-l3" role="status"></p>
 </fieldset>
+<details class="extra"><summary data-t="extra"></summary><div class="in">
 <label class="f" for="h-more"><b data-t="h_more"></b><input type="text" id="h-more" maxlength="80" autocomplete="off" aria-describedby="e-more"></label><p class="warn" id="e-more" role="status"></p>
 <label class="f" for="h-site"><b data-t="h_site"></b><input type="url" id="h-site" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" aria-describedby="e-site"></label><p class="warn" id="e-site" role="status"></p>
 <label class="f" for="h-about"><b data-t="h_about"></b><input type="text" id="h-about" maxlength="40" autocomplete="off" aria-describedby="e-about"></label><p class="warn" id="e-about" role="status"></p>
-<details class="extra"><summary data-t="extra"></summary>
 <label class="f" for="h-hi"><b data-t="h_hi"></b><input type="text" id="h-hi" maxlength="80" autocomplete="off" aria-describedby="e-hi"></label><p class="warn" id="e-hi" role="status"></p>
 <label class="f" for="h-quiet"><b data-t="h_quiet"></b><input type="text" id="h-quiet" maxlength="30" autocomplete="off" aria-describedby="e-quiet"></label><p class="warn" id="e-quiet" role="status"></p>
 <label class="f" for="h-rules"><b data-t="h_rules"></b><textarea id="h-rules" rows="2" maxlength="80" aria-describedby="e-rules"></textarea></label><p class="warn" id="e-rules" role="status"></p>
-</details>
-<div class="meter"><p id="room" role="status"></p><i><b id="bar"></b></i></div><p class="warn" id="full" role="status"></p>
+</div></details>
+<div class="meter"><p id="room"></p><i><b id="bar"></b></i></div><p class="warn" id="full" role="status"></p>
 <p class="note" data-t="reprint"></p>
-<div class="row"><a id="try" class="link" target="_blank" rel="noopener" data-t="try"></a></div>
-</section>
-
-<section><h2 data-t="wifi"></h2>
+</div></details>
+<details class="fold" id="f-logo"><summary><h3 data-t="logo"></h3><small data-t="logosub"></small></summary><div class="in">
+<p class="note" data-t="logonote"></p>
+<div class="row"><span class="file"><span id="pick"></span><input type="file" id="logofile" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-a="addlogo"></span><button id="nologo" data-t="nologo" hidden></button></div>
+<div id="logomore" class="details" hidden><fieldset><legend data-t="logoat"></legend><div class="row" id="logoats"></div></fieldset>
+<div id="logotop"><label class="f" for="logosize"><b data-t="logosize"></b><input id="logosize" type="range" min="6" max="20" value="11"></label>
+<label class="check"><input type="checkbox" id="plate"><span data-t="plate"></span></label></div></div>
+<p class="warn" id="logopale" role="status"></p>
+<p class="warn" id="logobad" role="status"></p>
+</div></details>
+<details class="fold" id="f-wifi"><summary><h3 data-t="wifi"></h3><small data-t="wifisub"></small></summary><div class="in">
 <p class="note" data-t="wifinote"></p>
 <div class="two"><label class="f" for="w-net"><b data-t="wnet"></b><input type="text" id="w-net" maxlength="32" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
 <label class="f" for="w-key"><b data-t="wkey"></b><input type="text" id="w-key" maxlength="63" autocomplete="off" autocapitalize="none" spellcheck="false"></label></div>
-</section>
-
-<section><h2 data-t="say"></h2>
+</div></details>
+<details class="fold" id="f-say"><summary><h3 data-t="say"></h3><small data-t="saysub"></small></summary><div class="in">
 <label class="check"><input type="checkbox" id="same"><span data-t="same"></span></label>
-<div class="two tabs" id="tabs"><button id="t-0" data-t="tfront"></button><button id="t-1" data-t="tback"></button></div>
+<div class="two tabs" id="tabs"><button id="t-0"></button><button id="t-1"></button></div>
 <fieldset><legend data-t="ready"></legend>
 <div class="row" id="slang" style="margin-bottom:10px"><button id="s-en" lang="en">English</button><button id="s-es" lang="es">Español</button></div>
 <div class="row" id="presets"></div></fieldset>
@@ -167,31 +178,44 @@ h1{font-size:44px}
 <label class="f" for="line"><b data-t="line"></b><textarea id="line" rows="2" maxlength="130"></textarea></label>
 <label class="f" for="legend"><b data-t="legend"></b> <span data-t="optional"></span><input type="text" id="legend" maxlength="90" autocomplete="off"></label>
 <fieldset><legend data-t="legends"></legend><div class="row" id="legends"></div></fieldset>
-</section>
-
-<section><h2 data-t="look"></h2>
+</div></details>
+<details class="fold" id="f-look"><summary><h3 data-t="look"></h3><small data-t="looksub"></small></summary><div class="in">
 <fieldset><legend data-t="colors"></legend><div class="swatches" id="themes"></div></fieldset>
 <div id="own" hidden><div class="two"><label class="f" for="own-a"><b data-t="owna"></b><input type="color" id="own-a"></label><label class="f" for="own-ink"><b data-t="ownink"></b><input type="color" id="own-ink"></label></div></div>
 <p class="warn" id="pale" role="status"></p>
 <fieldset><legend data-t="font"></legend><div class="row" id="fonts"></div></fieldset>
 <fieldset><legend data-t="sparks"></legend><div class="row" id="sparks"></div></fieldset>
 <label class="check"><input type="checkbox" id="sky"><span data-t="skyline"></span></label>
+</div></details>
+</div>
 </section>
 
-<section><h2 data-t="size"></h2>
+<section id="paperbox"><h2 data-t="paper"></h2>
+<div class="row" id="papers" role="group" data-a="paper"></div>
+<div class="folds">
+<details class="fold" id="f-size"><summary><h3 data-t="size"></h3><small id="sizenow"></small></summary><div class="in">
 <div class="sizes" id="sizes"></div>
-<fieldset><legend data-t="paper"></legend><div class="row" id="papers"></div></fieldset>
-<p class="note" id="qrsize"></p><p class="warn" id="qrwarn" role="status"></p>
+<p class="note" id="qrsize"></p>
+</div></details>
+</div>
+<p class="warn" id="qrwarn" role="status"></p>
 </section>
 
 <section class="save"><h2 data-t="save"></h2>
-<button id="pdf"><span data-t="pdf"></span><small id="pdfon"></small></button>
+<div id="stop" hidden><p data-t="stop"></p><ul id="fixes"></ul></div>
+<button id="pdf"><span id="pdfname"></span><small id="pdfon"></small></button>
+<p id="said" role="status"></p>
+<button id="send" hidden><span data-t="send"></span></button>
+<div class="row"><a id="try" class="link" target="_blank" rel="noopener" data-t="try"></a></div>
+<p class="note" data-t="private"></p>
+<div class="folds">
+<details class="fold" id="how"><summary><h3 data-t="how"></h3><small data-t="howsub"></small></summary><div class="in"><ol class="note" id="steps"></ol></div></details>
+<details class="fold" id="pics"><summary><h3 data-t="pics"></h3><small data-t="picsub"></small></summary><div class="in">
 <button id="png3d"><span data-t="png3d"></span><small>PNG</small></button>
 <button id="pngface"><span id="facename"></span><small>PNG</small></button>
-<p id="said" role="status"></p>
-<ol class="note" id="steps"></ol>
-<p class="note" data-t="private"></p>
-<div class="row"><button id="reset" data-t="reset"></button></div>
+</div></details>
+</div>
+<button id="reset"></button>
 </section>
 </div>
 </main>
@@ -202,54 +226,54 @@ const $=i=>document.getElementById(i);
 /* ---------- Words ---------- */
 // Page text talks to one person. {ready} texts are for the guest who finds the card, so they talk to the guest.
 const T={
-en:{h1:"Make your table card",sub:"Put your words and your logo on it, turn it around, and print it when you like what you see.",
+en:{h1:"Make your table card",sub:"Your guests scan it, and ask their own ChatGPT, Claude or Gemini about your hotel and the city. Type your hotel’s name and your city, and it’s ready to print.",
 front:"Front",aside:"Side",back:"Back",flat:"Flat",turnme:"Your card in 3D. Drag it, or use the arrow keys, to turn it.",sheetalt:"Your card flat, before you fold it",
 nogl:"Your browser can’t show the 3D view, so you’re looking at the flat card. You can still save it for print.",
-see:"See it on a table",foldit:"Slide to fold it and unfold it",table:"What table is it on?",tables:{light:"Light",wood:"Wood",dark:"Dark"},
-where:"Where will it stand?",city:"Which city?",area:"Which neighborhood?",optional:"(optional)",hintCity:"Rome, for example",hintArea:"Trastevere, for example",
+see:"See it on a table",seesub:"Fold it, unfold it, change the table",foldit:"Slide to fold it and unfold it",table:"What table is it on?",tables:{light:"Light",wood:"Wood",dark:"Dark"},
+jump:"That’s enough for a card. Go to Save",kept:"You can stop any time. We keep your card on this device, so come back here and carry on.",yours:"Make it yours",yoursnote:"All of this is optional. Open what you like and skip the rest.",where:"Start here",city:"Which city?",area:"Which neighborhood?",optional:"(optional)",hintCity:"Rome, for example",hintArea:"Trastevere, for example",
 nocity:"We put this in the QR, so your guests find it already filled in. Leave the city empty and they type their own.",
-h_hotel:"What’s your hotel called?",nearby:"We put this in the QR, so your guests’ AI knows where they are.",namehint:"Type it, and you can add breakfast, check-out and your team’s tips. No hotel? Leave it empty.",know:"What should your guests know?",knownote:"Your guests are in the room when they scan this. Everything you fill in here goes to their own AI, so they can ask about it. Fill in what you like and skip the rest.",
+h_hotel:"What’s your hotel called?",nearby:"We put this in the QR, so your guests’ AI knows where they are.",namehint:"With a name, you can also add breakfast, check-out and your tips. No hotel? Leave it empty.",know:"What should your guests know?",knowsub:"Breakfast, check-out, your tips",knownote:"Your guests are in the room when they scan this. Everything you fill in here goes to their own AI, so they can ask about it. Fill in what you like and skip the rest.",
 h_web:"Your website",h_map:"Your Google Maps link",h_food:"Breakfast: when and where?",h_out:"Check-out: what time, and can they stay longer?",h_desk:"How do they reach you?",recs:"What does your team recommend?",linkto:"Its link, if it has one",h_more:"What can they book with you?",h_site:"A website they’ll find useful",h_about:"What’s on that site?",
-extra:"More, if you have room",h_hi:"How do you greet them?",h_quiet:"Quiet hours",h_rules:"House rules",
+tip:"Tip",extra:"More: bookings, a website, greeting, rules",h_hi:"How do you greet them?",h_quiet:"Quiet hours",h_rules:"House rules",
 hints:{hotel:"Casa Luma, for example",web:"casaluma.com",map:"maps.app.goo.gl/…",food:"7:00-10:30, garden room",out:"11 AM, ask us for later",desk:"Dial 0, day and night",r1:"The sunset from the hill",r2:"The Sunday market",r3:"The bakery on the corner",l1:"",l2:"",l3:"",more:"Airport transfer, bikes, picnic",site:"yourcity.com/events",about:"What’s on in the city",hi:"Make yourself at home!",quiet:"11 PM to 7 AM",rules:"No smoking inside"},
 badlink:"That doesn’t look like a web address we can use. It needs to start with https, like https://casaluma.com.",badmap:"That’s not a Google Maps link. Open your hotel in Google Maps, tap Share, and copy the link.",lost:v=>v?`Some of that can’t go in the QR. Your guests will see: ${v}`:"That can’t go in the QR. Use plain words, and put web addresses in the link fields.",longlink:"That link is too long for the QR. Look for a shorter one. In Google Maps, tap Share to get it.",
 room:n=>`You’ve used ${n}% of the room in this QR.`,full:n=>`That’s about ${n} letters too many for this card, and phones may not read it. Shorten something, take off the logo, or pick a bigger card (Large needs A3 or Tabloid paper).`,reprint:"All of this lives inside the QR. If you change something later, print a new card. Anyone can scan it, so leave out passwords and anything private.",try:"See what your guests see",
-wifi:"Do you want the Wi-⁠Fi on the card?",wifinote:"We only print it on the card. It never goes in the QR, to the AI, or to us. We don’t save the password either, so type it again if you come back later.",wnet:"Network",wkey:"Password",
-say:"What should it say?",same:"Say the same on both sides",tfront:"Front side",tback:"Back side",ready:"Start from one of these",edit:"Then change any word you like.",
+wifi:"Do you want the Wi-⁠Fi on it?",wifisub:"Only printed, never in the QR",nokey:"You typed a Wi-⁠Fi network and no password. We never save the password, so type it again. Open network? Then it’s fine.",wifinote:"We only print it on the card. It never goes in the QR, to the AI, or to us. We don’t save the password either, so type it again if you come back later.",wnet:"Network",wkey:"Password",
+say:"What should it say?",saysub:"The words on the front and the back",same:"Say the same on both sides",side:(i,l)=>(i?"Back":"Front")+", in "+{en:"English",es:"Spanish"}[l],ready:"Start from one of these",edit:"Then change any word you like.",
 title:"Title",line:"The line under it",legend:"Small line at the bottom",legends:"Or pick a ready one",none:"No line",
-logo:"Do you have a logo?",logonote:"Add it if you want, at the top of the card or inside the QR. It stays on your device, we never upload it.",logoat:"Where do you want it?",logoats:{top:"At the top",qr:"Inside the QR"},logolost:"Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.",logopale:"Your logo is very light, and the middle of the QR is white. Use a darker version, or put it at the top.",home:"Trip page",peek:"Go back to your card",addlogo:"Choose your logo",changelogo:"Change your logo",nologo:"Take it off",logosize:"How big?",plate:"Put it on a white background",logobad:"We couldn’t open that file. Try a PNG, a JPG or an SVG.",
-look:"How should it look?",colors:"Colors",themes:{dusk:"Dusk",night:"Night",sea:"Sea",paper:"White",own:"Yours"},owna:"Background",ownink:"Text",pale:"Your text is hard to read on that background. Try a darker or a lighter one.",
-font:"Title lettering",fonts:{poster:"Poster",modern:"Modern",classic:"Classic"},sparks:"Where do you want the sparkles?",sparkles:{title:"By the title",qr:"Inside the QR",off:"No sparkles"},skyline:"Show the city skyline",
+logo:"Do you have a logo?",logosub:"At the top, or inside the QR",logonote:"Add it if you want, at the top of the card or inside the QR. It stays on your device, we never upload it.",logoat:"Where do you want it?",logoats:{top:"At the top",qr:"Inside the QR"},logolost:"Your logo is hard to see on this background. Try it with or without the white one, or pick other colors.",logopale:"Your logo is very light, and the middle of the QR is white. Use a darker version, or put it at the top.",home:"Trip page",peek:"Go back to your card",addlogo:"Choose your logo",changelogo:"Change your logo",nologo:"Take it off",logosize:"How big?",plate:"Put it on a white background",logobad:"We couldn’t open that file. Try a PNG, a JPG or an SVG.",
+look:"How should it look?",looksub:"Colors, lettering, drawing",colors:"Colors",themes:{dusk:"Dusk",night:"Night",sea:"Sea",paper:"White",own:"Yours"},owna:"Background",ownink:"Text",pale:"Your text is hard to read on that background. Try a darker or a lighter one.",
+font:"Title lettering",fonts:{poster:"Poster",modern:"Modern",classic:"Classic"},sparks:"Where do you want the sparkles?",sparkles:{title:"By the title",qr:"Inside the QR",off:"No sparkles"},skyline:"Show the skyline drawing",
 size:"How big is it?",sizes:{s:"Small",m:"Medium",l:"Large"},sizeline:(w,h,p)=>`${w} × ${h} mm each side, prints on ${p}`,or:" or ",paper:"What paper do you have?",papers:{a4:"A4",letter:"US Letter",a3:"A3",tabloid:"US Tabloid"},
 qrsize:n=>`Your QR prints ${n} mm wide.`,qrsmall:"That’s small, and some phones may not read it. Shorten your text, make the logo smaller, or pick a bigger card.",
-save:"Happy with it? Save it",pdf:"Save it for print",png3d:"Picture in 3D",pngface:s=>s?"Picture of the back":"Picture of the front",saved:n=>`Done! Look for ${n} in your downloads.`,failed:"We couldn’t save it. Try again, or try another browser.",working:"One moment, we’re making your file…",
-steps:["Print it at 100%, on thick paper (200 g or more).","Cut along the marks.","Fold it back at the 3 fold marks.","Put glue on the white tab, press the base onto it, and stand it up."],
+save:"Happy with it? Save it",pdf:"Save it for print",anyway:"Save it anyway",stop:"Before you print, have a look at this:",nofile:"We didn’t save a file. Your text is too long for any QR, so shorten it first.",max:"That’s all that fits here.",send:"Send it, or print it from your phone",sendfail:"Your browser couldn’t send it. The file is in your downloads.",how:"How do you print and fold it?",howsub:"Four steps, with scissors and glue",pics:"Do you want a picture instead?",picsub:"For a screen or a message, not for folding",png3d:"Picture in 3D",pngface:s=>s?"Picture of the back":"Picture of the front",saved:n=>`Done! Look for ${n} in your downloads.`,failed:"We couldn’t save it. Try again, or try another browser.",working:"One moment, we’re making your file…",
+steps:["Print it at 100%, or “Actual size”. Thick paper is best (200 g). If you don’t have it, a copy shop can print this file for you.","Cut along the marks.","Fold it back at the 3 fold marks.","Put glue on the white tab, press the base onto it, and stand it up."],
 sheet:{cut:"Cut",fold:"Fold back",glue:"Glue here",rule:"This line is 50 mm. If yours is not, print again at 100%."},
-private:"Try the QR with your own phone before you print a lot of them.",reset:"Start again"},
-es:{h1:"Haz tu tarjeta de mesa",sub:"Ponle tus palabras y tu logo, gírala, e imprímela cuando te guste cómo queda.",
+private:"Try the QR with your own phone before you print them all. If you’re on a computer, point your phone at the card on this screen.",reset:"Start again",sure:"Clear the whole card? Tap again to do it"},
+es:{h1:"Haz tu tarjeta de mesa",sub:"Tus huéspedes la escanean y le preguntan a su propio ChatGPT, Claude o Gemini sobre tu hotel y la ciudad. Escribe el nombre de tu hotel y tu ciudad, y ya puedes imprimirla.",
 front:"Frente",aside:"Lado",back:"Dorso",flat:"Plana",turnme:"Tu tarjeta en 3D. Arrástrala, o usa las flechas, para girarla.",sheetalt:"Tu tarjeta plana, antes de doblarla",
 nogl:"Tu navegador no puede mostrar la vista 3D, así que ves la tarjeta plana. Igual puedes guardarla para imprimir.",
-see:"Mírala en una mesa",foldit:"Desliza para doblarla y desdoblarla",table:"¿En qué mesa está?",tables:{light:"Clara",wood:"Madera",dark:"Oscura"},
-where:"¿Dónde va a estar?",city:"¿En qué ciudad?",area:"¿En qué barrio?",optional:"(opcional)",hintCity:"Por ejemplo, Roma",hintArea:"Por ejemplo, Trastevere",
+see:"Mírala en una mesa",seesub:"Dóblala, desdóblala, cambia la mesa",foldit:"Desliza para doblarla y desdoblarla",table:"¿En qué mesa está?",tables:{light:"Clara",wood:"Madera",dark:"Oscura"},
+jump:"Con eso basta para una tarjeta. Ve a Guardar",kept:"Puedes parar cuando quieras. Guardamos tu tarjeta en este dispositivo: vuelve aquí y sigue.",yours:"Hazla tuya",yoursnote:"Todo esto es opcional. Abre lo que te guste y salta lo demás.",where:"Empieza aquí",city:"¿En qué ciudad?",area:"¿En qué barrio?",optional:"(opcional)",hintCity:"Por ejemplo, Roma",hintArea:"Por ejemplo, Trastevere",
 nocity:"Lo ponemos en el QR, así tus huéspedes lo encuentran ya completo. Deja la ciudad vacía, y ellos escriben la suya.",
-h_hotel:"¿Cómo se llama tu hotel?",nearby:"Lo ponemos en el QR, así la IA de tus huéspedes sabe dónde están.",namehint:"Escríbelo, y puedes agregar el desayuno, el check-out y los consejos de tu equipo. ¿No tienes hotel? Déjalo vacío.",know:"¿Qué quieres contarles a tus huéspedes?",knownote:"Tus huéspedes están en la habitación cuando escanean esto. Todo lo que completes aquí le llega a su propia IA, así pueden preguntarle. Completa lo que quieras y salta lo demás.",
+h_hotel:"¿Cómo se llama tu hotel?",nearby:"Lo ponemos en el QR, así la IA de tus huéspedes sabe dónde están.",namehint:"Con el nombre también puedes añadir el desayuno, el check-out y tus consejos. ¿No tienes hotel? Déjalo vacío.",know:"¿Qué quieres contarles a tus huéspedes?",knowsub:"Desayuno, check-out, tus consejos",knownote:"Tus huéspedes están en la habitación cuando escanean esto. Todo lo que completes aquí le llega a su propia IA, así pueden preguntarle. Completa lo que quieras y salta lo demás.",
 h_web:"Tu sitio web",h_map:"Tu enlace de Google Maps",h_food:"Desayuno: ¿cuándo y dónde?",h_out:"Check-out: ¿a qué hora, y pueden quedarse más?",h_desk:"¿Cómo te contactan?",recs:"¿Qué recomienda tu equipo?",linkto:"Su enlace, si tiene",h_more:"¿Qué pueden reservar contigo?",h_site:"Una web que les sirva",h_about:"¿Qué hay en ese sitio?",
-extra:"Más, si te queda lugar",h_hi:"¿Cómo los saludas?",h_quiet:"Horas de silencio",h_rules:"Reglas de la casa",
-hints:{hotel:"Por ejemplo, Casa Luma",web:"casaluma.com",map:"maps.app.goo.gl/…",food:"7:00-10:30, en el jardín",out:"11:00, consúltanos por más tarde",desk:"Marca 0, a toda hora",r1:"El atardecer desde la colina",r2:"La feria del domingo",r3:"La panadería de la esquina",l1:"",l2:"",l3:"",more:"Traslado al aeropuerto, bicis, picnic",site:"tuciudad.com/agenda",about:"Qué hay en la ciudad",hi:"¡Estás en tu casa!",quiet:"23:00 a 7:00",rules:"No fumar adentro"},
+tip:"Consejo",extra:"Más: reservas, una web, saludo, reglas",h_hi:"¿Cómo los saludas?",h_quiet:"Horas de silencio",h_rules:"Reglas de la casa",
+hints:{hotel:"Por ejemplo, Casa Luma",web:"casaluma.com",map:"maps.app.goo.gl/…",food:"7:00-10:30, en el jardín",out:"11:00, y si necesitas más tiempo, pregúntanos",desk:"Marca 0, a toda hora",r1:"El atardecer desde la colina",r2:"El mercado del domingo",r3:"La panadería de la esquina",l1:"",l2:"",l3:"",more:"Traslado al aeropuerto, bicis, picnic",site:"tuciudad.com/agenda",about:"Qué hay en la ciudad",hi:"¡Estás en tu casa!",quiet:"23:00 a 7:00",rules:"No fumar adentro"},
 badlink:"Eso no parece una dirección web que podamos usar. Tiene que empezar con https, como https://casaluma.com.",badmap:"Ese no es un enlace de Google Maps. Abre tu hotel en Google Maps, toca Compartir y copia el enlace.",lost:v=>v?`Una parte de eso no puede ir en el QR. Tus huéspedes van a ver: ${v}`:"Eso no puede ir en el QR. Usa palabras simples, y pon las direcciones web en los campos de enlaces.",longlink:"Ese enlace es muy largo para el QR. Busca uno más corto. En Google Maps, toca Compartir para obtenerlo.",
-room:n=>`Usaste el ${n}% del lugar en este QR.`,full:n=>`Son unas ${n} letras de más para esta tarjeta, y algunos teléfonos quizá no la lean. Acorta algo, quita el logo o elige una más grande (la Grande necesita papel A3 o Tabloide).`,reprint:"Todo esto vive dentro del QR. Si después cambias algo, imprime una tarjeta nueva. Cualquiera puede escanearla, así que no pongas claves ni nada privado.",try:"Mira lo que ven tus huéspedes",
-wifi:"¿Quieres el Wi-⁠Fi en la tarjeta?",wifinote:"Solo lo imprimimos en la tarjeta. Nunca va en el QR, ni a la IA, ni a nosotros. Tampoco guardamos la clave: si vuelves más tarde, escríbela otra vez.",wnet:"Red",wkey:"Clave",
-say:"¿Qué quieres que diga?",same:"Que diga lo mismo de los dos lados",tfront:"Lado del frente",tback:"Lado del dorso",ready:"Empieza con uno de estos",edit:"Después cambia las palabras que quieras.",
+room:n=>`Usaste el ${n}% del espacio en este QR.`,full:n=>`Son unas ${n} letras de más para esta tarjeta, y algunos teléfonos quizá no la lean. Acorta algo, quita el logo o elige una más grande (la Grande necesita papel A3 o Tabloide).`,reprint:"Todo esto vive dentro del QR. Si después cambias algo, imprime una tarjeta nueva. Cualquiera puede escanearla, así que no pongas contraseñas ni nada privado.",try:"Mira lo que ven tus huéspedes",
+wifi:"¿Quieres el Wi-⁠Fi en la tarjeta?",wifisub:"Solo impreso, nunca en el QR",nokey:"Hay una red Wi-⁠Fi sin contraseña. Nunca guardamos la contraseña, así que escríbela otra vez. ¿Es una red abierta? Entonces está bien.",wifinote:"Solo lo imprimimos en la tarjeta. Nunca va en el QR, ni a la IA, ni a nosotros. Tampoco guardamos la contraseña: si vuelves más tarde, escríbela otra vez.",wnet:"Red",wkey:"Contraseña",
+say:"¿Qué quieres que diga?",saysub:"Las palabras del frente y del dorso",same:"Que diga lo mismo de los dos lados",side:(i,l)=>(i?"Dorso":"Frente")+", en "+{en:"inglés",es:"español"}[l],ready:"Empieza con uno de estos",edit:"Después cambia las palabras que quieras.",
 title:"Título",line:"La línea de abajo",legend:"Leyenda al pie",legends:"O elige una leyenda",none:"Sin leyenda",
-logo:"¿Tienes un logo?",logonote:"Agrégalo si quieres, arriba de la tarjeta o dentro del QR. Se queda en tu dispositivo, nunca lo subimos.",logoat:"¿Dónde lo quieres?",logoats:{top:"Arriba",qr:"Dentro del QR"},logolost:"Tu logo casi no se ve sobre este fondo. Prueba con o sin el fondo blanco, o elige otros colores.",logopale:"Tu logo es muy claro, y el centro del QR es blanco. Usa una versión más oscura, o ponlo arriba.",home:"Página del viaje",peek:"Volver a tu tarjeta",addlogo:"Elige tu logo",changelogo:"Cambia tu logo",nologo:"Quítalo",logosize:"¿De qué tamaño?",plate:"Ponerlo sobre fondo blanco",logobad:"No pudimos abrir ese archivo. Prueba con un PNG, un JPG o un SVG.",
-look:"¿Cómo quieres que se vea?",colors:"Colores",themes:{dusk:"Ocaso",night:"Noche",sea:"Mar",paper:"Blanco",own:"Tuyos"},owna:"Fondo",ownink:"Texto",pale:"Tu texto se lee mal sobre ese fondo. Prueba con uno más oscuro o más claro.",
-font:"Letra del título",fonts:{poster:"Afiche",modern:"Moderna",classic:"Clásica"},sparks:"¿Dónde quieres los destellos?",sparkles:{title:"Junto al título",qr:"Dentro del QR",off:"Sin destellos"},skyline:"Mostrar la silueta de la ciudad",
-size:"¿De qué tamaño es?",sizes:{s:"Chica",m:"Mediana",l:"Grande"},sizeline:(w,h,p)=>`${w} × ${h} mm cada lado, se imprime en ${p}`,or:" o ",paper:"¿Qué papel tienes?",papers:{a4:"A4",letter:"Carta",a3:"A3",tabloid:"Tabloide"},
-qrsize:n=>`Tu QR se imprime de ${n} mm de ancho.`,qrsmall:"Es chico, y algunos teléfonos quizá no lo lean. Acorta tu texto, achica el logo o elige una tarjeta más grande.",
-save:"¿Te gusta? Guárdala",pdf:"Guardar para imprimir",png3d:"Imagen en 3D",pngface:s=>s?"Imagen del dorso":"Imagen del frente",saved:n=>`¡Listo! Busca ${n} en tus descargas.`,failed:"No pudimos guardarla. Prueba otra vez, o con otro navegador.",working:"Un momento, estamos haciendo tu archivo…",
-steps:["Imprímela al 100%, en papel grueso (200 g o más).","Corta por las marcas.","Dóblala hacia atrás en las 3 marcas de doblez.","Pon pegamento en la solapa blanca, apoya la base encima y ponla de pie."],
+logo:"¿Tienes un logo?",logosub:"Arriba, o dentro del QR",logonote:"Añádelo si quieres, arriba de la tarjeta o dentro del QR. Se queda en tu dispositivo, nunca lo subimos.",logoat:"¿Dónde lo quieres?",logoats:{top:"Arriba",qr:"Dentro del QR"},logolost:"Tu logo casi no se ve sobre este fondo. Prueba con o sin el fondo blanco, o elige otros colores.",logopale:"Tu logo es muy claro, y el centro del QR es blanco. Usa una versión más oscura, o ponlo arriba.",home:"Página del viaje",peek:"Volver a tu tarjeta",addlogo:"Elige tu logo",changelogo:"Cambia tu logo",nologo:"Quítalo",logosize:"¿De qué tamaño?",plate:"Ponerlo sobre fondo blanco",logobad:"No pudimos abrir ese archivo. Prueba con un PNG, un JPG o un SVG.",
+look:"¿Cómo quieres que se vea?",looksub:"Colores, letra, dibujo",colors:"Colores",themes:{dusk:"Ocaso",night:"Noche",sea:"Mar",paper:"Blanco",own:"Tuyos"},owna:"Fondo",ownink:"Texto",pale:"Tu texto se lee mal sobre ese fondo. Prueba con uno más oscuro o más claro.",
+font:"Letra del título",fonts:{poster:"Póster",modern:"Moderna",classic:"Clásica"},sparks:"¿Dónde quieres los destellos?",sparkles:{title:"Junto al título",qr:"Dentro del QR",off:"Sin destellos"},skyline:"Mostrar el dibujo de los edificios",
+size:"¿De qué tamaño es?",sizes:{s:"Pequeña",m:"Mediana",l:"Grande"},sizeline:(w,h,p)=>`${w} × ${h} mm cada lado, se imprime en ${p}`,or:" o ",paper:"¿Qué papel tienes?",papers:{a4:"A4",letter:"Carta",a3:"A3",tabloid:"Tabloide"},
+qrsize:n=>`Tu QR se imprime de ${n} mm de ancho.`,qrsmall:"Es pequeño, y algunos teléfonos quizá no lo lean. Acorta tu texto, reduce el logo o elige una tarjeta más grande.",
+save:"¿Te gusta? Guárdala",pdf:"Guardar para imprimir",anyway:"Guardar igualmente",stop:"Antes de imprimir, mira esto:",nofile:"No guardamos ningún archivo. Tu texto es demasiado largo para un QR, así que acórtalo primero.",max:"Aquí no cabe más.",send:"Envíala, o imprímela desde tu teléfono",sendfail:"Tu navegador no pudo enviarla. El archivo está en tus descargas.",how:"¿Cómo se imprime y se dobla?",howsub:"Cuatro pasos, con tijeras y pegamento",pics:"¿Prefieres una imagen?",picsub:"Para una pantalla o un mensaje, no para doblar",png3d:"Imagen en 3D",pngface:s=>s?"Imagen del dorso":"Imagen del frente",saved:n=>`¡Listo! Busca ${n} en tus descargas.`,failed:"No pudimos guardarla. Prueba otra vez, o con otro navegador.",working:"Un momento, estamos haciendo tu archivo…",
+steps:["Imprímela al 100%, o “Tamaño real”. Mejor en papel grueso (200 g). Si no tienes, en una copistería te imprimen este archivo.","Corta por las marcas.","Dóblala hacia atrás en las 3 marcas de doblez.","Pon pegamento en la solapa blanca, apoya la base encima y ponla de pie."],
 sheet:{cut:"Cortar",fold:"Doblar hacia atrás",glue:"Pegar aquí",rule:"Esta línea mide 50 mm. Si la tuya no, imprime de nuevo al 100%."},
-private:"Prueba el QR con tu propio teléfono antes de imprimir muchas.",reset:"Empezar de nuevo"}};
+private:"Prueba el QR con tu propio teléfono antes de imprimirlas todas. Si estás en una computadora, apunta el teléfono a la tarjeta de esta pantalla.",reset:"Empezar de nuevo",sure:"¿Borrar toda la tarjeta? Toca otra vez para hacerlo"}};
 // Ready-made texts, by the language of the side. c is the city and h the hotel, or empty.
 const READY={
 en:{sets:[c=>[c?`Let’s plan your trip to ${c}`:"Let’s plan your trip","Scan me, and your own AI writes your city guide."],
@@ -305,7 +329,8 @@ function link(s,k){
   }catch{return""}
 }
 const FIELDS=[...Object.keys(LIMITS),...LINKS];
-const detail=k=>LINKS.includes(k)?link(S.hotel[k],k):fact(S.hotel[k],LIMITS[k]);
+// People paste old http addresses. Nearly all sites answer on https too, and the guest page takes only that.
+const detail=k=>LINKS.includes(k)?link(String(S.hotel[k]??"").trim().replace(/^http:\/\//i,"https://"),k):fact(S.hotel[k],LIMITS[k]);
 // The guest page adds "https://" by itself, and characters that need no code stay as they are. That keeps the QR small.
 const short=u=>u.slice(8).replace(/^([^\/?#]+)\/$/,"$1");
 const enc=v=>encodeURIComponent(v).replace(/%(2C|3A|2F|3B|3F|24|40)/g,x=>decodeURIComponent(x)).replace(/%20/g,"+");
@@ -442,8 +467,10 @@ function fit(c,text,font,size,min,width,maxLines,tail=0){
     }
   }
 }
+// The first words of the card: with a hotel, a welcome from the hotel. A tap on a ready-made text wins.
+const setOf=x=>x.set??(detail("hotel")?4:0);
 function words(side){
-  const x=S.sides[S.same?0:side],r=READY[x.lang],[title,line]=r.sets[x.set](place(S.city),detail("hotel"));
+  const x=S.sides[S.same?0:side],r=READY[x.lang],[title,line]=r.sets[setOf(x)](place(S.city),detail("hotel"));
   return{title:x.title??title,line:x.line??line,legend:x.legend??(x.pick<0?"":r.legends[x.pick])};
 }
 // The middle of the QR has room for one thing: the logo or the sparkles.
@@ -714,21 +741,25 @@ async function save(name,blob){
 /* ---------- Your choices ---------- */
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("card."+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("card."+k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem("card."+k)}catch{}}};
 const known=l=>Object.hasOwn(T,l);
-let lang=[store.get("lang",""),...(navigator.languages??[]).map(l=>l.split("-")[0].toLowerCase()),"en"].find(known),tab=0;
-const fresh=()=>({city:"",area:"",hotel:{},net:"",key:"",same:false,sides:[lang,lang==="en"?"es":"en"].map(l=>({lang:l,set:0,pick:0})),logo:"",logoAt:"top",logoSize:11,plate:false,theme:"dusk",ownA:"#1f4d3a",ownInk:"#fff6df",font:"poster",sparks:"title",sky:true,size:"m",paper:"a4",table:"light"});
+// The language picked here wins, then the one picked on the trip page, then the browser's.
+const tripLang=()=>{try{return JSON.parse(localStorage.getItem("arrive.lang"))}catch{}};
+let lang=[store.get("lang",""),tripLang(),...(navigator.languages??[]).map(l=>l.split("-")[0].toLowerCase()),"en"].find(known),tab=0;
+// Countries that print on Letter paper. The time zone tells more than the language: many people everywhere use a browser in US English.
+const letter=(()=>{try{return/^(America\/(New_York|Detroit|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Mexico_City|Monterrey|Tijuana|Bogota|Santiago|Caracas|Puerto_Rico|Costa_Rica|Panama|Guatemala)|Pacific\/Honolulu)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch{return false}})();
+const fresh=()=>({city:"",area:"",hotel:{},net:"",key:"",same:false,sides:[lang,lang==="en"?"es":"en"].map(l=>({lang:l,set:null,pick:0})),logo:"",logoAt:"top",logoSize:11,plate:false,theme:"dusk",ownA:"#1f4d3a",ownInk:"#fff6df",font:"poster",sparks:"title",sky:true,size:letter?"s":"m",paper:letter?"letter":"a4",table:"light"});
 // Saved choices can be old or changed by hand, so each one is checked.
 function clean(o){
   const d=fresh(),is=(k,list)=>list.includes(o?.[k])?o[k]:d[k],str=(v,n)=>typeof v==="string"?v.slice(0,n):undefined,hex=k=>/^#[0-9a-f]{6}$/i.test(o?.[k])?o[k]:d[k];
   const size=is("size",Object.keys(SIZES));
   return{city:str(o?.city,40)??"",area:str(o?.area,40)??"",hotel:Object.fromEntries(FIELDS.map(k=>[k,str(o?.hotel?.[k],LIMITS[k]??300)??""])),net:str(o?.net,32)??"",key:"",same:!!o?.same,
-    sides:d.sides.map((s,i)=>{const x=o?.sides?.[i];return{lang:known(x?.lang)?x.lang:s.lang,set:[0,1,2,3,4].includes(x?.set)?x.set:0,pick:[-1,0,1,2].includes(x?.pick)?x.pick:0,title:str(x?.title,60),line:str(x?.line,130),legend:str(x?.legend,90)}}),
+    sides:d.sides.map((s,i)=>{const x=o?.sides?.[i];return{lang:known(x?.lang)?x.lang:s.lang,set:[0,1,2,3,4].includes(x?.set)?x.set:null,pick:[-1,0,1,2].includes(x?.pick)?x.pick:0,title:str(x?.title,60),line:str(x?.line,130),legend:str(x?.legend,90)}}),
     logo:/^data:image\/png;base64,/.test(o?.logo)?o.logo:"",logoAt:is("logoAt",["top","qr"]),logoSize:Math.min(20,Math.max(6,+o?.logoSize||11)),plate:!!o?.plate,theme:is("theme",[...Object.keys(THEMES),"own"]),ownA:hex("ownA"),ownInk:hex("ownInk"),
     font:is("font",Object.keys(FONTS)),sparks:is("sparks",["title","qr","off"]),sky:o?.sky??true?true:false,size,paper:SIZES[size].papers.includes(o?.paper)?o.paper:SIZES[size].papers[0],table:is("table",Object.keys(TABLES))};
 }
 let S=clean(store.get("design",null));
 
 /* ---------- The page ---------- */
-let sheetOn=!gl,job=0,later=0,frame=0;
+let sure=false,made=null,sheetOn=!gl,job=0,later=0,frame=0;
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function look(count=12){ // draws the 3D view, quick while it moves and finer when it stops
   if(!G||sheetOn)return;
@@ -763,6 +794,7 @@ async function redraw(){ // after any change of the design
   const top=Math.min(...[0,1].map(i=>layout(newCanvas(1,1).getContext("2d"),i,1,true).qr.s)),cap=holds(Math.floor(top/SQUARE)-8,level()),used=new TextEncoder().encode(address()).length;
   $("room").textContent=used>cap?"":T[lang].room(Math.round(used/cap*100));$("bar").style.width=Math.min(100,used/cap*100)+"%";$("bar").closest(".meter").classList.toggle("over",used>cap);$("full").textContent=used>cap?T[lang].full(used-cap):"";
   const t=theme();$("pale").textContent=S.theme==="own"&&Math.min(contrast(t.ink,t.a),contrast(t.ink,t.b))<4.5?T[lang].pale:lost;
+  issues();
   drawPeek();
   if(sheetOn)await drawSheet();
   if(G){const up=await paint(1024);if(me!==job)return;up();look();
@@ -792,17 +824,15 @@ function panel(){ // puts the choices on the page
   document.querySelectorAll("[data-a]").forEach(e=>e.setAttribute("aria-label",t[e.dataset.a]));
   for(const l of["en","es"]){$(l).setAttribute("aria-pressed",l===lang);$("s-"+l).setAttribute("aria-pressed",l===side.lang)}
   $("city").placeholder=t.hintCity;$("area").placeholder=t.hintArea;
-  $("tabs").hidden=S.same;for(const i of[0,1])$("t-"+i).setAttribute("aria-pressed",i===tab);
+  $("tabs").hidden=S.same;for(const i of[0,1]){$("t-"+i).setAttribute("aria-pressed",i===tab);$("t-"+i).textContent=t.side(i,S.sides[i].lang)}
   const put=(id,v)=>{if($(id).value!==v)$(id).value=v};
   for(const k of FIELDS){put("h-"+k,S.hotel[k]??"");$("h-"+k).placeholder=t.hints[k]}
-  for(const k of LINKS){const v=(S.hotel[k]??"").trim();$("e-"+k).textContent=!v||detail(k)?"":v.length>LONGEST?t.longlink:k==="map"&&link(v)?t.badmap:t.badlink}
-  // Text that can't go in the QR never goes away in silence
-  for(const k in LIMITS){const v=detail(k);$("e-"+k).textContent=v===plain(S.hotel[k])?"":t.lost(v)}
-  for(const k of["city","area"]){const v=place(S[k]);$("e-"+k).textContent=v===plain(S[k])?"":t.lost(v)}
-  put("w-net",S.net);put("w-key",S.key);$("details").hidden=!detail("hotel");$("namehint").hidden=!!detail("hotel");if(detail("hotel"))$("nocity").textContent=t.nearby;$("try").href=address();
+  check();
+  for(const i of[1,2,3]){$("h-l"+i).closest("label").hidden=!S.hotel["r"+i]&&!S.hotel["l"+i];$("h-r"+i).setAttribute("aria-label",t.tip+" "+i);$("h-l"+i).setAttribute("aria-label",t.tip+" "+i+": "+t.linkto)}
+  put("w-net",S.net);put("w-key",S.key);$("details").hidden=!detail("hotel");$("namehint").hidden=!!detail("hotel");$("jumprow").hidden=!detail("hotel")&&!city;if(detail("hotel"))$("nocity").textContent=t.nearby;$("try").href=address();
   put("city",S.city);put("area",S.area);put("title",w.title);put("line",w.line);put("legend",w.legend);put("own-a",S.ownA);put("own-ink",S.ownInk);put("logosize",String(S.logoSize));
   $("same").checked=S.same;$("sky").checked=S.sky;$("plate").checked=S.plate;
-  choose("presets",r.sets.map((f,i)=>[i,f(city,detail("hotel"))[0]]),side.title===undefined&&side.line===undefined?side.set:-1,i=>{side.set=i;delete side.title;delete side.line});
+  choose("presets",r.sets.map((f,i)=>[i,f(city,detail("hotel"))[0]]),side.title===undefined&&side.line===undefined?setOf(side):-1,i=>{side.set=i;delete side.title;delete side.line});
   choose("legends",[...r.legends.map((l,i)=>[i,l]),[-1,t.none]],side.legend===undefined?side.pick:-2,i=>{side.pick=i;delete side.legend});
   choose("tables",Object.entries(t.tables),S.table,k=>S.table=k);
   choose("fonts",Object.entries(t.fonts),S.font,k=>S.font=k,(b,k,l)=>{b.textContent=l;b.style.fontFamily=`"${FONTS[k][0]}",serif`;b.style.fontWeight=FONTS[k][1]});
@@ -810,14 +840,34 @@ function panel(){ // puts the choices on the page
   choose("sparks",Object.entries(t.sparkles).filter(([k])=>k!=="qr"||!logoIn()),sparkAt(),k=>S.sparks=k);
   choose("themes",Object.entries(t.themes),S.theme,k=>S.theme=k,(b,k,l)=>{const i=document.createElement("i"),c=THEMES[k]??{a:S.ownA,b:S.ownA,stone:S.ownInk};i.style.background=`linear-gradient(${c.a},${c.b} 74%,${c.stone} 74%)`;b.append(i,l)});
   choose("sizes",Object.entries(t.sizes),S.size,k=>{S.size=k;if(!SIZES[k].papers.includes(S.paper))S.paper=SIZES[k].papers[0]},(b,k,l)=>{const m=document.createElement("small"),s=SIZES[k];m.textContent=t.sizeline(s.w,s.h,s.papers.map(p=>t.papers[p]).join(t.or));b.append(l,m)});
-  choose("papers",SIZES[S.size].papers.map(p=>[p,t.papers[p]]),S.paper,k=>S.paper=k);
+  // Pick the paper you have, and the card takes the biggest size that it can print.
+  choose("papers",Object.entries(t.papers),S.paper,k=>{S.paper=k;if(!SIZES[S.size].papers.includes(k))S.size=["l","m","s"].find(z=>SIZES[z].papers.includes(k))});
+  $("sizenow").textContent=t.sizes[S.size]+", "+SIZES[S.size].w+" × "+SIZES[S.size].h+" mm";
   $("own").hidden=S.theme!=="own";$("pick").textContent=S.logo?t.changelogo:t.addlogo;$("nologo").hidden=$("logomore").hidden=!S.logo;
   $("pdfon").textContent="PDF, "+t.papers[S.paper];$("facename").textContent=t.pngface(S.same?0:tab);
   $("steps").replaceChildren(...t.steps.map(s=>{const l=document.createElement("li");l.textContent=s;return l}));
-  $("said").textContent="";
+  $("said").textContent="";$("send").hidden=true;$("reset").textContent=t.reset;sure=false;
+}
+function check(){ // what can't go in the QR, under its field
+  const t=T[lang];
+  // A link shows what is wrong when you leave its field, not from the first letter.
+  const here=document.activeElement;
+  for(const k of LINKS){const v=(S.hotel[k]??"").trim(),e=$("e-"+k);e.textContent=!v||detail(k)?"":here===$("h-"+k)?e.textContent:v.length>LONGEST?t.longlink:k==="map"&&link(v.replace(/^http:/i,"https:"))?t.badmap:t.badlink}
+  // Text that can't go in the QR never goes away in silence
+  for(const k in LIMITS){const v=detail(k);$("e-"+k).textContent=v!==plain(S.hotel[k])?t.lost(v):here===$("h-"+k)&&here.value.length>=LIMITS[k]?t.max:""}
+  for(const k of["city","area"]){const v=place(S[k]);$("e-"+k).textContent=v===plain(S[k])?"":t.lost(v)}
+}
+// Everything that needs a look before you print, next to the button that saves. A tap takes you there.
+function issues(){
+  const t=T[lang],seen=new Set(),list=[...document.querySelectorAll(".controls .warn")].filter(e=>e.id!=="nogl"&&e.textContent&&!e.closest("[hidden]")&&!seen.has(e.textContent)&&seen.add(e.textContent)).map(e=>{
+    const k=e.id.slice(2),field=e.id.startsWith("e-")&&($("h-"+k)??$(k)),name=field&&(field.getAttribute("aria-label")||field.closest("label").querySelector("b,span").textContent);return[name?name+": "+e.textContent:e.textContent,field||e]});
+  if(S.net&&!S.key)list.push([t.nokey,$("w-key")]);
+  $("stop").hidden=!list.length;$("pdfname").textContent=list.length?t.anyway:t.pdf;
+  $("fixes").replaceChildren(...list.map(([text,to])=>{const l=document.createElement("li"),b=document.createElement("button");b.type="button";b.textContent=text;
+    b.onclick=()=>{for(let d=to.closest("details");d;d=d.parentElement.closest("details"))d.open=true;to.scrollIntoView({block:"center",behavior:still?"auto":"smooth"});if(to.matches("input,textarea"))to.focus({preventScroll:true})};l.append(b);return l}));
 }
 const change=f=>{f();panel();redraw()};
-for(const k of FIELDS)$("h-"+k).oninput=()=>change(()=>S.hotel[k]=$("h-"+k).value);
+for(const k of FIELDS){$("h-"+k).oninput=()=>change(()=>S.hotel[k]=$("h-"+k).value);$("h-"+k).onblur=()=>setTimeout(()=>{check();issues()},250)}
 $("w-net").oninput=()=>change(()=>S.net=$("w-net").value);$("w-key").oninput=()=>change(()=>S.key=$("w-key").value);
 for(const id of["city","area"])$(id).oninput=()=>change(()=>S[id]=$(id).value);
 for(const id of["title","line","legend"])$(id).oninput=()=>{
@@ -827,7 +877,11 @@ for(const id of["title","line","legend"])$(id).oninput=()=>{
 };
 for(const id of["same","sky","plate"])$(id).onchange=()=>change(()=>S[id]=$(id).checked);
 for(const l of["en","es"]){
-  $(l).onclick=()=>{lang=l;store.set("lang",l);panel();redraw()};
+  $(l).onclick=()=>{
+    const other=l==="en"?"es":"en";
+    if(l!==lang&&S.sides[0].lang===lang&&S.sides[1].lang===l&&S.sides.every(x=>x.title===undefined&&x.line===undefined&&x.legend===undefined))[S.sides[0].lang,S.sides[1].lang]=[l,other];
+    lang=l;store.set("lang",l);panel();redraw();
+  };
   $("s-"+l).onclick=()=>change(()=>{const s=S.sides[S.same?0:tab];s.lang=l;delete s.title;delete s.line;delete s.legend});
 }
 for(const i of[0,1])$("t-"+i).onclick=()=>{tab=i;panel();redraw();if(!sheetOn)go(i?"back":"front")};
@@ -855,16 +909,26 @@ $("gl").onkeydown=e=>{
   const k={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(!k)return;
   e.preventDefault();cancelAnimationFrame(view.to);view.yaw+=k[0];view.pitch=Math.min(1.2,Math.max(.03,view.pitch+k[1]));press("");look();
 };
-const fileName=(what,ext)=>["card",place(S.city).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),what].filter(Boolean).join("-")+"."+ext;
+const fileName=(what,ext)=>["card",(detail("hotel")||place(S.city)).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),what].filter(Boolean).join("-")+"."+ext;
 async function keep(name,make){
-  if(tooLong()){$("said").textContent=$("full").textContent;return}
+  if(tooLong()){$("said").textContent=T[lang].nofile;return}
   $("said").textContent=T[lang].working;
-  try{await save(name,await make());$("said").textContent=T[lang].saved(name)}catch(e){$("said").textContent=T[lang].failed;console.error(e)}
+  try{const file=await make();await save(name,file);$("said").textContent=T[lang].saved(name);return file}catch(e){$("said").textContent=T[lang].failed;console.error(e)}
 }
-$("pdf").onclick=()=>keep(fileName(S.paper,"pdf"),makePDF);
+$("jump").onclick=()=>{document.querySelector(".save").scrollIntoView({behavior:still?"auto":"smooth"});$("pdf").focus({preventScroll:true})};
+$("pdf").onclick=async()=>{
+  const seen=!$("stop").hidden;check();issues();if(!seen&&!$("stop").hidden)return; // something new to look at first
+  const name=fileName(S.paper,"pdf"),file=await keep(name,makePDF);if(!file)return;
+  $("how").open=true;
+  // On a phone, the share menu is the way to a printer, a mail or a chat.
+  try{made=new File([file],name,{type:"application/pdf"});$("send").hidden=!navigator.canShare?.({files:[made]})}catch{}
+};
+$("send").onclick=()=>navigator.share({files:[made]}).catch(e=>{if(e.name!=="AbortError"){$("send").hidden=true;$("said").textContent=T[lang].sendfail}});
 $("png3d").onclick=()=>keep(fileName("3d","png"),scenePNG);
 $("pngface").onclick=()=>{const s=S.same?0:tab;keep(fileName(s?"back":"front","png"),()=>facePNG(s))};
-$("reset").onclick=()=>{store.del("design");S=fresh();tab=0;panel();redraw();if(gl)go("front")};
+$("reset").onclick=()=>{
+  if(!sure){sure=true;$("reset").textContent=T[lang].sure;return}
+  store.del("design");S=fresh();tab=0;panel();redraw();if(gl)go("front")};
 
 if(gl){try{startGL()}catch(e){console.error(e);G=null}}
 if(!G){sheetOn=true;$("nogl").hidden=false;$("see").hidden=true;$("png3d").hidden=true;for(const s in SPOTS)$("v-"+s).hidden=true}
