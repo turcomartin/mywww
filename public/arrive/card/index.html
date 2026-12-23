@@ -74,7 +74,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px;font-wei
 label.check{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:500;cursor:pointer}
 label.check input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--wine)}
 .file{display:inline-flex;align-items:center;position:relative}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
-.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px}
 .swatches button{padding:6px 2px 8px;font-size:14px;font-weight:500;display:grid;gap:6px;justify-items:center}
 .swatches i{width:36px;height:44px;border-radius:6px;border:1.5px solid var(--line)}
 .sizes button{display:grid;text-align:start;gap:2px;width:100%;padding:12px 16px}.sizes{display:grid;gap:10px}
@@ -754,7 +754,7 @@ function clean(o){
   return{city:str(o?.city,40)??"",area:str(o?.area,40)??"",hotel:Object.fromEntries(FIELDS.map(k=>[k,str(o?.hotel?.[k],LIMITS[k]??300)??""])),net:str(o?.net,32)??"",key:"",same:!!o?.same,
     sides:d.sides.map((s,i)=>{const x=o?.sides?.[i];return{lang:known(x?.lang)?x.lang:s.lang,set:[0,1,2,3,4].includes(x?.set)?x.set:null,pick:[-1,0,1,2].includes(x?.pick)?x.pick:0,title:str(x?.title,60),line:str(x?.line,130),legend:str(x?.legend,90)}}),
     logo:/^data:image\/png;base64,/.test(o?.logo)?o.logo:"",logoAt:is("logoAt",["top","qr"]),logoSize:Math.min(20,Math.max(6,+o?.logoSize||11)),plate:!!o?.plate,theme:is("theme",[...Object.keys(THEMES),"own"]),ownA:hex("ownA"),ownInk:hex("ownInk"),
-    font:is("font",Object.keys(FONTS)),sparks:is("sparks",["title","qr","off"]),sky:o?.sky??true?true:false,size,paper:SIZES[size].papers.includes(o?.paper)?o.paper:SIZES[size].papers[0],table:is("table",Object.keys(TABLES))};
+    font:is("font",Object.keys(FONTS)),sparks:is("sparks",["title","qr","off"]),sky:o?.sky??true?true:false,size,paper:[o?.paper,d.paper].find(x=>SIZES[size].papers.includes(x))??SIZES[size].papers[0],table:is("table",Object.keys(TABLES))};
 }
 let S=clean(store.get("design",null));
 
