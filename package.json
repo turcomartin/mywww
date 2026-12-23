@@ -1,1 +1,1 @@
-{"name":"personal-portfolio","private":true,"type":"module","scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview"},"dependencies":{"astro":"^7.4.7"}}
+{"name":"personal-portfolio","private":true,"type":"module","scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview","dev:blog":"cd blog && astro dev","build:blog":"cd blog && astro build","preview:blog":"cd blog && astro preview"},"dependencies":{"astro":"^7.4.7"}}
