@@ -268,7 +268,8 @@ function readLink(){
   $("city").value=place(p.get("city"));$("area").value=place(p.get("area"));
   hotel={};for(const k in LIMITS)hotel[k]=fact(p.get(k),LIMITS[k]);for(const k of LINKS)hotel[k]=link(p.get(k),k);
   if(!hotel.hotel)hotel={}; // details with no hotel name say nothing about who wrote them
-  picks=T.en.qs.map((_,i)=>i).filter(i=>i||!hotel.hotel); // a guest in the room starts without "Getting there"
+  // A guest in the room starts with three topics, so the first answer is short: getting around, what to see and where to eat.
+  picks=hotel.hotel?[1,3,4]:T.en.qs.map((_,i)=>i);
 }
 function writeLink(){
   const p=new URLSearchParams(),c=place($("city").value),a=place($("area").value);
