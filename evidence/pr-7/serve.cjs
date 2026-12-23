@@ -1,0 +1,3 @@
+// A small static server: node serve.cjs <folder> <port>
+const http=require('http'),fs=require('fs'),path=require('path'),[,,d,port]=process.argv,M={html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript',ttf:'font/ttf'};
+http.createServer((q,r)=>{let f=path.join(d,decodeURIComponent(new URL(q.url,'http://x').pathname));if(f.endsWith('/'))f+='index.html';if(!f.startsWith(d)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404,{'content-type':M.html});return r.end(fs.readFileSync(d+'/404.html'))}r.writeHead(200,{'content-type':M[f.split('.').pop()]||'application/octet-stream'});r.end(fs.readFileSync(f))}).listen(+port);

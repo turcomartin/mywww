@@ -1,0 +1,384 @@
+PASS android-dark production: the list loads 
+PASS android-dark no posts: the empty message, no draft 
+PASS android-dark the font of the portfolio loads 
+PASS android-dark the light draws 
+PASS android-dark no sideways overflow: production list {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark canonical address, language, description, 1 title {"c":"https://blog.martinturco.com/","l":"en","d":"Notes on what I build, what I try and what I learn. Pick one and start reading.","h1":1,"n":false}
+PASS android-dark no console errors: production list 
+PASS android-dark no failed requests: production list 
+PASS android-dark link: wordmark 
+PASS android-dark link: Portfolio 
+PASS android-dark link: LinkedIn 
+PASS android-dark LinkedIn opens in a new tab 
+INFO android-dark height of the links [["Martín Rodrí",27],["All posts",41],["Portfolio",41],["LinkedIn ↗",41],["Martín Rodrí",20]]
+PASS android-dark the text is easy to read on the moving light: production list lowest 8.3 to 1 (needs 4.5) at "© 2026"
+PASS android-dark production: /sample-post/ is a 404 with its own page 
+PASS android-dark production: /_template/ is a 404 with its own page 
+PASS android-dark production: /nothing-here/ is a 404 with its own page 
+PASS android-dark no sideways overflow: 404 {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark 404: "All posts" goes to the list 
+PASS android-dark preview: the sample shows, with the Draft mark 
+PASS android-dark no sideways overflow: list with the draft {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark a tap opens the post 
+PASS android-dark no sideways overflow: sample post {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark Markdown: bold, italics, link, lists, quote, code with colors, table, order of titles {"b":true,"i":true,"a":"https://www.markdownguide.org/basic-syntax/","ul":2,"ol":2,"q":true,"code":5,"tr":3,"hs":"H1,H2,H3"}
+PASS android-dark the colors of the code are easy to read 7.2 to 1
+PASS android-dark Tab shows "Skip to content" first A Skip to conten 16
+PASS android-dark Tab reaches every link, each in view with a ring A Skip to conten > A Martín Rodrígu > A All posts > A Portfolio > A LinkedIn ↗ > A ← Back to all  > A links > PRE def greet(name > A Want to talk a > A Martín Rodrígu NO RING 
+PASS android-dark "Skip to content" goes to the post 
+PASS android-dark "Back to all posts" goes back 
+PASS android-dark no console errors: preview 
+PASS android-dark no failed requests: preview 
+PASS android-dark the text is easy to read on the moving light: post lowest 7.8 to 1 (needs 4.5) at "links"
+PASS android-dark many posts: newest first, no draft, no template 2027-06-01,2026-12-10,2026-12-01,2026-11-06,2026-11-05,2026-11-04,2026-11-03,2026-11-02,2026-11-01,2026-10-01
+FAIL android-dark no sideways overflow: list with long words {"w":412,"sw":907,"sx":0,"out":["inner DIV.site-shell 907>412","inner MAIN.wrap 891>380","inner UL.post-list 891>380","inner LI. 891>380","inner A. 891>380","inner H2. 891>380","inner P.post-description 549>380"]}
+FAIL android-dark no sideways overflow: post with a very long word in the title and the description {"w":412,"sw":675,"sx":0,"out":["inner DIV.site-shell 675>412","inner MAIN.wrap 659>380","inner ARTICLE.post 659>380","inner HEADER. 659>380","inner P.post-lede 659>380"]}
+PASS android-dark a title with <b> stays text 
+PASS android-dark canonical of a post, no noindex 
+PASS android-dark no sideways overflow: post with wide code, a wide table, a long web address, nested lists {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-dark wide code scrolls in its own box, and so does a table that does not fit [["pre",true,true],["table",true,true]]
+PASS android-dark no console errors: long post 
+PASS android-dark no failed requests: long post 
+INFO android-dark with main{overflow-wrap:break-word}: / fits
+INFO android-dark with main{overflow-wrap:break-word}: /long-one/ fits
+PASS android-dark with "less motion", the light does not move 
+PASS android-dark no WebGL: a still light, no errors 
+PASS android-dark the text is easy to read on the moving light: post, no WebGL lowest 6.3 to 1 (needs 4.5) at "links"
+PASS android-dark no JavaScript: the post is there 
+TOTAL android-dark 44 FAIL 2
+PASS android-light production: the list loads 
+PASS android-light no posts: the empty message, no draft 
+PASS android-light the font of the portfolio loads 
+PASS android-light the light draws 
+PASS android-light no sideways overflow: production list {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light canonical address, language, description, 1 title {"c":"https://blog.martinturco.com/","l":"en","d":"Notes on what I build, what I try and what I learn. Pick one and start reading.","h1":1,"n":false}
+PASS android-light no console errors: production list 
+PASS android-light no failed requests: production list 
+PASS android-light link: wordmark 
+PASS android-light link: Portfolio 
+PASS android-light link: LinkedIn 
+PASS android-light LinkedIn opens in a new tab 
+INFO android-light height of the links [["Martín Rodrí",27],["All posts",41],["Portfolio",41],["LinkedIn ↗",41],["Martín Rodrí",20]]
+PASS android-light the text is easy to read on the moving light: production list lowest 8.4 to 1 (needs 4.5) at "© 2026"
+PASS android-light production: /sample-post/ is a 404 with its own page 
+PASS android-light production: /_template/ is a 404 with its own page 
+PASS android-light production: /nothing-here/ is a 404 with its own page 
+PASS android-light no sideways overflow: 404 {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light 404: "All posts" goes to the list 
+PASS android-light preview: the sample shows, with the Draft mark 
+PASS android-light no sideways overflow: list with the draft {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light a tap opens the post 
+PASS android-light no sideways overflow: sample post {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light Markdown: bold, italics, link, lists, quote, code with colors, table, order of titles {"b":true,"i":true,"a":"https://www.markdownguide.org/basic-syntax/","ul":2,"ol":2,"q":true,"code":5,"tr":3,"hs":"H1,H2,H3"}
+PASS android-light the colors of the code are easy to read 7.2 to 1
+PASS android-light Tab shows "Skip to content" first A Skip to conten 16
+PASS android-light Tab reaches every link, each in view with a ring A Skip to conten > A Martín Rodrígu > A All posts > A Portfolio > A LinkedIn ↗ > A ← Back to all  > A links > PRE def greet(name > A Want to talk a > A Martín Rodrígu NO RING 
+PASS android-light "Skip to content" goes to the post 
+PASS android-light "Back to all posts" goes back 
+PASS android-light no console errors: preview 
+PASS android-light no failed requests: preview 
+PASS android-light the text is easy to read on the moving light: post lowest 7.8 to 1 (needs 4.5) at "links"
+PASS android-light many posts: newest first, no draft, no template 2027-06-01,2026-12-10,2026-12-01,2026-11-06,2026-11-05,2026-11-04,2026-11-03,2026-11-02,2026-11-01,2026-10-01
+FAIL android-light no sideways overflow: list with long words {"w":412,"sw":907,"sx":0,"out":["inner DIV.site-shell 907>412","inner MAIN.wrap 891>380","inner UL.post-list 891>380","inner LI. 891>380","inner A. 891>380","inner H2. 891>380","inner P.post-description 549>380"]}
+FAIL android-light no sideways overflow: post with a very long word in the title and the description {"w":412,"sw":675,"sx":0,"out":["inner DIV.site-shell 675>412","inner MAIN.wrap 659>380","inner ARTICLE.post 659>380","inner HEADER. 659>380","inner P.post-lede 659>380"]}
+PASS android-light a title with <b> stays text 
+PASS android-light canonical of a post, no noindex 
+PASS android-light no sideways overflow: post with wide code, a wide table, a long web address, nested lists {"w":412,"sw":412,"sx":0,"out":[]}
+PASS android-light wide code scrolls in its own box, and so does a table that does not fit [["pre",true,true],["table",true,true]]
+PASS android-light no console errors: long post 
+PASS android-light no failed requests: long post 
+INFO android-light with main{overflow-wrap:break-word}: / fits
+INFO android-light with main{overflow-wrap:break-word}: /long-one/ fits
+PASS android-light with "less motion", the light does not move 
+PASS android-light no WebGL: a still light, no errors 
+PASS android-light the text is easy to read on the moving light: post, no WebGL lowest 6.3 to 1 (needs 4.5) at "links"
+PASS android-light no JavaScript: the post is there 
+TOTAL android-light 44 FAIL 2
+PASS desktop-dark production: the list loads 
+PASS desktop-dark no posts: the empty message, no draft 
+PASS desktop-dark the font of the portfolio loads 
+PASS desktop-dark the light draws 
+PASS desktop-dark no sideways overflow: production list {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark canonical address, language, description, 1 title {"c":"https://blog.martinturco.com/","l":"en","d":"Notes on what I build, what I try and what I learn. Pick one and start reading.","h1":1,"n":false}
+PASS desktop-dark no console errors: production list 
+PASS desktop-dark no failed requests: production list 
+PASS desktop-dark link: wordmark 
+PASS desktop-dark link: Portfolio 
+PASS desktop-dark link: LinkedIn 
+PASS desktop-dark LinkedIn opens in a new tab 
+INFO desktop-dark height of the links [["Martín Rodrí",27],["All posts",41],["Portfolio",41],["LinkedIn ↗",41],["Martín Rodrí",20]]
+PASS desktop-dark the text is easy to read on the moving light: production list lowest 8.4 to 1 (needs 4.5) at "© 2026"
+PASS desktop-dark production: /sample-post/ is a 404 with its own page 
+PASS desktop-dark production: /_template/ is a 404 with its own page 
+PASS desktop-dark production: /nothing-here/ is a 404 with its own page 
+PASS desktop-dark no sideways overflow: 404 {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark 404: "All posts" goes to the list 
+PASS desktop-dark preview: the sample shows, with the Draft mark 
+PASS desktop-dark no sideways overflow: list with the draft {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark a tap opens the post 
+PASS desktop-dark no sideways overflow: sample post {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark Markdown: bold, italics, link, lists, quote, code with colors, table, order of titles {"b":true,"i":true,"a":"https://www.markdownguide.org/basic-syntax/","ul":2,"ol":2,"q":true,"code":5,"tr":3,"hs":"H1,H2,H3"}
+PASS desktop-dark the colors of the code are easy to read 7.2 to 1
+PASS desktop-dark Tab shows "Skip to content" first A Skip to conten 16
+PASS desktop-dark Tab reaches every link, each in view with a ring A Skip to conten > A Martín Rodrígu > A All posts > A Portfolio > A LinkedIn ↗ > A ← Back to all  > A links > PRE def greet(name > A Want to talk a > A Martín Rodrígu NO RING 
+PASS desktop-dark "Skip to content" goes to the post 
+PASS desktop-dark "Back to all posts" goes back 
+PASS desktop-dark no console errors: preview 
+PASS desktop-dark no failed requests: preview 
+PASS desktop-dark the text is easy to read on the moving light: post lowest 8.2 to 1 (needs 4.5) at "December 23, 2026"
+PASS desktop-dark many posts: newest first, no draft, no template 2027-06-01,2026-12-10,2026-12-01,2026-11-06,2026-11-05,2026-11-04,2026-11-03,2026-11-02,2026-11-01,2026-10-01
+FAIL desktop-dark no sideways overflow: list with long words {"w":1280,"sw":1417,"sx":137,"out":["inner DIV.site-shell 1417>1280","inner MAIN.wrap 1273>992","inner UL.post-list 1273>992","inner LI. 1273>992","inner A. 1273>992","inner H2. 1273>992"]}
+PASS desktop-dark no sideways overflow: post with a very long word in the title and the description {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark a title with <b> stays text 
+PASS desktop-dark canonical of a post, no noindex 
+PASS desktop-dark no sideways overflow: post with wide code, a wide table, a long web address, nested lists {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-dark wide code scrolls in its own box, and so does a table that does not fit [["pre",true,true],["table",false,false]]
+PASS desktop-dark no console errors: long post 
+PASS desktop-dark no failed requests: long post 
+INFO desktop-dark with main{overflow-wrap:break-word}: / fits
+INFO desktop-dark with main{overflow-wrap:break-word}: /long-one/ fits
+PASS desktop-dark with "less motion", the light does not move 
+PASS desktop-dark no WebGL: a still light, no errors 
+PASS desktop-dark the text is easy to read on the moving light: post, no WebGL lowest 5.6 to 1 (needs 4.5) at "↗"
+PASS desktop-dark no JavaScript: the post is there 
+TOTAL desktop-dark 44 FAIL 1
+PASS desktop-light production: the list loads 
+PASS desktop-light no posts: the empty message, no draft 
+PASS desktop-light the font of the portfolio loads 
+PASS desktop-light the light draws 
+PASS desktop-light no sideways overflow: production list {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light canonical address, language, description, 1 title {"c":"https://blog.martinturco.com/","l":"en","d":"Notes on what I build, what I try and what I learn. Pick one and start reading.","h1":1,"n":false}
+PASS desktop-light no console errors: production list 
+PASS desktop-light no failed requests: production list 
+PASS desktop-light link: wordmark 
+PASS desktop-light link: Portfolio 
+PASS desktop-light link: LinkedIn 
+PASS desktop-light LinkedIn opens in a new tab 
+INFO desktop-light height of the links [["Martín Rodrí",27],["All posts",41],["Portfolio",41],["LinkedIn ↗",41],["Martín Rodrí",20]]
+PASS desktop-light the text is easy to read on the moving light: production list lowest 8.5 to 1 (needs 4.5) at "© 2026"
+PASS desktop-light production: /sample-post/ is a 404 with its own page 
+PASS desktop-light production: /_template/ is a 404 with its own page 
+PASS desktop-light production: /nothing-here/ is a 404 with its own page 
+PASS desktop-light no sideways overflow: 404 {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light 404: "All posts" goes to the list 
+PASS desktop-light preview: the sample shows, with the Draft mark 
+PASS desktop-light no sideways overflow: list with the draft {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light a tap opens the post 
+PASS desktop-light no sideways overflow: sample post {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light Markdown: bold, italics, link, lists, quote, code with colors, table, order of titles {"b":true,"i":true,"a":"https://www.markdownguide.org/basic-syntax/","ul":2,"ol":2,"q":true,"code":5,"tr":3,"hs":"H1,H2,H3"}
+PASS desktop-light the colors of the code are easy to read 7.2 to 1
+PASS desktop-light Tab shows "Skip to content" first A Skip to conten 16
+PASS desktop-light Tab reaches every link, each in view with a ring A Skip to conten > A Martín Rodrígu > A All posts > A Portfolio > A LinkedIn ↗ > A ← Back to all  > A links > PRE def greet(name > A Want to talk a > A Martín Rodrígu NO RING 
+PASS desktop-light "Skip to content" goes to the post 
+PASS desktop-light "Back to all posts" goes back 
+PASS desktop-light no console errors: preview 
+PASS desktop-light no failed requests: preview 
+PASS desktop-light the text is easy to read on the moving light: post lowest 8.2 to 1 (needs 4.5) at "December 23, 2026"
+PASS desktop-light many posts: newest first, no draft, no template 2027-06-01,2026-12-10,2026-12-01,2026-11-06,2026-11-05,2026-11-04,2026-11-03,2026-11-02,2026-11-01,2026-10-01
+FAIL desktop-light no sideways overflow: list with long words {"w":1280,"sw":1417,"sx":137,"out":["inner DIV.site-shell 1417>1280","inner MAIN.wrap 1273>992","inner UL.post-list 1273>992","inner LI. 1273>992","inner A. 1273>992","inner H2. 1273>992"]}
+PASS desktop-light no sideways overflow: post with a very long word in the title and the description {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light a title with <b> stays text 
+PASS desktop-light canonical of a post, no noindex 
+PASS desktop-light no sideways overflow: post with wide code, a wide table, a long web address, nested lists {"w":1280,"sw":1280,"sx":0,"out":[]}
+PASS desktop-light wide code scrolls in its own box, and so does a table that does not fit [["pre",true,true],["table",false,false]]
+PASS desktop-light no console errors: long post 
+PASS desktop-light no failed requests: long post 
+INFO desktop-light with main{overflow-wrap:break-word}: / fits
+INFO desktop-light with main{overflow-wrap:break-word}: /long-one/ fits
+PASS desktop-light with "less motion", the light does not move 
+PASS desktop-light no WebGL: a still light, no errors 
+PASS desktop-light the text is easy to read on the moving light: post, no WebGL lowest 5.6 to 1 (needs 4.5) at "↗"
+PASS desktop-light no JavaScript: the post is there 
+TOTAL desktop-light 44 FAIL 1
+PASS iphone-dark production: the list loads 
+PASS iphone-dark no posts: the empty message, no draft 
+PASS iphone-dark the font of the portfolio loads 
+PASS iphone-dark the light draws 
+PASS iphone-dark no sideways overflow: production list {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark canonical address, language, description, 1 title {"c":"https://blog.martinturco.com/","l":"en","d":"Notes on what I build, what I try and what I learn. Pick one and start reading.","h1":1,"n":false}
+PASS iphone-dark no console errors: production list 
+PASS iphone-dark no failed requests: production list 
+PASS iphone-dark link: wordmark 
+PASS iphone-dark link: Portfolio 
+PASS iphone-dark link: LinkedIn 
+PASS iphone-dark LinkedIn opens in a new tab 
+INFO iphone-dark height of the links [["Martín Rodrí",27],["All posts",41],["Portfolio",41],["LinkedIn ↗",41],["Martín Rodrí",20]]
+PASS iphone-dark the text is easy to read on the moving light: production list lowest 8.1 to 1 (needs 4.5) at "© 2026"
+PASS iphone-dark production: /sample-post/ is a 404 with its own page 
+PASS iphone-dark production: /_template/ is a 404 with its own page 
+PASS iphone-dark production: /nothing-here/ is a 404 with its own page 
+PASS iphone-dark no sideways overflow: 404 {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark 404: "All posts" goes to the list 
+PASS iphone-dark preview: the sample shows, with the Draft mark 
+PASS iphone-dark no sideways overflow: list with the draft {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark a tap opens the post 
+PASS iphone-dark no sideways overflow: sample post {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark Markdown: bold, italics, link, lists, quote, code with colors, table, order of titles {"b":true,"i":true,"a":"https://www.markdownguide.org/basic-syntax/","ul":2,"ol":2,"q":true,"code":5,"tr":3,"hs":"H1,H2,H3"}
+PASS iphone-dark the colors of the code are easy to read 7.2 to 1
+PASS iphone-dark Tab shows "Skip to content" first A Skip to conten 16
+PASS iphone-dark Tab reaches every link, each in view with a ring A Skip to conten > A Martín Rodrígu > A All posts > A Portfolio > A LinkedIn ↗ > A ← Back to all  > A links > PRE def greet(name > A Want to talk a > A Martín Rodrígu NO RING 
+PASS iphone-dark "Skip to content" goes to the post 
+PASS iphone-dark "Back to all posts" goes back 
+PASS iphone-dark no console errors: preview 
+PASS iphone-dark no failed requests: preview 
+PASS iphone-dark the text is easy to read on the moving light: post lowest 7.9 to 1 (needs 4.5) at "links"
+PASS iphone-dark many posts: newest first, no draft, no template 2027-06-01,2026-12-10,2026-12-01,2026-11-06,2026-11-05,2026-11-04,2026-11-03,2026-11-02,2026-11-01,2026-10-01
+FAIL iphone-dark no sideways overflow: list with long words {"w":390,"sw":907,"sx":0,"out":["inner DIV.site-shell 907>390","inner MAIN.wrap 891>358","inner UL.post-list 891>358","inner LI. 891>358","inner A. 891>358","inner H2. 891>358","inner P.post-description 549>358"]}
+FAIL iphone-dark no sideways overflow: post with a very long word in the title and the description {"w":390,"sw":675,"sx":0,"out":["inner DIV.site-shell 675>390","inner MAIN.wrap 659>358","inner ARTICLE.post 659>358","inner HEADER. 659>358","inner P.post-lede 659>358"]}
+PASS iphone-dark a title with <b> stays text 
+PASS iphone-dark canonical of a post, no noindex 
+PASS iphone-dark no sideways overflow: post with wide code, a wide table, a long web address, nested lists {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-dark wide code scrolls in its own box, and so does a table that does not fit [["pre",true,true],["table",true,true]]
+PASS iphone-dark no console errors: long post 
+PASS iphone-dark no failed requests: long post 
+INFO iphone-dark with main{overflow-wrap:break-word}: / fits
+INFO iphone-dark with main{overflow-wrap:break-word}: /long-one/ fits
+PASS iphone-dark with "less motion", the light does not move 
+PASS iphone-dark no WebGL: a still light, no errors 
+PASS iphone-dark the text is easy to read on the moving light: post, no WebGL lowest 6.5 to 1 (needs 4.5) at "links"
+PASS iphone-dark no JavaScript: the post is there 
+TOTAL iphone-dark 44 FAIL 2
+PASS iphone-light production: the list loads 
+PASS iphone-light no posts: the empty message, no draft 
+PASS iphone-light the font of the portfolio loads 
+PASS iphone-light the light draws 
+PASS iphone-light no sideways overflow: production list {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light canonical address, language, description, 1 title {"c":"https://blog.martinturco.com/","l":"en","d":"Notes on what I build, what I try and what I learn. Pick one and start reading.","h1":1,"n":false}
+PASS iphone-light no console errors: production list 
+PASS iphone-light no failed requests: production list 
+PASS iphone-light link: wordmark 
+PASS iphone-light link: Portfolio 
+PASS iphone-light link: LinkedIn 
+PASS iphone-light LinkedIn opens in a new tab 
+INFO iphone-light height of the links [["Martín Rodrí",27],["All posts",41],["Portfolio",41],["LinkedIn ↗",41],["Martín Rodrí",20]]
+PASS iphone-light the text is easy to read on the moving light: production list lowest 8.1 to 1 (needs 4.5) at "© 2026"
+PASS iphone-light production: /sample-post/ is a 404 with its own page 
+PASS iphone-light production: /_template/ is a 404 with its own page 
+PASS iphone-light production: /nothing-here/ is a 404 with its own page 
+PASS iphone-light no sideways overflow: 404 {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light 404: "All posts" goes to the list 
+PASS iphone-light preview: the sample shows, with the Draft mark 
+PASS iphone-light no sideways overflow: list with the draft {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light a tap opens the post 
+PASS iphone-light no sideways overflow: sample post {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light Markdown: bold, italics, link, lists, quote, code with colors, table, order of titles {"b":true,"i":true,"a":"https://www.markdownguide.org/basic-syntax/","ul":2,"ol":2,"q":true,"code":5,"tr":3,"hs":"H1,H2,H3"}
+PASS iphone-light the colors of the code are easy to read 7.2 to 1
+PASS iphone-light Tab shows "Skip to content" first A Skip to conten 16
+PASS iphone-light Tab reaches every link, each in view with a ring A Skip to conten > A Martín Rodrígu > A All posts > A Portfolio > A LinkedIn ↗ > A ← Back to all  > A links > PRE def greet(name > A Want to talk a > A Martín Rodrígu NO RING 
+PASS iphone-light "Skip to content" goes to the post 
+PASS iphone-light "Back to all posts" goes back 
+PASS iphone-light no console errors: preview 
+PASS iphone-light no failed requests: preview 
+PASS iphone-light the text is easy to read on the moving light: post lowest 7.9 to 1 (needs 4.5) at "links"
+PASS iphone-light many posts: newest first, no draft, no template 2027-06-01,2026-12-10,2026-12-01,2026-11-06,2026-11-05,2026-11-04,2026-11-03,2026-11-02,2026-11-01,2026-10-01
+FAIL iphone-light no sideways overflow: list with long words {"w":390,"sw":907,"sx":0,"out":["inner DIV.site-shell 907>390","inner MAIN.wrap 891>358","inner UL.post-list 891>358","inner LI. 891>358","inner A. 891>358","inner H2. 891>358","inner P.post-description 549>358"]}
+FAIL iphone-light no sideways overflow: post with a very long word in the title and the description {"w":390,"sw":675,"sx":0,"out":["inner DIV.site-shell 675>390","inner MAIN.wrap 659>358","inner ARTICLE.post 659>358","inner HEADER. 659>358","inner P.post-lede 659>358"]}
+PASS iphone-light a title with <b> stays text 
+PASS iphone-light canonical of a post, no noindex 
+PASS iphone-light no sideways overflow: post with wide code, a wide table, a long web address, nested lists {"w":390,"sw":390,"sx":0,"out":[]}
+PASS iphone-light wide code scrolls in its own box, and so does a table that does not fit [["pre",true,true],["table",true,true]]
+PASS iphone-light no console errors: long post 
+PASS iphone-light no failed requests: long post 
+INFO iphone-light with main{overflow-wrap:break-word}: / fits
+INFO iphone-light with main{overflow-wrap:break-word}: /long-one/ fits
+PASS iphone-light with "less motion", the light does not move 
+PASS iphone-light no WebGL: a still light, no errors 
+PASS iphone-light the text is easy to read on the moving light: post, no WebGL lowest 6.5 to 1 (needs 4.5) at "links"
+PASS iphone-light no JavaScript: the post is there 
+TOTAL iphone-light 44 FAIL 2
+PASS narrow-dark production: the list loads 
+PASS narrow-dark no posts: the empty message, no draft 
+PASS narrow-dark the font of the portfolio loads 
+PASS narrow-dark the light draws 
+PASS narrow-dark no sideways overflow: production list {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark canonical address, language, description, 1 title {"c":"https://blog.martinturco.com/","l":"en","d":"Notes on what I build, what I try and what I learn. Pick one and start reading.","h1":1,"n":false}
+PASS narrow-dark no console errors: production list 
+PASS narrow-dark no failed requests: production list 
+PASS narrow-dark link: wordmark 
+PASS narrow-dark link: Portfolio 
+PASS narrow-dark link: LinkedIn 
+PASS narrow-dark LinkedIn opens in a new tab 
+INFO narrow-dark height of the links [["Martín Rodrí",27],["All posts",41],["Portfolio",41],["LinkedIn ↗",41],["Martín Rodrí",20]]
+PASS narrow-dark the text is easy to read on the moving light: production list lowest 8.2 to 1 (needs 4.5) at "© 2026"
+PASS narrow-dark production: /sample-post/ is a 404 with its own page 
+PASS narrow-dark production: /_template/ is a 404 with its own page 
+PASS narrow-dark production: /nothing-here/ is a 404 with its own page 
+PASS narrow-dark no sideways overflow: 404 {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark 404: "All posts" goes to the list 
+PASS narrow-dark preview: the sample shows, with the Draft mark 
+PASS narrow-dark no sideways overflow: list with the draft {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark a tap opens the post 
+PASS narrow-dark no sideways overflow: sample post {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark Markdown: bold, italics, link, lists, quote, code with colors, table, order of titles {"b":true,"i":true,"a":"https://www.markdownguide.org/basic-syntax/","ul":2,"ol":2,"q":true,"code":5,"tr":3,"hs":"H1,H2,H3"}
+PASS narrow-dark the colors of the code are easy to read 7.2 to 1
+PASS narrow-dark Tab shows "Skip to content" first A Skip to conten 16
+PASS narrow-dark Tab reaches every link, each in view with a ring A Skip to conten > A Martín Rodrígu > A All posts > A Portfolio > A LinkedIn ↗ > A ← Back to all  > A links > PRE def greet(name > A Want to talk a > A Martín Rodrígu NO RING 
+PASS narrow-dark "Skip to content" goes to the post 
+PASS narrow-dark "Back to all posts" goes back 
+PASS narrow-dark no console errors: preview 
+PASS narrow-dark no failed requests: preview 
+PASS narrow-dark the text is easy to read on the moving light: post lowest 8.0 to 1 (needs 4.5) at "December 23, 2026"
+PASS narrow-dark many posts: newest first, no draft, no template 2027-06-01,2026-12-10,2026-12-01,2026-11-06,2026-11-05,2026-11-04,2026-11-03,2026-11-02,2026-11-01,2026-10-01
+FAIL narrow-dark no sideways overflow: list with long words {"w":320,"sw":908,"sx":0,"out":["inner DIV.site-shell 907>320","inner MAIN.wrap 891>288","inner UL.post-list 891>288","inner LI. 891>288","inner A. 891>288","inner H2. 891>288","inner P.post-description 549>288"]}
+FAIL narrow-dark no sideways overflow: post with a very long word in the title and the description {"w":320,"sw":675,"sx":0,"out":["inner DIV.site-shell 675>320","inner MAIN.wrap 659>288","inner ARTICLE.post 659>288","inner HEADER. 659>288","inner P.post-lede 659>288"]}
+PASS narrow-dark a title with <b> stays text 
+PASS narrow-dark canonical of a post, no noindex 
+PASS narrow-dark no sideways overflow: post with wide code, a wide table, a long web address, nested lists {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-dark wide code scrolls in its own box, and so does a table that does not fit [["pre",true,true],["table",true,true]]
+PASS narrow-dark no console errors: long post 
+PASS narrow-dark no failed requests: long post 
+INFO narrow-dark with main{overflow-wrap:break-word}: / fits
+INFO narrow-dark with main{overflow-wrap:break-word}: /long-one/ fits
+PASS narrow-dark with "less motion", the light does not move 
+PASS narrow-dark no WebGL: a still light, no errors 
+PASS narrow-dark the text is easy to read on the moving light: post, no WebGL lowest 6.9 to 1 (needs 4.5) at "December 23, 2026"
+PASS narrow-dark no JavaScript: the post is there 
+TOTAL narrow-dark 44 FAIL 2
+PASS narrow-light production: the list loads 
+PASS narrow-light no posts: the empty message, no draft 
+PASS narrow-light the font of the portfolio loads 
+PASS narrow-light the light draws 
+PASS narrow-light no sideways overflow: production list {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light canonical address, language, description, 1 title {"c":"https://blog.martinturco.com/","l":"en","d":"Notes on what I build, what I try and what I learn. Pick one and start reading.","h1":1,"n":false}
+PASS narrow-light no console errors: production list 
+PASS narrow-light no failed requests: production list 
+PASS narrow-light link: wordmark 
+PASS narrow-light link: Portfolio 
+PASS narrow-light link: LinkedIn 
+PASS narrow-light LinkedIn opens in a new tab 
+INFO narrow-light height of the links [["Martín Rodrí",27],["All posts",41],["Portfolio",41],["LinkedIn ↗",41],["Martín Rodrí",20]]
+PASS narrow-light the text is easy to read on the moving light: production list lowest 8.2 to 1 (needs 4.5) at "© 2026"
+PASS narrow-light production: /sample-post/ is a 404 with its own page 
+PASS narrow-light production: /_template/ is a 404 with its own page 
+PASS narrow-light production: /nothing-here/ is a 404 with its own page 
+PASS narrow-light no sideways overflow: 404 {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light 404: "All posts" goes to the list 
+PASS narrow-light preview: the sample shows, with the Draft mark 
+PASS narrow-light no sideways overflow: list with the draft {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light a tap opens the post 
+PASS narrow-light no sideways overflow: sample post {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light Markdown: bold, italics, link, lists, quote, code with colors, table, order of titles {"b":true,"i":true,"a":"https://www.markdownguide.org/basic-syntax/","ul":2,"ol":2,"q":true,"code":5,"tr":3,"hs":"H1,H2,H3"}
+PASS narrow-light the colors of the code are easy to read 7.2 to 1
+PASS narrow-light Tab shows "Skip to content" first A Skip to conten 16
+PASS narrow-light Tab reaches every link, each in view with a ring A Skip to conten > A Martín Rodrígu > A All posts > A Portfolio > A LinkedIn ↗ > A ← Back to all  > A links > PRE def greet(name > A Want to talk a > A Martín Rodrígu NO RING 
+PASS narrow-light "Skip to content" goes to the post 
+PASS narrow-light "Back to all posts" goes back 
+PASS narrow-light no console errors: preview 
+PASS narrow-light no failed requests: preview 
+PASS narrow-light the text is easy to read on the moving light: post lowest 8.0 to 1 (needs 4.5) at "December 23, 2026"
+PASS narrow-light many posts: newest first, no draft, no template 2027-06-01,2026-12-10,2026-12-01,2026-11-06,2026-11-05,2026-11-04,2026-11-03,2026-11-02,2026-11-01,2026-10-01
+FAIL narrow-light no sideways overflow: list with long words {"w":320,"sw":908,"sx":0,"out":["inner DIV.site-shell 907>320","inner MAIN.wrap 891>288","inner UL.post-list 891>288","inner LI. 891>288","inner A. 891>288","inner H2. 891>288","inner P.post-description 549>288"]}
+FAIL narrow-light no sideways overflow: post with a very long word in the title and the description {"w":320,"sw":675,"sx":0,"out":["inner DIV.site-shell 675>320","inner MAIN.wrap 659>288","inner ARTICLE.post 659>288","inner HEADER. 659>288","inner P.post-lede 659>288"]}
+PASS narrow-light a title with <b> stays text 
+PASS narrow-light canonical of a post, no noindex 
+PASS narrow-light no sideways overflow: post with wide code, a wide table, a long web address, nested lists {"w":320,"sw":320,"sx":0,"out":[]}
+PASS narrow-light wide code scrolls in its own box, and so does a table that does not fit [["pre",true,true],["table",true,true]]
+PASS narrow-light no console errors: long post 
+PASS narrow-light no failed requests: long post 
+INFO narrow-light with main{overflow-wrap:break-word}: / fits
+INFO narrow-light with main{overflow-wrap:break-word}: /long-one/ fits
+PASS narrow-light with "less motion", the light does not move 
+PASS narrow-light no WebGL: a still light, no errors 
+PASS narrow-light the text is easy to read on the moving light: post, no WebGL lowest 6.9 to 1 (needs 4.5) at "December 23, 2026"
+PASS narrow-light no JavaScript: the post is there 
+TOTAL narrow-light 44 FAIL 2
