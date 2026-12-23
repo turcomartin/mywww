@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, formatDate } from '../posts';
+import { site } from '../../site.mjs';
+
+const posts = await getPosts();
+---
+<Base title={`Blog | ${site.author}`} description={site.intro}>
+  <div class="list-heading">
+    <h1>Blog<span class="accent-dot">.</span></h1>
+    <p>{site.intro}</p>
+  </div>
+  {posts.length === 0 && <p class="empty">You got here early. The first post is on its way.</p>}
+  {posts.length > 0 && (
+    <ul class="post-list">
+      {posts.map(({ id, data }) => (
+        <li>
+          <a href={`/${id}/`}>
+            <p class="post-meta">
+              <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
+              {data.draft && <span class="draft">Draft</span>}
+            </p>
+            <h2>{data.title}</h2>
+            <p class="post-description">{data.description}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</Base>

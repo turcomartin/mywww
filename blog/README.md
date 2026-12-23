@@ -1,0 +1,35 @@
+# Blog
+
+The blog is a second static site in this repository. It uses the packages, the font and the background of the portfolio, and it builds on its own into `blog/dist`.
+
+## Add a post
+
+1. Copy `src/content/posts/_template.md` and give it a new name in the same folder. The name is the address: `my-first-post.md` becomes `/my-first-post/`.
+2. Change the title, the description and the date, and write below in Markdown.
+3. Delete the `draft: true` line when you want it online, and merge to `main`.
+
+You can do all of it on github.com, from a phone too.
+
+## See it on your computer
+
+- `npm run dev:blog` shows the blog with the drafts.
+- `npm run build:blog` builds what goes online, without drafts.
+- `SHOW_DRAFTS=true npm run build:blog` builds a preview with the drafts.
+
+## Change the address or the intro
+
+They are in `site.mjs`.
+
+## Put it on its subdomain
+
+The blog is a second static site in the DigitalOcean app that already serves the portfolio. DigitalOcean [doesn't charge more](https://docs.digitalocean.com/products/app-platform/details/pricing/) for a second static site in the same app.
+
+1. **Merge** the blog to `main`.
+2. **DigitalOcean, add the site:** open the app, add a component from this repository, branch `main`, type Static Site. Name: `blog`. Source directory: `/`. Build command: `npm run build:blog`. Output directory: `blog/dist`.
+3. **DigitalOcean, add the domain:** Networking, Domains, Add domain, `blog.martinturco.com`, "You manage your domain". Copy the address that ends in `ondigitalocean.app`.
+4. **Cloudflare, add the DNS record:** type `CNAME`, name `blog`, target the address you copied, proxy status "DNS only".
+5. **DigitalOcean, send the subdomain to the blog:** Networking, Component routing rules, Add routing rule. Domain `blog.martinturco.com`, path `/`, component `blog`. Leave the rule of the portfolio as it is, and delete any other rule that step 2 made for `blog`.
+
+DNS can take a while to update. The blog is ready when `https://blog.martinturco.com` opens with the padlock.
+
+More: [domains and routing in App Platform](https://docs.digitalocean.com/products/app-platform/how-to/manage-domains/).
