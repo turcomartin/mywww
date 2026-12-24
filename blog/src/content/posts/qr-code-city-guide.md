@@ -4,11 +4,13 @@ description: I wondered if I could do it without building yet another chat. It t
 date: 2026-12-23
 ---
 
-I wondered if a QR code could turn the AI you already use into a city guide.
+I was chatting with Claude to plan a trip, and I thought something like this could come in handy for accommodations too.
 
-You arrive in a new city and scan a code. Your own ChatGPT, Claude or Gemini tells you how to get to your place, what to see and when the shops close. You don’t install anything new.
+Their guests arrive in a new city and have to make their way around it. What if the place where they stay could share a curated prompt with them? A prompt is the message you write to an AI. Here, somebody already wrote it for you.
 
-So I tried it. The result is a page called [Let’s plan your trip](https://martinturco.com/arrive/), and it takes any city.
+So I put one in a QR code. You scan it, and your own ChatGPT, Claude or Gemini tells you how to get to your place, what to see and when the shops close. You don’t install anything new.
+
+The result is a page called [Let’s plan your trip](https://martinturco.com/arrive/), and it takes any city.
 
 ## Why not build another chat?
 
@@ -16,7 +18,7 @@ The obvious way was to build my own chat. It would be expensive to run and hard 
 
 So my page has no chat, and no backend either. You type a city and pick your AI. The page writes a message, and your AI answers it.
 
-In the end it’s just a prompt that organizes your trip, inside a QR code.
+Guests scan the code, tap send, and have a plan for their stay, tailored to their preferences. No new app. They keep their data with them, in the AI they already use.
 
 ## What does the message tell your AI?
 
