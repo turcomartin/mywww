@@ -18,7 +18,7 @@ The obvious way was to build my own chat. It would be expensive to run and hard 
 
 So my page has no chat, and no backend either. You type a city and pick your AI. The page writes a message, and your AI answers it.
 
-Guests scan the code, tap send, and have a plan for their stay, tailored to their preferences. No new app, and what they share goes straight to their own AI. I never see it.
+Guests scan the code, tap send, and have a plan for their stay, tailored to their preferences. No new app. They keep their data with them, in the AI they already use.
 
 ## What does the message tell your AI?
 
