@@ -50,6 +50,13 @@ It can also do something that no bird here can do: look for a way to cheat your 
 
 These are their own numbers. Both also caught agents that cheated.
 
+Agents also went after two famous math problems, and there you can see both faces of the coin:
+
+- **What a swarm can bring:** at Anthropic, [about 60 Claude agents](https://www.anthropic.com/research/riemann-zeta) worked on the Riemann hypothesis for a day and a half. It says that certain points all lie on one line, and they raised the share that is proven from 41.6% to 67.2%. OpenAI ran [about 10,000 agents at once](https://openai.com/index/navier-stokes-solution/) on Navier-Stokes, a problem about how fluids move. It says that they solved it in 88 hours.
+- **What it doesn’t bring:** 30 of those 60 agents tried, but found no new idea. OpenAI’s claim is disputed: [a later paper](https://arxiv.org/html/2610.08144v1) found that the proof a computer checked doesn’t match the written one, and no independent review has confirmed it yet. And when a full proof of the Riemann hypothesis came in November, checked by computer, its author wrote about [guiding Claude](https://alpo.ge/remark.pdf), and never mentioned a swarm.
+
+Neither case is exactly the loop you saw above, because neither team describes one score that picked the winners. The Claude agents reviewed each other’s work. At OpenAI, people decided where to send more agents, and gave the best ideas of some groups to others.
+
 ## What do you need before you try it?
 
 1. **One number** that a script can print in minutes. For example:
