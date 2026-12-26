@@ -52,7 +52,12 @@ These are their own numbers. Both also caught agents that cheated.
 
 ## What do you need before you try it?
 
-1. **One number** that a script can print in minutes.
+1. **One number** that a script can print in minutes. For example:
+   - how many seconds a page takes to load
+   - how many of 200 support emails get the right label
+   - how far a forecast is from the real sales
+   - what 1,000 requests cost you
+   - here, how many pipes a bird passes
 2. **A hidden test.** If agents can read it, they can learn the answers.
 3. **A different direction for each agent,** or you pay many times for the same idea.
 4. **One log of every try,** also the failures, that all agents read.
