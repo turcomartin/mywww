@@ -28,6 +28,19 @@ Write this in the Markdown, on its own lines:
 
 To show what is in the brain of the best bird, add `<flappy-brain></flappy-brain>` below the game, on its own line. It needs the game on the same page.
 
+To let readers skip a part, put it between these lines. It starts closed:
+
+```html
+<details>
+<summary>
+<h2>Your question?</h2>
+</summary>
+
+Your text in Markdown, with an empty line before and after.
+
+</details>
+```
+
 Only a post with the first tag loads the code. The code is in `src/flappy`, and the page, the scripts and the tests all use the same `game.ts`. You need Node 22.18 or newer for these:
 
 - `npm run flappy:test` checks the game, the score and the learning.

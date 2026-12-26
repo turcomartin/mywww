@@ -117,13 +117,22 @@ export class FlappyBrain extends HTMLElement {
       button.onclick = () => { this.$('.top p').setAttribute('aria-live', 'polite'); act[button.dataset.do!](); };
     });
 
+    // In a part of the post that starts closed, a link to it opens it.
+    const details = this.closest('details');
+    const openLinked = () => {
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (details && target && details.contains(target)) details.open = true;
+    };
+    openLinked();
+    addEventListener('hashchange', openLinked);
+
     const game = this.game;
     const news = () => this.follow();
     game.addEventListener('generation', news);
     const size = new ResizeObserver(() => this.draw());
     size.observe(this.$('.net'));
     const recolor = () => { this.colors = readColors(this, this.root); this.draw(); };
-    this.observers = [size, onTheme(recolor), { disconnect() { game.removeEventListener('generation', news); } }];
+    this.observers = [size, onTheme(recolor), { disconnect() { game.removeEventListener('generation', news); removeEventListener('hashchange', openLinked); } }];
     this.colors = readColors(this, this.root);
     this.follow();
   }
