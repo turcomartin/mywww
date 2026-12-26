@@ -78,6 +78,44 @@ test('evolution keeps the size of the flock and of each brain', () => {
   assert.ok(flock.brains.every((brain) => brain.length === SIZE && brain.every(Number.isFinite)));
 });
 
+test('a birth says where each number of a new bird comes from', () => {
+  const flock = new Flock(7);
+  assert.equal(flock.births.length, 0);
+  flock.finish();
+  const parents = flock.brains;
+  flock.breed();
+  assert.equal(flock.births.length, FLOCK);
+  let changed = 0;
+  flock.births.forEach((birth, b) => {
+    assert.ok(parents.includes(birth.mother) && parents.includes(birth.father));
+    flock.brains[b].forEach((weight, i) => {
+      if (birth.changed[i]) changed++;
+      else assert.equal(weight, birth.fromMother[i] ? birth.mother[i] : birth.father[i]);
+    });
+  });
+  // One number in ten, give or take what chance does in 14,800 numbers.
+  assert.ok(Math.abs(changed / (FLOCK * SIZE) - 0.1) < 0.01);
+});
+
+test('the post tells the truth about what the numbers add up to', () => {
+  const flaps = (brain: Float32Array, birdY: number, birdV: number) =>
+    asPlayer(brain)({ birdY, birdV, pipeX: 120, gapTop: 137, gapBottom: 262, gapV: 0 });
+  for (const seed of [1, 2, 3, 4]) {
+    const flock = new Flock(seed);
+    const stuck = flock.brains.filter((brain) => {
+      const answers = [40, 120, 200, 280, 360].flatMap((y) => [-12, -6, 0, 6, 12].map((v) => flaps(brain, y, v)));
+      return new Set(answers).size === 1;
+    });
+    assert.ok(stuck.length > FLOCK * 0.7, `${stuck.length} birds always or never flap`);
+    for (let i = 1; i < 30; i++) { flock.finish(); flock.breed(); }
+    flock.finish();
+    const best = flock.best();
+    assert.equal(flaps(best, 340, 10), true, 'low and falling');
+    assert.equal(flaps(best, 60, 6), false, 'high and falling');
+    assert.equal(flaps(best, 300, -10), false, 'low and rising');
+  }
+});
+
 test('the birds learn: after 60 generations the best one beats the simple rule', () => {
   const judge = games(20, 11);
   const fresh = games(50, 12);

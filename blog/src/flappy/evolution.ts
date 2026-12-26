@@ -16,6 +16,16 @@ export const SIZE = (INPUTS + 1) * HIDDEN + (HIDDEN + 1) * 2;
 
 export type Brain = Float32Array;
 
+/** Where the numbers of a new bird come from. */
+export interface Birth {
+  mother: Brain;
+  father: Brain;
+  /** For each number: 1 if it is the mother's, 0 if it is the father's. */
+  fromMother: Uint8Array;
+  /** For each number: 1 if chance changed it after that. */
+  changed: Uint8Array;
+}
+
 /** Asks a brain what to do. */
 export function think(brain: Brain, s: State): boolean {
   // All six numbers go to roughly 0..1, so no input shouts louder than the rest.
@@ -47,6 +57,8 @@ export const asPlayer = (brain: Brain): Player => (state) => think(brain, state)
 export class Flock {
   generation = 1;
   brains: Brain[];
+  /** One for each brain. Empty in generation 1, because those birds have no parents. */
+  births: Birth[] = [];
   birds: Bird[] = [];
   course!: Course;
   pipe!: Pipe;
@@ -85,12 +97,15 @@ export class Flock {
     });
   }
 
-  /** The brain that stayed alive the longest in this generation. */
-  best(): Brain {
+  /** The place in the flock of the bird that stayed alive the longest. */
+  bestIndex(): number {
     let best = 0;
     this.birds.forEach((bird, i) => { if (bird.frames > this.birds[best].frames) best = i; });
-    return this.brains[best];
+    return best;
   }
+
+  /** The brain that stayed alive the longest in this generation. */
+  best(): Brain { return this.brains[this.bestIndex()]; }
 
   /** The birds that lived longer get more children. Nobody tells them why. */
   breed() {
@@ -103,14 +118,21 @@ export class Flock {
       while (i < FLOCK - 1 && (r -= chances[i]) > 0) i++;
       return this.brains[i];
     };
+    const births: Birth[] = [];
     this.brains = Array.from({ length: FLOCK }, () => {
       const mother = pick();
       const father = pick();
+      const birth = { mother, father, fromMother: new Uint8Array(SIZE), changed: new Uint8Array(SIZE) };
+      births.push(birth);
       return mother.map((weight, i) => {
-        const gene = this.next() < 0.5 ? weight : father[i];
-        return this.next() < MUTATION ? gene + this.gauss() * 0.5 : gene;
+        if (this.next() < 0.5) birth.fromMother[i] = 1;
+        const gene = birth.fromMother[i] ? weight : father[i];
+        if (this.next() >= MUTATION) return gene;
+        birth.changed[i] = 1;
+        return gene + this.gauss() * 0.5;
       });
     });
+    this.births = births;
     this.generation++;
     this.start();
   }

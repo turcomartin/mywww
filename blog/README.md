@@ -26,7 +26,9 @@ Write this in the Markdown, on its own lines:
 </flappy-birds>
 ```
 
-Only a post with this tag loads the game. The code is in `src/flappy`, and the page, the scripts and the tests all use the same `game.ts`. You need Node 22.18 or newer for these:
+To show what is in the brain of the best bird, add `<flappy-brain></flappy-brain>` below the game, on its own line. It needs the game on the same page.
+
+Only a post with the first tag loads the code. The code is in `src/flappy`, and the page, the scripts and the tests all use the same `game.ts`. You need Node 22.18 or newer for these:
 
 - `npm run flappy:test` checks the game, the score and the learning.
 - `npm run flappy:score -- blog/src/flappy/bots/hand.ts` scores a bot on 200 new games. Add `--from 42` to give two bots the same games.

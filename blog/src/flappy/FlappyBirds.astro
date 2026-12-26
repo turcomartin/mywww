@@ -1,9 +1,11 @@
 ---
-// The script behind <flappy-birds>. Only a post that has the tag in its text gets it.
+// The scripts behind <flappy-birds> and <flappy-brain>. Only a post that has the first tag in its text gets them.
 ---
 <style is:inline>
   flappy-birds:not(:defined) { display: block; min-height: 34rem; }
+  flappy-brain:not(:defined) { display: block; min-height: 40rem; }
 </style>
 <script>
   import './element.ts';
+  import './brain.ts';
 </script>

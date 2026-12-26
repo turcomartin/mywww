@@ -2,34 +2,23 @@
 // sends nothing anywhere, and only moves after a tap on "Start".
 import { racers } from './bots/index.ts';
 import { FLOCK, Flock, asPlayer } from './evolution.ts';
-import type { Brain } from './evolution.ts';
+import type { Birth, Brain } from './evolution.ts';
 import { BIRD_R, BIRD_X, Course, GAP, HEIGHT, MAX_PIPES, PIPE_W, WIDTH, games, look, moveBird, newBird, score } from './game.ts';
 import type { Bird, Pipe, Player } from './game.ts';
+import { onTheme, prepare, readColors, sharedCss } from './theme.ts';
+import type { Colors } from './theme.ts';
 
 const FRAME = 1000 / 60;
 const SKIP = 10;
 const NEW_GAMES = 10;
 
 const css = `
-:host { --sky: var(--panel, #0b0f18); --bird: var(--orange, #ff914d); --pipe: var(--blue, #4e70ff); --ink-1: var(--ink, #f1f3f5); --ink-2: var(--text, #cdd4de); --ink-3: var(--muted, #a0aab8); --rule: var(--line, rgba(155,175,210,.23)); --focus: var(--bird);
-  display: block; margin-block: 2rem; color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
-:host([hidden]) { display: none; }
-* { box-sizing: border-box; }
-.box { border: 1px solid var(--rule); background: var(--sky); }
 .tabs { display: flex; border-bottom: 1px solid var(--rule); }
-button { min-height: 44px; padding: .5rem .9rem; border: 1px solid var(--rule); border-radius: 0; background: none; color: var(--ink-1); font: inherit; font-size: .92rem; font-weight: 600; line-height: 1.2; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-button:active:not(:disabled) { opacity: .75; }
-button:hover:not(:disabled) { border-color: var(--bird); }
-button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-button:disabled { opacity: .5; cursor: default; }
 .tabs button { flex: 1; border: 0; border-bottom: 3px solid transparent; color: var(--ink-3); }
 .tabs button[aria-selected=true] { color: var(--ink-1); border-bottom-color: var(--bird); }
 .tabs button:focus-visible { outline-offset: -4px; }
-.main { border-color: var(--bird); background: var(--bird); color: #08090c; }
-canvas { display: block; width: 100%; height: auto; }
 .game { aspect-ratio: ${WIDTH} / ${HEIGHT}; }
 .status { margin: 0; padding: .7rem 1rem 0; min-height: 2.2rem; color: var(--ink-1); font-variant-numeric: tabular-nums; }
-.controls { display: flex; flex-wrap: wrap; gap: .6rem; padding: .7rem 1rem 1rem; }
 .controls .main { min-width: 6.5rem; }
 .chart { padding: .8rem 1rem 1rem; border-top: 1px solid var(--rule); }
 .chart p { margin: 0 0 .5rem; font-size: .92rem; }
@@ -41,9 +30,6 @@ li i { flex: none; width: .8rem; height: .8rem; border-radius: 50%; }
 li span { flex: 1; }
 li b { color: var(--ink-1); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 li.empty { color: var(--ink-3); } li.empty b { color: var(--ink-3); font-weight: 400; }
-.note { margin: .7rem 0 0; color: var(--ink-3); font-size: .88rem; }
-.note a { color: var(--blue-text, var(--pipe)); text-underline-offset: .25em; }
-[hidden] { display: none !important; }
 `;
 
 const html = `
@@ -71,6 +57,9 @@ const html = `
 <p class="note">Everything runs on your device. Based on <a href="https://thecodingtrain.com/challenges/100-neuroevolution-flappy-bird" target="_blank" rel="noreferrer">Neuroevolution Flappy Bird</a> by Daniel Shiffman, The Coding Train.</p>
 `;
 
+/** The best bird of a generation that has flown. */
+export interface Generation { number: number; brain: Brain; birth: Birth | null }
+
 interface Runner { id: string; name: string; color: string; flap: Player | null; bird: Bird; missing: string }
 
 export class FlappyBirds extends HTMLElement {
@@ -79,6 +68,8 @@ export class FlappyBirds extends HTMLElement {
   private flock!: Flock;
   /** One number for each generation: how its best bird did on new games. */
   private history: number[] = [];
+  /** The best bird of each generation, for the drawing of its brain. */
+  generations: Generation[] = [];
   private champion: { brain: Brain; average: number; generation: number } | null = null;
   private runners: Runner[] = [];
   private course!: Course;
@@ -93,12 +84,12 @@ export class FlappyBirds extends HTMLElement {
   private owed = 0;
   private shown = '';
   private observers: { disconnect(): void }[] = [];
-  private colors: Record<string, string> = {};
+  private colors: Colors = {};
 
   private $ = <T extends HTMLElement>(selector: string) => this.root.querySelector<T>(selector)!;
 
   connectedCallback() {
-    this.root.innerHTML = `<style>${css}</style>${html}`;
+    this.root.innerHTML = `<style>${sharedCss}${css}</style>${html}`;
     this.shown = '';
     this.reset();
     this.newRace();
@@ -126,18 +117,11 @@ export class FlappyBirds extends HTMLElement {
     seen.observe(this.$('.game'));
     const size = new ResizeObserver(() => this.draw());
     size.observe(this.$('.game'));
-    const scheme = matchMedia('(prefers-color-scheme: dark)');
-    const recolor = () => { this.readColors(); this.draw(); };
+    const recolor = () => { this.colors = readColors(this, this.root); this.draw(); };
     const hidden = () => this.wake();
-    scheme.addEventListener('change', recolor);
     document.addEventListener('visibilitychange', hidden);
-    const theme = new MutationObserver(recolor);
-    theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
-    this.observers = [seen, size, theme, { disconnect() {
-      scheme.removeEventListener('change', recolor);
-      document.removeEventListener('visibilitychange', hidden);
-    } }];
-    this.readColors();
+    this.observers = [seen, size, onTheme(recolor), { disconnect() { document.removeEventListener('visibilitychange', hidden); } }];
+    recolor();
     this.show();
   }
 
@@ -156,8 +140,14 @@ export class FlappyBirds extends HTMLElement {
     this.wake();
   }
 
-  private skip() {
-    this.skipping = SKIP;
+  /** A bird that has not flown yet, with the random numbers it starts with. */
+  get newborn(): Brain { return this.flock.brains[0]; }
+
+  /** Learns without pictures. The drawing of the brain uses it too. */
+  skip(count = SKIP) {
+    if (this.skipping) return;
+    if (this.mode === 'race') this.open('learn');
+    this.skipping = count;
     this.show();
     this.wake();
   }
@@ -185,12 +175,16 @@ export class FlappyBirds extends HTMLElement {
     const seed = this.getAttribute('seed');
     this.flock = new Flock(seed === null ? Math.floor(Math.random() * 1e9) : Number(seed));
     this.history = [];
+    this.generations = [];
     this.champion = null;
     this.skipping = 0;
+    this.tell();
   }
 
   private nextGeneration() {
-    const brain = this.flock.best();
+    const index = this.flock.bestIndex();
+    const brain = this.flock.brains[index];
+    this.generations.push({ number: this.flock.generation, brain, birth: this.flock.births[index] ?? null });
     // New games for every generation, so a lucky bird doesn't look like a good one.
     const { average } = score(asPlayer(brain), games(NEW_GAMES, this.flock.generation));
     this.history.push(average);
@@ -198,7 +192,11 @@ export class FlappyBirds extends HTMLElement {
       this.champion = { brain, average, generation: this.flock.generation };
     }
     this.flock.breed();
+    if (this.skipping <= 1) this.tell();
   }
+
+  /** Says that there is a new best bird, or that everything started again. */
+  private tell() { this.dispatchEvent(new CustomEvent('generation')); }
 
   // Racing
 
@@ -230,9 +228,12 @@ export class FlappyBirds extends HTMLElement {
 
   // The clock
 
+  // A skip is short and somebody asked for it, so it also runs off the screen.
+  private busy() { return !document.hidden && (this.skipping > 0 || (this.playing && this.visible)); }
+
   private wake() {
     cancelAnimationFrame(this.request);
-    if (!this.visible || document.hidden || !(this.playing || this.skipping)) return;
+    if (!this.busy()) return;
     this.last = performance.now();
     this.request = requestAnimationFrame(this.tick);
   }
@@ -260,7 +261,7 @@ export class FlappyBirds extends HTMLElement {
       }
     }
     this.show();
-    if (this.playing || this.skipping) this.request = requestAnimationFrame(this.tick);
+    if (this.busy()) this.request = requestAnimationFrame(this.tick);
   };
 
   // What the reader sees
@@ -322,29 +323,9 @@ export class FlappyBirds extends HTMLElement {
     this.$('ul').replaceChildren(...rows);
   }
 
-  private readColors() {
-    const style = getComputedStyle(this);
-    // Custom properties can point to each other, so let the browser resolve them.
-    const probe = document.createElement('i');
-    this.root.append(probe);
-    for (const name of ['--sky', '--bird', '--pipe', '--ink-1', '--ink-3', '--rule']) {
-      probe.style.color = `var(${name})`;
-      this.colors[name] = getComputedStyle(probe).color;
-    }
-    probe.remove();
-    this.colors['--good'] = style.getPropertyValue('--good').trim() || '#3ecf8e';
-  }
-
   private canvas(selector: string, width: number, height: number) {
     const canvas = this.$<HTMLCanvasElement>(selector);
-    const scale = Math.min(devicePixelRatio || 1, 2) * (canvas.clientWidth || width) / width;
-    const w = Math.round(width * scale);
-    const h = Math.round(height * scale);
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    const context = canvas.getContext('2d')!;
-    context.setTransform(scale, 0, 0, scale, 0, 0);
-    context.clearRect(0, 0, width, height);
-    return { canvas, context };
+    return { canvas, context: prepare(canvas, width, height) };
   }
 
   private draw() {
