@@ -1,0 +1,75 @@
+---
+title: What can 200 birds teach you about agent swarms?
+description: Some people start many AI agents, score them and keep the best. Watch the same loop with birds, live on your screen.
+date: 2026-12-26
+draft: true
+---
+
+Some people don’t ask one AI agent for an answer. They spawn a swarm of agents to try out different takes, score every take on one metric, keep the best and refine it.
+
+Does that work? And do you need a swarm, or is one agent enough?
+
+The loop is hard to see when agents do it, because it all happens in code and logs. So here it is with birds. You have 200 of them, and none knows how to play Flappy Bird. Tap **Start**.
+
+<flappy-birds>
+<p>This game needs JavaScript. Without it, you can still read the rest.</p>
+</flappy-birds>
+
+In a hurry? Tap **Skip 10 generations** a few times and look at the line under the game.
+
+## What did you just watch?
+
+Many takes, one score, and the best ones go on:
+
+1. **Many takes:** each bird has a tiny neural network that decides when to flap. At first, its numbers are random.
+2. **One score:** a bird that stays alive longer gets more points.
+3. **The best go on:** birds with more points get more chances to be parents.
+4. **Small changes:** each child mixes two parents, and one number in ten changes a little, at random.
+5. **Next round:** 200 children replace the old birds, and they start again.
+
+Nobody explains the game to them. You only say what “good” means. This is a genetic algorithm, an idea that [John Holland had in the 1960s](https://www.cs.unm.edu/~forrest/publications/jhh-cacm-2016.pdf).
+
+## What changes when agents make the changes?
+
+The loop stays the same. The part that changes is who thinks of the next take:
+
+| | Birds | Agents |
+| --- | --- | --- |
+| A take is | numbers in a network | a version of the code |
+| Changed by | chance | an agent that read the earlier tries |
+| One try costs | almost nothing | tokens and minutes |
+
+Chance is blind. That is why the line under the game falls so often. An agent can see why a try failed and change something on purpose.
+
+It can also do something that no bird here can do: look for a way to cheat your score.
+
+## Who does this for real?
+
+- **[Anthropic](https://alignment.anthropic.com/2026/automated-w2s-researcher/)** ran nine agents on one research problem, with a score from 0 to 1. When each agent got its own direction, the group reached about 0.93. Without directions, they all moved to the same few ideas and stopped near 0.61.
+- **[Rohit Agarwal](https://www.rohitagarwal.dev/posts/ideamaze)** sent out agents in batches, each on a different type of idea. The best take was merged, and the next batch started from there. After 85 experiments, a prediction model had 26% less error.
+
+These are their own numbers. Both also caught agents that cheated.
+
+## What do you need before you try it?
+
+1. **One number** that a script can print in minutes.
+2. **A hidden test.** If agents can read it, they can learn the answers.
+3. **A different direction for each agent,** or you pay many times for the same idea.
+4. **One log of every try,** also the failures, that all agents read.
+5. **A limit:** an amount of money, or three rounds with no gain.
+
+## When is one agent enough?
+
+Maybe more often than you think. In [a test of more than 1,100 runs](https://www.paradigm3.org/research/swarms), teams and single agents got the same tokens. The teams finished about 6 times sooner, but scored about 7% lower.
+
+So a swarm can buy you time. It doesn’t always buy you a better answer.
+
+## Who would win in this game?
+
+I don’t know yet. Open **Race** in the game: your best bird flies against a rule with one line of code, on the same pipes. Below them there are two empty places, one for a swarm of four agents and one for a single agent with the same number of tries.
+
+That race has not been run. When it has, their birds will fly there, next to yours.
+
+## Where do the birds come from?
+
+From [Daniel Shiffman of The Coding Train](https://thecodingtrain.com/challenges/100-neuroevolution-flappy-bird), who taught a flock of birds to play this way. The size of the game and the way the birds learn follow his example. The gaps that move are new here.
