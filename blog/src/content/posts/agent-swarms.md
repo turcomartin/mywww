@@ -2,7 +2,6 @@
 title: What can 200 birds teach you about agent swarms?
 description: Some people start many AI agents, score them and keep the best. Watch the same loop with birds, live on your screen.
 date: 2026-12-26
-draft: true
 ---
 
 Some people don’t ask one AI agent for an answer. They spawn a swarm of agents to try out different takes, score every take on one metric, keep the best and refine it.
@@ -29,7 +28,10 @@ Many takes, one score, and the best ones go on:
 
 Nobody explains the game to them. You only say what “good” means. This is a genetic algorithm, an idea that [John Holland had in the 1960s](https://www.cs.unm.edu/~forrest/publications/jhh-cacm-2016.pdf).
 
-## What changes inside a bird’s brain?
+<details id="what-changes-inside-a-birds-brain">
+<summary>
+<h2>What changes inside a bird’s brain?</h2>
+</summary>
 
 Never the wiring, only the 74 numbers. Each one works like a volume knob: one can turn up “how low am I?”, and another can turn down “how far is the pipe?”.
 
@@ -42,6 +44,8 @@ This is the brain of the best bird from the game above. Tap **Next generation** 
 </flappy-brain>
 
 After 20 or 30 generations, the numbers usually add up to something like “I’m low and falling, so flap”. Nobody wrote that rule. It’s only what the surviving numbers do.
+
+</details>
 
 ## What changes when agents make the changes?
 
