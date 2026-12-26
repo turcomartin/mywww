@@ -29,6 +29,20 @@ Many takes, one score, and the best ones go on:
 
 Nobody explains the game to them. You only say what “good” means. This is a genetic algorithm, an idea that [John Holland had in the 1960s](https://www.cs.unm.edu/~forrest/publications/jhh-cacm-2016.pdf).
 
+## What changes inside a bird’s brain?
+
+Never the wiring, only the 74 numbers. Each one works like a volume knob: one can turn up “how low am I?”, and another can turn down “how far is the pipe?”.
+
+At first the knobs are random, so most birds flap all the time or never. Then the birds that last longer pass on their numbers, and chance moves a few. A 0.42 can become a 0.61.
+
+This is the brain of the best bird from the game above. Tap **Next generation** and watch it change:
+
+<flappy-brain>
+<p>This drawing needs JavaScript.</p>
+</flappy-brain>
+
+After 20 or 30 generations, the numbers usually add up to something like “I’m low and falling, so flap”. Nobody wrote that rule. It’s only what the surviving numbers do.
+
 ## What changes when agents make the changes?
 
 The loop stays the same. The part that changes is who thinks of the next take:
