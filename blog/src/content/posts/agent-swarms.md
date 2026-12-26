@@ -72,7 +72,7 @@ Neither case is exactly the loop you saw above, because neither team describes o
 
 ## When is one agent enough?
 
-Maybe more often than you think. In [a test of more than 1,100 runs](https://www.paradigm3.org/research/swarms), teams and single agents got the same tokens. The teams finished about 6 times sooner, but scored about 7% lower.
+Maybe more often than you think. In [a test of more than 1,100 runs](https://www.paradigm3.org/research/swarms), teams and single agents got the same tokens. Teams of eight finished about 6 times sooner, but scored about 7% lower.
 
 So a swarm can buy you time. It doesn’t always buy you a better answer.
 
@@ -87,3 +87,20 @@ That race has not been run. When it has, their birds will fly there, next to you
 ## Where do the birds come from?
 
 From [Daniel Shiffman of The Coding Train](https://thecodingtrain.com/challenges/100-neuroevolution-flappy-bird), who taught a flock of birds to play this way. The size of the game and the way the birds learn follow his example. The gaps that move are new here.
+
+## What are the sources?
+
+In the order you met them:
+
+- [Adaptive Computation: The Multidisciplinary Legacy of John H. Holland](https://www.cs.unm.edu/~forrest/publications/jhh-cacm-2016.pdf), Stephanie Forrest and Melanie Mitchell, August 2016
+- [Automated weak-to-strong researcher](https://alignment.anthropic.com/2026/automated-w2s-researcher/), Anthropic, April 2026
+- [Teaching AI Agents to Research Better](https://www.rohitagarwal.dev/posts/ideamaze), Rohit Agarwal, April 2026
+- [Claude’s new bound on the Riemann hypothesis](https://www.anthropic.com/research/riemann-zeta), Anthropic, August 2026
+- [On the Navier–Stokes Millennium Prize Problem](https://openai.com/index/navier-stokes-solution/), OpenAI, September 2026
+- [Navier–Stokes lost in translation](https://arxiv.org/html/2610.08144v1), Bastounis, Circelli and Hansen, October 2026, not peer reviewed
+- [The status of OpenAI’s claim](https://math.observer/breakthroughs/openai-navier-stokes-forced-blow-up-claim/), math.observer, reviewed on December 15, 2026
+- [A note on the proof of the Riemann hypothesis](https://alpo.ge/remark.pdf), Levent Alpöge, November 2026
+- [Lean verification of the Riemann Hypothesis](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/), Lean FRO and Mathlib Initiative, November 2026
+- [Swarms do not yet raise the roof](https://www.paradigm3.org/research/swarms), Niccolò Zanichelli and Gavin Leech, November 2026
+- [Neuroevolution Flappy Bird](https://thecodingtrain.com/challenges/100-neuroevolution-flappy-bird), Daniel Shiffman, The Coding Train
+- [The Nature of Code, chapter 11: Neuroevolution](https://natureofcode.com/neuroevolution), Daniel Shiffman
