@@ -69,6 +69,8 @@ Maybe more often than you think. In [a test of more than 1,100 runs](https://www
 
 So a swarm can buy you time. It doesn’t always buy you a better answer.
 
+My take: for most everyday work, this loop doesn’t add anything. What you want is parallelism: several agents, each on a different task, at the same time. That’s a topic for a future post.
+
 ## Who would win in this game?
 
 I don’t know yet. Open **Race** in the game: your best bird flies against a rule with one line of code, on the same pipes. Below them there are two empty places, one for a swarm of four agents and one for a single agent with the same number of tries.
