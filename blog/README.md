@@ -16,6 +16,24 @@ You can do all of it on github.com, from a phone too.
 - `npm run build:blog` builds what goes online, without drafts.
 - `SHOW_DRAFTS=true npm run build:blog` builds a preview with the drafts.
 
+## Put the birds in a post
+
+Write this in the Markdown, on its own lines:
+
+```html
+<flappy-birds>
+<p>This game needs JavaScript.</p>
+</flappy-birds>
+```
+
+Only a post with this tag loads the game. The code is in `src/flappy`, and the page, the scripts and the tests all use the same `game.ts`. You need Node 22.18 or newer for these:
+
+- `npm run flappy:test` checks the game, the score and the learning.
+- `npm run flappy:score -- blog/src/flappy/bots/hand.ts` scores a bot on 200 new games. Add `--from 42` to give two bots the same games.
+- `npm run flappy:evolve -- --generations 100` lets the birds learn with no pictures.
+
+To add a bot to the race, follow the comment in `src/flappy/bots/index.ts`.
+
 ## Change the address or the intro
 
 They are in `site.mjs`.
