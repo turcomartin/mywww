@@ -16,6 +16,20 @@ You can do all of it on github.com, from a phone too.
 - `npm run build:blog` builds what goes online, without drafts.
 - `SHOW_DRAFTS=true npm run build:blog` builds a preview with the drafts.
 
+## Put a table card in 3D in a post
+
+Write this in the Markdown, with the empty lines. The picture is what readers see before the 3D starts, or without it:
+
+```html
+<table-card card="any">
+
+![What is on the card](../../table-card/any.webp)
+
+</table-card>
+```
+
+There are two cards: `any` turns, and `lisbon` also folds. The drawing code is the same as in the card designer, `public/arrive/card/index.html`. If you change it there, change it in `src/table-card/scene.ts` too. `npm run card:test` tells you if they are different.
+
 ## Put the birds in a post
 
 Write this in the Markdown, on its own lines:

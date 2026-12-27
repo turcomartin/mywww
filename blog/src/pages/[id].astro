@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import FlappyBirds from '../flappy/FlappyBirds.astro';
+import TableCard from '../table-card/TableCard.astro';
 import { getPosts, formatDate } from '../posts';
 import { site } from '../../site.mjs';
 
@@ -14,6 +15,7 @@ const { title, description, date, draft } = post.data;
 const { Content } = await render(post);
 ---
 <Base title={`${title} | ${site.author}`} description={description} noindex={draft} article>
+  {post.body?.includes('<table-card') && <TableCard />}
   <article class="post">
     <header>
       <a class="back" href="/"><span aria-hidden="true">←</span> Back to all posts</a>

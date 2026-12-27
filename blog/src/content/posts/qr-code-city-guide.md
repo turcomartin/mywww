@@ -10,6 +10,14 @@ What if they could share a curated prompt with their guests, to help them make t
 
 So I put one in a QR code. You scan it, and your own ChatGPT, Claude or Gemini tells you how to get to your place, what to see and when the shops close. You don’t install anything new.
 
+This is how it looks on a table. The front is in English and the back is in Spanish:
+
+<table-card card="any">
+
+![A folded card on a wooden table, with a QR code and the words: Let’s plan your trip. Scan me, and your own AI writes your city guide.](../../table-card/any.webp)
+
+</table-card>
+
 The result is a page called [Let’s plan your trip](https://martinturco.com/arrive/), and it takes any city.
 
 ## What were my two constraints?
@@ -76,5 +84,13 @@ https://martinturco.com/arrive/#city=Lisbon
 If the name has two words, join them with a plus sign, like `New+York`. Then paste the link into any QR code generator, print the code and leave it by the door for the next friend who visits you.
 
 Do you host guests? [Go here to fully customize it](https://martinturco.com/arrive/card/): a card with your logo, your colors and your own tips.
+
+You print one sheet, fold it and glue it, and it stands on the table:
+
+<table-card card="lisbon">
+
+![A dark red card for Lisbon, half folded. The front stands up, and the base still hangs down.](../../table-card/lisbon.webp)
+
+</table-card>
 
 No printer? [Open the page](https://martinturco.com/arrive/) and try it with your next trip.

@@ -1,0 +1,14 @@
+---
+// The script behind <table-card>. Only a post that has the tag in its text gets it.
+// The space for the controls is there from the start, so the text under it doesn't jump.
+---
+<style is:inline>
+  .prose table-card { display: block; margin-block: 2rem; }
+  table-card:not(:defined) { padding-bottom: 4.4rem; }
+  @media (scripting: none) { table-card:not(:defined) { padding-bottom: 0; } }
+  .prose table-card p { margin: 0; }
+  .prose table-card img { width: 100%; border: 0; }
+</style>
+<script>
+  import './element.ts';
+</script>
