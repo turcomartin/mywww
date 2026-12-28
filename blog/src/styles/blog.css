@@ -108,6 +108,24 @@ nav .nav-contact { color: var(--orange); }
 .prose th, .prose td { padding: .6rem 1.4rem .6rem 0; border-bottom: 1px solid var(--line); text-align: left; }
 .prose th { color: var(--ink); }
 
+/* Small pictures: side by side, or one under the other on a phone. */
+.prose .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.6rem; margin-block: 2.2rem; }
+.prose .shots figure { max-width: 21rem; margin: 0; }
+.prose .shots p { margin: 0; }
+.prose .shots figcaption { margin-top: .7rem; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+
+/* A bar chart in plain HTML: --n is the number, --max the longest bar. */
+.prose .bars { margin: 2.2rem 0; }
+.prose .bars figcaption { margin-bottom: 1.1rem; color: var(--ink); font-weight: 600; line-height: 1.4; }
+.prose .bars ul { margin: 0; padding: 0; list-style: none; }
+.prose .bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .35rem 1rem; margin-bottom: 1rem; font-size: 1rem; line-height: 1.4; }
+.prose .bars li::after { content: ''; grid-column: 1 / -1; width: calc(var(--n) / var(--max) * 100%); height: .7rem; background: #6f7b90; }
+.prose .bars .key::after { background: var(--orange); }
+.prose .bars span { color: var(--ink); }
+.prose .bars small { display: block; color: var(--muted); font-size: .88rem; }
+.prose .bars b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.prose .bars p { margin: 0; color: var(--muted); font-size: .88rem; }
+
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 2rem); }
   .site-header { flex-direction: column; align-items: flex-start; justify-content: center; gap: .3rem; padding-block: 1rem .5rem; }

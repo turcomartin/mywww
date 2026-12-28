@@ -63,6 +63,14 @@ Only a post with the first tag loads the code. The code is in `src/flappy`, and 
 
 To add a bot to the race, follow the comment in `src/flappy/bots/index.ts`.
 
+## Put small pictures side by side
+
+Copy the `<div class="shots">` block from `src/content/posts/cli-vs-mcp.md`, with its empty lines, and repeat the `<figure>` for each picture. A `<figcaption>` after the picture is optional. On a phone the pictures go one under the other.
+
+## Put a bar chart in a post
+
+Copy the `<figure class="bars">` block from `src/content/posts/cli-vs-mcp.md`. Each line has its number in `--n`. Set the longest bar with `--max`, like `<figure class="bars" style="--max: 200">`, and use `class="key"` for the one in orange.
+
 ## Change the address or the intro
 
 They are in `site.mjs`.
