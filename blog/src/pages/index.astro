@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getPosts, formatDate } from '../posts';
+import Subscribe from '../components/Subscribe.astro';
 import { site } from '../../site.mjs';
 
 const posts = await getPosts();
@@ -27,4 +28,5 @@ const posts = await getPosts();
       ))}
     </ul>
   )}
+  <Subscribe />
 </Base>
