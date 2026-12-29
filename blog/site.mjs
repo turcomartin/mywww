@@ -11,5 +11,5 @@ export const site = {
   newsletter: '',
   // The token of Cloudflare Web Analytics. It is not a secret: every reader's browser gets it.
   // While it is empty, the blog doesn't count visits.
-  statsToken: '',
+  statsToken: 'e6a5114abbad4dcaac185350b15ad648',
 };
