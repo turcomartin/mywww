@@ -77,6 +77,13 @@ nav .nav-contact { color: var(--orange); }
 .text-link { padding-bottom: .35rem; border-bottom: 1px solid var(--orange); font-weight: 600; text-decoration: none; }
 .text-link span { color: var(--orange); }
 
+.subscribe { margin-top: 3.5rem; padding: clamp(1.5rem, 4vw, 2.2rem); border: 1px solid var(--line); background: var(--panel); }
+.subscribe h2 { margin-bottom: .6rem; font-size: clamp(1.4rem, 2.8vw, 1.75rem); line-height: 1.2; font-weight: 550; letter-spacing: -.03em; text-wrap: balance; }
+.subscribe p { max-width: 54ch; margin-bottom: 1.4rem; color: var(--text); }
+.subscribe div { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
+.button { padding: .75rem 1.1rem; background: var(--orange); color: #08090c; font-weight: 650; text-decoration: none; transition: background .18s ease; }
+.button:hover { background: #ffa871; }
+
 .prose { color: var(--text); font-size: 1.1rem; line-height: 1.75; overflow-wrap: break-word; }
 .prose > * { margin-block: 0 1.4rem; }
 .prose h2, .prose h3 { color: var(--ink); line-height: 1.2; letter-spacing: -.03em; font-weight: 580; }
@@ -130,6 +137,8 @@ nav .nav-contact { color: var(--orange); }
   .wrap { width: calc(100% - 2rem); }
   .site-header { flex-direction: column; align-items: flex-start; justify-content: center; gap: .3rem; padding-block: 1rem .5rem; }
   nav { width: 100%; justify-content: space-between; gap: .5rem; }
+  .site-footer { flex-wrap: wrap; align-content: center; gap: .4rem 1rem; }
+  .stats-note { order: 1; width: 100%; }
   /* On a phone the glow is behind the text, so it goes down further. */
   body .aurora-field { opacity: .28; }
 }

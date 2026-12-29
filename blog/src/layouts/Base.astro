@@ -20,6 +20,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:url" content={canonical} />
+    <link rel="alternate" type="application/rss+xml" title={`${site.author}, blog`} href="/feed.xml" />
     <link rel="preload" href={fontUrl} as="font" type="font/ttf" crossorigin />
   </head>
   <body>
@@ -40,8 +41,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <main id="main" class="wrap"><slot /></main>
       <footer class="site-footer wrap">
         <a href={site.home}>{site.author}</a>
+        {site.statsToken && <span class="stats-note">I count visits, <a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noreferrer">without cookies</a>.</span>}
         <span>© {new Date().getFullYear()}</span>
       </footer>
     </div>
+    {site.statsToken && import.meta.env.PROD && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.statsToken })}></script>}
   </body>
 </html>

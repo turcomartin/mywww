@@ -71,6 +71,17 @@ Copy the `<div class="shots">` block from `src/content/posts/cli-vs-mcp.md`, wit
 
 Copy the `<figure class="bars">` block from `src/content/posts/cli-vs-mcp.md`. Each line has its number in `--n`. Set the longest bar with `--max`, like `<figure class="bars" style="--max: 200">`, and use `class="key"` for the one in orange.
 
+## Let people subscribe
+
+Both ways are in the box under every post and under the list:
+
+- **By email:** put the subscribe address of your Substack in `newsletter`, in `site.mjs`. While it is empty, the box doesn't show. An email goes out when you publish the post on Substack too: a merge here sends nothing.
+- **By RSS:** `/feed.xml` has every post that is online. It updates by itself.
+
+## See how many people read
+
+Put the token of [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/) in `statsToken`, in `site.mjs`. The blog's DNS record stays "DNS only", so use the setup with the JS snippet and copy only the token from it. You see the visits in your Cloudflare dashboard, page by page. It sets no cookies. People who block trackers are not counted.
+
 ## Change the address or the intro
 
 They are in `site.mjs`.
