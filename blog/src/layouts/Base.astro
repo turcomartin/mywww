@@ -20,7 +20,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:url" content={canonical} />
-    <link rel="alternate" type="application/rss+xml" title={`${site.author}, blog`} href="/feed.xml" />
     <link rel="preload" href={fontUrl} as="font" type="font/ttf" crossorigin />
   </head>
   <body>

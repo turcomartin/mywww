@@ -73,10 +73,7 @@ Copy the `<figure class="bars">` block from `src/content/posts/cli-vs-mcp.md`. E
 
 ## Let people subscribe
 
-Both ways are in the box under every post and under the list:
-
-- **By email:** put the subscribe address of your Substack in `newsletter`, in `site.mjs`. While it is empty, the box doesn't show. An email goes out when you publish the post on Substack too: a merge here sends nothing.
-- **By RSS:** `/feed.xml` has every post that is online. It updates by itself.
+The box under every post and under the list opens your Substack. Its subscribe address is in `newsletter`, in `site.mjs`. While it is empty, the box doesn't show. An email goes out when you publish the post on Substack too: a merge here sends nothing.
 
 ## See how many people read
 
