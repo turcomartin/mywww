@@ -8,7 +8,7 @@ export const site = {
   intro: 'Notes on what I build, what I try and what I learn. Pick one and start reading.',
   // Where people subscribe by email, like 'https://your-name.substack.com/subscribe'.
   // While it is empty, the blog doesn't show the subscribe box.
-  newsletter: '',
+  newsletter: 'https://mtur.substack.com/subscribe',
   // The token of Cloudflare Web Analytics. It is not a secret: every reader's browser gets it.
   // While it is empty, the blog doesn't count visits.
   statsToken: 'e6a5114abbad4dcaac185350b15ad648',
