@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import NoteWall from '../../components/NoteWall.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import { getNotes } from '../../notes';
+import { site } from '../../../site.mjs';
+
+const notes = await getNotes();
+const intro = 'Short tips and random wisdom, one per note. Take the one you need.';
+---
+<Base title={`Sticky notes | ${site.author}`} description={intro}>
+  <div class="list-heading notes-heading">
+    <div>
+      <h1>Sticky notes<span class="accent-dot">.</span></h1>
+      <p>{intro}</p>
+    </div>
+    <button class="button" type="button" data-pick hidden>Pick one for me</button>
+  </div>
+  {notes.length === 0 ? <p class="empty">You got here early. The first note is on its way.</p> : <NoteWall notes={notes} />}
+  <Subscribe />
+</Base>
+
+<script>
+  // The button needs JavaScript, so it only shows with it.
+  const button = document.querySelector<HTMLButtonElement>('[data-pick]');
+  const notes = document.querySelectorAll<HTMLAnchorElement>('.note-wall a');
+  if (button && notes.length > 1) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      location.assign(notes[Math.floor(Math.random() * notes.length)].href);
+    });
+  }
+</script>

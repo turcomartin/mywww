@@ -1,0 +1,16 @@
+---
+import { formatDate } from '../posts';
+import { noteColor, noteText } from '../notes';
+
+const { notes } = Astro.props;
+---
+<ul class="note-wall">
+  {notes.map((note) => (
+    <li>
+      <a class:list={['note', `note--${noteColor(note)}`]} href={`/notes/${note.id}/`}>
+        <p>{noteText(note)}</p>
+        <time datetime={note.data.date.toISOString().slice(0, 10)}>{formatDate(note.data.date)}</time>
+      </a>
+    </li>
+  ))}
+</ul>

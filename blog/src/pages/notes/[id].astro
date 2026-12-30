@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import { getPosts, formatDate } from '../../posts';
+import { getNotes, noteColor, noteText, noteTitle } from '../../notes';
+import { site } from '../../../site.mjs';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  return notes.map((note, i) => ({ params: { id: note.id }, props: { note, next: notes[(i + 1) % notes.length] } }));
+}
+
+const { note, next } = Astro.props;
+const { date, draft, link } = note.data;
+// Only posts that are online get a link.
+const post = (await getPosts()).find(({ id }) => id === note.data.post);
+const more = post ? { text: `Read more: ${post.data.title}`, url: `/${post.id}/` } : link;
+const url = new URL(`/notes/${note.id}/`, Astro.site).href;
+---
+<Base title={`${noteTitle(note)} | ${site.author}`} description={noteText(note)} noindex={draft} article>
+  <article class="note-page">
+    <a class="back" href="/notes/"><span aria-hidden="true">←</span> Back to all notes</a>
+    <div class="note-solo"><div class:list={['note', `note--${noteColor(note)}`]}><h1>{noteText(note)}</h1></div></div>
+    <div class="note-foot">
+      <p class="post-meta">
+        <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+        {draft && <span class="draft">Draft</span>}
+      </p>
+      {more && <a class="text-link" href={more.url} {...(post ? {} : { target: '_blank', rel: 'noreferrer' })}>{more.text}{!post && <span aria-hidden="true"> ↗</span>}</a>}
+      <div class="note-actions">
+        <button class="button" type="button" data-copy={url} hidden>Copy link</button>
+        {next.id !== note.id && <a class="button quiet" href={`/notes/${next.id}/`}>Next note</a>}
+      </div>
+      <p class="note-said" role="status"></p>
+    </div>
+  </article>
+  <Subscribe />
+</Base>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const said = document.querySelector<HTMLElement>('.note-said');
+  if (button && said) {
+    const url = button.dataset.copy ?? '';
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        said.textContent = 'Copied. Paste it wherever you want.';
+      } catch {
+        said.textContent = `Your browser didn’t let me copy it. Here it is: ${url}`;
+      }
+    });
+  }
+</script>
