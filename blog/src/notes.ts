@@ -20,5 +20,5 @@ export const noteColor = (note: Note) =>
 export function noteTitle(note: Note, max = 60) {
   const text = noteText(note).replace(/\s+/g, ' ');
   if (text.length <= max) return text;
-  return `${text.slice(0, text.lastIndexOf(' ', max))}…`;
+  return `${text.slice(0, text.lastIndexOf(' ', max)).replace(/[,.:;]$/, '')}…`;
 }

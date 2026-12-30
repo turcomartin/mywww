@@ -145,6 +145,7 @@ button:focus-visible { outline: 2px solid var(--orange); outline-offset: 5px; bo
 .note-solo .note h1 { font-size: clamp(1.6rem, 5.4vw, 2.5rem); line-height: 1.18; letter-spacing: -.035em; }
 .note-foot { margin-top: 2.6rem; }
 .note-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-block: 2rem .9rem; }
+.note-share:not([hidden]) { display: inline-flex; align-items: center; gap: .55rem; }
 .note-said { min-height: 1.6em; margin: 0; color: var(--text); font-size: .95rem; overflow-wrap: anywhere; }
 
 /* Small pictures: side by side, or one under the other on a phone. */
