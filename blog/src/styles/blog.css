@@ -114,6 +114,40 @@ nav .nav-contact { color: var(--orange); }
 .prose th, .prose td { padding: .6rem 1.4rem .6rem 0; border-bottom: 1px solid var(--line); text-align: left; }
 .prose th { color: var(--ink); }
 
+/* The sticky notes. */
+nav a[aria-current] { color: #fff; box-shadow: inset 0 -1px var(--orange); }
+button.button { min-height: 2.9rem; border: 0; border-radius: 0; font: inherit; font-weight: 650; line-height: 1.4; cursor: pointer; }
+.button[hidden] { display: none; }
+button:focus-visible { outline: 2px solid var(--orange); outline-offset: 5px; border-radius: 2px; }
+.quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); line-height: 1.4; }
+.quiet:hover { background: none; box-shadow: inset 0 0 0 1px var(--orange); }
+.notes-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.6rem 2rem; }
+.note-wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.6rem 2.2rem; margin: 0; padding: 0; list-style: none; }
+.note-wall li, .note-solo { filter: drop-shadow(0 14px 16px rgba(0, 0, 0, .55)); transform: rotate(var(--turn, 0deg)); transition: transform .2s ease; }
+.note-wall li:nth-child(4n+1) { --turn: -1.6deg; }
+.note-wall li:nth-child(4n+2) { --turn: 1.1deg; }
+.note-wall li:nth-child(4n+3) { --turn: -.5deg; }
+.note-wall li:nth-child(4n) { --turn: 1.9deg; }
+.note-wall li:hover, .note-wall li:focus-within { transform: rotate(0) translateY(-6px); }
+.note { --paper: #ff914d; --fold: #c96a30; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 1.4rem; aspect-ratio: 1; min-width: 0; min-height: 100%; padding: 1.7rem 1.6rem 1.4rem; background: linear-gradient(rgba(0, 0, 0, .09), transparent 2.4rem), linear-gradient(160deg, transparent 55%, rgba(255, 255, 255, .17)), var(--paper); color: #08090c; text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2rem), calc(100% - 2rem) 100%, 0 100%); }
+.note::after { content: ''; position: absolute; right: 0; bottom: 0; width: 2rem; height: 2rem; background: var(--fold); clip-path: polygon(0 0, 100% 0, 0 100%); }
+.note--paper { --paper: #f1f3f5; --fold: #b4bcc8; }
+.note--blue { --paper: #a3b3ff; --fold: #6f82da; }
+.note--mint { --paper: #7fe0c9; --fold: #4aa892; }
+.note p, .note h1 { margin: 0; font-size: 1.32rem; line-height: 1.32; font-weight: 560; letter-spacing: -.02em; white-space: pre-line; overflow-wrap: break-word; }
+.note time { padding-right: 1.6rem; font-size: .84rem; line-height: 1.35; font-weight: 500; opacity: .8; }
+.note-strip { margin-top: 5rem; }
+.note-strip h2 { margin-bottom: 2rem; font-size: clamp(1.4rem, 2.8vw, 2rem); line-height: 1.2; font-weight: 520; letter-spacing: -.035em; }
+.note-strip .text-link { display: inline-block; margin-top: 2.6rem; }
+.note-page { max-width: 44rem; margin-inline: auto; }
+.note-solo { --turn: -1deg; max-width: 34rem; }
+.note-solo .note { min-height: min(26rem, 80vw); aspect-ratio: auto; padding: clamp(1.8rem, 6vw, 3rem); }
+.note-solo .note h1 { font-size: clamp(1.6rem, 5.4vw, 2.5rem); line-height: 1.18; letter-spacing: -.035em; }
+.note-foot { margin-top: 2.6rem; }
+.note-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-block: 2rem .9rem; }
+.note-share:not([hidden]) { display: inline-flex; align-items: center; gap: .55rem; }
+.note-said { min-height: 1.6em; margin: 0; color: var(--text); font-size: .95rem; overflow-wrap: anywhere; }
+
 /* Small pictures: side by side, or one under the other on a phone. */
 .prose .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.6rem; margin-block: 2.2rem; }
 .prose .shots figure { max-width: 21rem; margin: 0; }
@@ -132,7 +166,17 @@ nav .nav-contact { color: var(--orange); }
 .prose .bars b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .prose .bars p { margin: 0; color: var(--muted); font-size: .88rem; }
 
+@media (max-width: 860px) {
+  .note-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .note-strip .note-wall li:nth-child(3) { display: none; }
+}
 @media (max-width: 640px) {
+  /* On a phone the notes go one under the other, left and right. */
+  .note-wall { display: block; }
+  .note-wall li { width: 84%; margin-bottom: 1.5rem; }
+  .note-wall li:nth-child(even) { margin-left: auto; }
+  .note-strip .note-wall li:nth-child(3) { display: list-item; }
+  .note { aspect-ratio: auto; min-height: 12.5rem; }
   .wrap { width: calc(100% - 2rem); }
   .site-header { flex-direction: column; align-items: flex-start; justify-content: center; gap: .3rem; padding-block: 1rem .5rem; }
   nav { width: 100%; justify-content: space-between; gap: .5rem; }

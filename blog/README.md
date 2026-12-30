@@ -10,6 +10,20 @@ The blog is a second static site in this repository. It uses the packages, the f
 
 You can do all of it on github.com, from a phone too.
 
+## Add a sticky note
+
+1. Copy `src/content/notes/_template.md` and give it a new name in the same folder. The name is the address: `my-tip.md` becomes `/notes/my-tip/`.
+2. Change the date and write your note below it, like a tweet. It is plain text, and a line break in the file is a line break on the note.
+3. Delete the `draft: true` line when you want it online, and merge to `main`.
+
+The newest note is first, and the newest three are on the front page too. You can add these lines under the date if you want:
+
+- `color: mint` picks the paper: `orange`, `paper`, `blue` or `mint`. Without it, the note gets a color from its name.
+- `post: cli-vs-mcp` adds a link to that post.
+- `link:` adds a link to another page. Copy it from `src/content/notes/apple-keynote.md`.
+
+For two notes on the same day, a time in the date decides which one is first, like `2027-01-15T18:00:00Z`.
+
 ## See it on your computer
 
 - `npm run dev:blog` shows the blog with the drafts.
