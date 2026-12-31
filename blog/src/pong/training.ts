@@ -1,15 +1,27 @@
 // The agent on the right learns against the computer on the left.
 import { HOLD, INPUTS, Learner, look } from './dqn.ts';
 import type { Network } from './dqn.ts';
-import { Computer, Game, PADDLE_SPEED, random } from './game.ts';
+import { Computer, Game, HEIGHT, PADDLE_SPEED, random } from './game.ts';
 
 export const FRAMES_PER_MINUTE = 3600;
 
 /** What the agent gets: this is all that anybody tells it about Pong. */
-export const REWARD = { hit: 0.2, win: 1, miss: -1 };
+export interface Reward {
+  /** For each ball that it sends back, each point that it wins and each ball that it misses. */
+  hit: number; win: number; miss: number;
+  /** After each move: all of it when the paddle is at the height of the ball, and none when it is as far as it can be. */
+  close: number;
+}
+export const REWARDS = {
+  points: { hit: 0.2, win: 1, miss: -1, close: 0 },
+  close: { hit: 0, win: 0, miss: 0, close: 0.1 },
+  goals: { hit: 0, win: 0, miss: -1, close: 0 },
+  both: { hit: 0, win: 0, miss: -1, close: 0.1 },
+} satisfies Record<string, Reward>;
+export type RewardName = keyof typeof REWARDS;
 
 /** What came back after one move of the agent. */
-export interface Outcome { reward: number; end: 'won' | 'lost' | 'time' | null }
+export interface Outcome { reward: number; hit: boolean; end: 'won' | 'lost' | 'time' | null }
 
 export class Training {
   readonly game: Game;
@@ -21,16 +33,19 @@ export class Training {
   /** An episode is one ball: it ends with a point, or after a minute without one. */
   episodes = 0;
   /** What the last finished move brought. */
-  outcome: Outcome = { reward: 0, end: null };
+  outcome: Outcome = { reward: 0, hit: false, end: null };
   /** What the agent sees now, and the move that it picked for it: 0 up, 1 stay, 2 down. */
   readonly before = new Float32Array(INPUTS);
   private after = new Float32Array(INPUTS);
   move = 1;
   private held = 0;
   private reward = 0;
+  private hit = false;
+  readonly rule: Reward;
 
-  constructor(seed: number) {
+  constructor(seed: number, reward: RewardName = 'points') {
     const numbers = random(seed);
+    this.rule = REWARDS[reward];
     this.game = new Game(numbers);
     this.computer = new Computer(numbers);
     this.learner = new Learner(numbers);
@@ -44,23 +59,27 @@ export class Training {
     this.move = this.learner.choose(this.before);
     this.held = 0;
     this.reward = 0;
+    this.hit = false;
   }
 
   /** One frame of the game. The agent learns while it plays. */
   step() {
+    const { rule } = this;
     const event = this.game.step(this.computer.move(this.game), (this.move - 1) * PADDLE_SPEED);
     this.frames++;
     this.held++;
-    if (event.hit === 'right') this.reward += REWARD.hit;
-    if (event.point) this.reward += event.point === 'right' ? REWARD.win : REWARD.miss;
+    if (event.hit === 'right') { this.reward += rule.hit; this.hit = true; }
+    if (event.point) this.reward += event.point === 'right' ? rule.win : rule.miss;
     if (event.hit === 'right' || event.point === 'left') {
       this.last.push(event.hit === 'right');
       if (this.last.length > 50) this.last.shift();
     }
     const end = event.point !== null || event.draw;
     if (end || this.held === HOLD) {
+      // After a point the next ball is already in the middle, so an ended move has no distance to measure.
+      if (rule.close && !end) this.reward += rule.close * (1 - Math.abs(this.game.ball.y - this.game.right) / HEIGHT);
       look(this.game, this.after);
-      this.outcome = { reward: this.reward, end: event.point === 'right' ? 'won' : event.point ? 'lost' : event.draw ? 'time' : null };
+      this.outcome = { reward: this.reward, hit: this.hit, end: event.point === 'right' ? 'won' : event.point ? 'lost' : event.draw ? 'time' : null };
       if (end) this.episodes++;
       this.learner.remember(this.before, this.move, this.reward, this.after, end);
       this.pick();

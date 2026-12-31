@@ -1,4 +1,4 @@
-// <deep-pong>: an agent that learns Pong in the reader's browser, and then plays against the reader.
+// <deep-pong>: agents that learn Pong in the reader's browser, and then play against the reader.
 // It sends nothing anywhere, and it only moves after a tap on "Start".
 import { onTheme, prepare, readColors, sharedCss } from '../flappy/theme.ts';
 import type { Colors } from '../flappy/theme.ts';
@@ -6,6 +6,7 @@ import { Network } from './dqn.ts';
 import { BALL_R, FRONT, Game, HEIGHT, PADDLE_H, PADDLE_SPEED, PADDLE_W, WIDTH, random } from './game.ts';
 import { trained } from './trained.ts';
 import { Agent, Exam, FRAMES_PER_MINUTE, Training } from './training.ts';
+import type { RewardName } from './training.ts';
 
 const FRAME = 1000 / 60;
 /** Minutes of practice in one skip, and between two exams. */
@@ -18,22 +19,56 @@ const LONGEST = 100;
 /** The first one with this many points wins. */
 const GOAL = 5;
 
+type Shape = 'circle' | 'square' | 'triangle' | 'diamond';
+/**
+ * What each reward counts, in the words that the reader sees, and how to tell its agent from the others.
+ * The colors stay apart for color-blind readers on the dark panel, and each one also has its own shape.
+ */
+const RULES: Record<RewardName, { name: string; words: string; color: string; shape: Shape }> = {
+  points: { name: 'Points', words: '+1 for a point, −1 for a miss, and +0.2 for each ball that it sends back.', color: '#e8772e', shape: 'circle' },
+  close: { name: 'Closeness to the ball', words: 'up to +0.1 after each move. The closer its paddle is to the ball, the more it gets.', color: '#4e7dff', shape: 'square' },
+  goals: { name: 'Fewest goals', words: '−1 for each goal that it lets in, and nothing else.', color: '#1a9e76', shape: 'triangle' },
+  both: { name: 'Closeness and goals', words: 'up to +0.1 after each move for the closeness, and −1 for each goal that it lets in.', color: '#c95fc4', shape: 'diamond' },
+};
+const NAMES = Object.keys(RULES) as RewardName[];
+const PATHS: Record<Shape, string> = {
+  circle: 'M6 1a5 5 0 1 0 0 10a5 5 0 1 0 0-10z', square: 'M1.5 1.5h9v9h-9z', triangle: 'M6 .8L11.6 11H.4z', diamond: 'M6 0l6 6l-6 6l-6-6z',
+};
+const mark = (name: RewardName) => `<svg class="mark" viewBox="0 0 12 12" aria-hidden="true"><path d="${PATHS[RULES[name].shape]}" fill="${RULES[name].color}"/></svg>`;
+
 const css = `
 .tabs { display: flex; border-bottom: 1px solid var(--rule); }
 .tabs button { flex: 1; border: 0; border-bottom: 3px solid transparent; color: var(--ink-3); }
 .tabs button[aria-selected=true] { color: var(--ink-1); border-bottom-color: var(--bird); }
 .tabs button:focus-visible { outline-offset: -4px; }
-.game { aspect-ratio: ${WIDTH} / ${HEIGHT}; }
+canvas[hidden], figure[hidden] { display: none; }
+.game, .court { aspect-ratio: ${WIDTH} / ${HEIGHT}; }
 .game:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
 .game.playing { touch-action: none; cursor: none; }
 .status { margin: 0; padding: .7rem 1rem 0; min-height: 3.7rem; color: var(--ink-1); font-variant-numeric: tabular-nums; }
 .controls .main { min-width: 6.5rem; }
-.rivals { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 0; padding: .8rem 1rem 1rem; border: 0; border-top: 1px solid var(--rule); }
-.rivals legend { float: left; padding: 0; margin-right: .2rem; font-size: .92rem; }
-.rivals button[aria-pressed=true] { border-color: var(--bird); box-shadow: inset 0 0 0 1px var(--bird); }
+.courts { display: grid; }
+.courts.many { grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border-bottom: 1px solid var(--rule); }
+.courts figure { margin: 0; background: var(--sky); }
+.courts figcaption { display: none; padding: .1rem .6rem .6rem; font-size: .85rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.courts.many figcaption { display: block; }
+.courts figcaption b { color: var(--ink-1); font-weight: 600; }
+.courts figcaption span { display: block; }
+.mark { width: .72em; height: .72em; margin-right: .4em; }
+.picks { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 0; padding: .8rem 1rem 1rem; border: 0; border-top: 1px solid var(--rule); }
+.picks legend { float: left; padding: 0; margin-right: .2rem; font-size: .92rem; }
+.picks button[aria-pressed=true] { border-color: var(--bird); box-shadow: inset 0 0 0 1px var(--bird); }
+.picks button[aria-pressed=false] .mark { opacity: .55; }
+.rewards { border-top: 0; border-bottom: 1px solid var(--rule); }
+.rewards legend { flex-basis: 100%; }
+.rules { padding: .8rem 1rem 1rem; border-top: 1px solid var(--rule); }
+ul { list-style: none; margin: 0; padding: 0; font-size: .92rem; font-variant-numeric: tabular-nums; }
+li + li { margin-top: .3rem; }
+li b { color: var(--ink-1); font-weight: 600; }
 .chart { padding: .8rem 1rem 1rem; border-top: 1px solid var(--rule); }
 .chart p { margin: 0 0 .5rem; font-size: .92rem; }
-.chart canvas { height: 96px; }
+.chart canvas { height: 128px; }
+.chart ul { margin-top: .6rem; }
 `;
 
 const html = `
@@ -43,7 +78,16 @@ const html = `
     <button role="tab" id="t-play" aria-controls="stage" aria-selected="false" tabindex="-1">Play against it</button>
   </div>
   <div id="stage" role="tabpanel" aria-labelledby="t-learn">
-    <canvas class="game" role="img"></canvas>
+    <fieldset class="picks rewards">
+      <legend>Agents, by their reward:</legend>
+      ${NAMES.map((name) => `<button data-reward="${name}">${mark(name)}${RULES[name].name}</button>`).join('')}
+    </fieldset>
+    <div class="view">
+      <div class="courts">
+        ${NAMES.map((name) => `<figure data-court="${name}"><canvas class="court" role="img"></canvas><figcaption>${mark(name)}<b>${RULES[name].name}</b><span></span></figcaption></figure>`).join('')}
+      </div>
+      <canvas class="game" role="img" hidden></canvas>
+    </div>
     <p class="status"></p>
     <div class="controls">
       <button class="main" data-do="start">Start</button>
@@ -52,15 +96,18 @@ const html = `
       <button data-do="speed" aria-pressed="false">4x speed</button>
       <button data-do="again">Start again</button>
     </div>
-    <fieldset class="rivals" hidden>
+    <fieldset class="picks rivals" hidden>
       <legend>Practice of the agent:</legend>
       ${trained.map(({ minutes }, i) => `<button data-rival="${i}">${minutes} minutes</button>`).join('')}
-      <button data-rival="yours"></button>
+      ${NAMES.map((name) => `<button data-rival="${name}" hidden></button>`).join('')}
+      <button data-rival="none" disabled>Yours, not trained yet</button>
     </fieldset>
     <div class="chart" hidden>
       <p></p>
       <canvas role="img"></canvas>
+      <ul></ul>
     </div>
+    <ul class="rules"></ul>
   </div>
 </div>
 <p class="note">Everything runs on your device, and the learning is real: nothing here is a recording.</p>
@@ -68,19 +115,29 @@ const html = `
 
 interface Champion { weights: Float32Array<ArrayBuffer>; won: number; minute: number }
 
+/** An agent that learns with one of the rewards, and its exams. */
+interface Pupil {
+  name: RewardName;
+  training: Training;
+  /** Balls won in each exam. The first exam is before any practice. */
+  history: number[];
+  champion: Champion | null;
+  /** The exam that runs now. */
+  paper: { exam: Exam; weights: Float32Array<ArrayBuffer> } | null;
+  /** The frame where its skip ends, or 0. */
+  skipTo: number;
+}
+
 export class DeepPong extends HTMLElement {
   private root = this.attachShadow({ mode: 'open' });
   private mode: 'learn' | 'play' = 'learn';
 
-  training!: Training;
-  /** Balls won in each exam. The first exam is before any practice. */
-  private history: number[] = [];
-  private champion: Champion | null = null;
-  /** The exam that runs now. */
-  private paper: { exam: Exam; weights: Float32Array<ArrayBuffer> } | null = null;
-  /** The frame where a skip ends, or 0. */
-  private skipTo = 0;
-  /** True if the skip ends as soon as the agent plays well. */
+  /** One agent for each reward that the reader tried. The ones that are off wait, and forget nothing. */
+  private pupils: Partial<Record<RewardName, Pupil>> = {};
+  private on = new Set<RewardName>(['points']);
+  /** The agent that the loop further down shows. */
+  followed: RewardName = 'points';
+  /** True if a skip ends as soon as an agent plays well. */
   private untilGood = false;
   /** What to say about the skip that just ended. */
   private news = '';
@@ -88,7 +145,7 @@ export class DeepPong extends HTMLElement {
   private match!: Game;
   private rival!: Agent;
   /** A number is the place in the list of trained agents. */
-  private chosen: 'yours' | number = 1;
+  private chosen: RewardName | number = 1;
   private pointer: number | null = null;
   private keys = new Set<string>();
 
@@ -103,10 +160,17 @@ export class DeepPong extends HTMLElement {
   private colors: Colors = {};
 
   private $ = <T extends HTMLElement>(selector: string) => this.root.querySelector<T>(selector)!;
+  /** The agents that are on, always in the same order. */
+  private get active() { return NAMES.filter((name) => this.on.has(name)).map((name) => this.pupils[name]!); }
+  private get skipping() { return this.active.some((pupil) => pupil.skipTo > 0); }
+  /** For the loop further down. */
+  get training() { return this.pupils[this.followed]!.training; }
+  get color() { return RULES[this.followed].color; }
+  get agents() { return this.active.map(({ name }) => ({ name, label: mark(name) + RULES[name].name })); }
 
   connectedCallback() {
     this.root.innerHTML = `<style>${sharedCss}${css}</style>${html}`;
-    this.reset();
+    this.reset('points');
     this.newMatch();
 
     const act: Record<string, () => void> = {
@@ -121,11 +185,15 @@ export class DeepPong extends HTMLElement {
     });
     this.root.querySelectorAll<HTMLButtonElement>('[data-rival]').forEach((button) => {
       button.onclick = () => {
-        this.chosen = button.dataset.rival === 'yours' ? 'yours' : Number(button.dataset.rival);
+        const rival = button.dataset.rival!;
+        this.chosen = rival in RULES ? rival as RewardName : Number(rival);
         this.playing = false;
         this.newMatch();
         this.show();
       };
+    });
+    this.root.querySelectorAll<HTMLButtonElement>('[data-reward]').forEach((button) => {
+      button.onclick = () => this.turn(button.dataset.reward as RewardName);
     });
     const tabs = [this.$('#t-learn'), this.$('#t-play')];
     tabs[0].onclick = () => this.open('learn');
@@ -162,9 +230,9 @@ export class DeepPong extends HTMLElement {
 
     // Off the screen or in another tab, nothing runs.
     const seen = new IntersectionObserver(([entry]) => { this.visible = entry.isIntersecting; if (this.visible) this.show(); this.wake(); });
-    seen.observe(game);
+    seen.observe(this.$('.view'));
     const size = new ResizeObserver(() => this.draw());
-    size.observe(game);
+    size.observe(this.$('.view'));
     const recolor = () => { this.colors = readColors(this, this.root); this.draw(); };
     const hidden = () => this.wake();
     document.addEventListener('visibilitychange', hidden);
@@ -183,7 +251,7 @@ export class DeepPong extends HTMLElement {
   // What the buttons do
 
   private toggle() {
-    if (this.skipTo) { this.stop(); return; }
+    if (this.skipping) { this.stop(); return; }
     this.news = '';
     if (!this.playing) document.dispatchEvent(new Event('pong-start'));
     if (this.mode === 'play' && this.over) this.newMatch();
@@ -196,38 +264,67 @@ export class DeepPong extends HTMLElement {
 
   /** Practice without pictures: the drawing takes more time than the learning. */
   private skip(minutes: number, untilGood = false) {
-    if (this.skipTo) return;
+    if (this.skipping) return;
     document.dispatchEvent(new Event('pong-start'));
-    const part = SKIP * FRAMES_PER_MINUTE;
-    this.skipTo = (Math.floor(this.training.frames / part) + minutes / SKIP) * part;
     this.untilGood = untilGood;
+    // Who already plays well waits for the others. If all of them do, all of them go on.
+    const last = (pupil: Pupil) => pupil.history[pupil.history.length - 1];
+    const slow = this.active.filter((pupil) => last(pupil) < GOOD);
+    const part = SKIP * FRAMES_PER_MINUTE;
+    const parts = (pupil: Pupil) => Math.floor(pupil.training.frames / part);
+    const most = Math.max(...this.active.map(parts));
+    for (const pupil of untilGood && slow.length ? slow : this.active) {
+      // The short skip ends at the same minute for everybody, so the ones behind catch up.
+      pupil.skipTo = ((untilGood ? parts(pupil) : most) + minutes / SKIP) * part;
+    }
     this.news = '';
     this.playing = false;
     this.show();
     this.wake();
   }
 
-  /** Stops the game or the skip. What the agent learned stays. */
+  /** Stops the game or the skip. What the agents learned stays. */
   stop() {
-    this.skipTo = 0;
+    for (const name of NAMES) if (this.pupils[name]) this.pupils[name].skipTo = 0;
     this.playing = false;
     this.show();
   }
 
+  /** Turns an agent on or off. At least one is always on. */
+  private turn(name: RewardName) {
+    if (this.on.has(name) && this.on.size === 1) return;
+    if (this.skipping) this.stop();
+    this.news = '';
+    if (!this.on.delete(name)) {
+      this.on.add(name);
+      if (!this.pupils[name]) this.reset(name);
+    }
+    this.follow(this.on.has(name) ? name : this.active[this.active.length - 1].name);
+  }
+
+  /** Picks the agent that the loop shows. */
+  follow(name: RewardName) {
+    this.followed = name;
+    document.dispatchEvent(new Event('pong-agents'));
+    this.show();
+  }
+
   private again() {
-    if (this.mode === 'learn') this.reset();
-    else this.newMatch();
     this.playing = false;
+    if (this.mode === 'learn') {
+      this.active.forEach(({ name }) => this.reset(name));
+      this.news = '';
+      document.dispatchEvent(new Event('pong-agents'));
+    } else this.newMatch();
     this.show();
   }
 
   private open(mode: 'learn' | 'play') {
     if (mode === this.mode) return;
+    this.stop();
     this.mode = mode;
-    this.playing = false;
-    this.skipTo = 0;
     if (mode === 'play') {
-      if (!this.champion && this.chosen === 'yours') this.chosen = 1;
+      if (typeof this.chosen !== 'number' && !this.pupils[this.chosen]?.champion) this.chosen = 1;
       this.newMatch();
     }
     this.show();
@@ -235,67 +332,84 @@ export class DeepPong extends HTMLElement {
 
   // Learning
 
-  private reset() {
+  private reset(name: RewardName) {
     // `seed` on the element gives the same practice every time. It is for tests.
     const seed = this.getAttribute('seed');
-    this.training = new Training(seed === null ? Math.floor(Math.random() * 1e9) : Number(seed));
-    this.history = [];
-    this.champion = null;
-    this.skipTo = 0;
-    this.news = '';
-    this.examine();
-    this.grade(Infinity);
+    const pupil: Pupil = {
+      name, history: [], champion: null, paper: null, skipTo: 0,
+      training: new Training(seed === null ? Math.floor(Math.random() * 1e9) : Number(seed), name),
+    };
+    this.pupils[name] = pupil;
+    this.examine(pupil);
+    this.grade(pupil, Infinity);
   }
 
-  /** New balls for every exam. It uses a copy, because the agent can go on learning meanwhile. */
-  private examine() {
-    const weights = this.training.learner.network.weights.slice() as Float32Array<ArrayBuffer>;
-    this.paper = { exam: new Exam(new Network(weights), EXAM_BALLS, 1000 + this.history.length), weights };
+  /** New balls for every exam, and the same ones for each agent. It uses a copy, because the agent can go on learning meanwhile. */
+  private examine(pupil: Pupil) {
+    const weights = pupil.training.learner.network.weights.slice() as Float32Array<ArrayBuffer>;
+    pupil.paper = { exam: new Exam(new Network(weights), EXAM_BALLS, 1000 + pupil.history.length), weights };
   }
 
-  private grade(frames: number) {
-    if (!this.paper || !this.paper.exam.play(frames)) return;
-    const { weights, exam } = this.paper;
+  private grade(pupil: Pupil, frames: number) {
+    if (!pupil.paper || !pupil.paper.exam.play(frames)) return;
+    const { weights, exam } = pupil.paper;
     const { won } = exam.result;
-    const minute = this.history.length * SKIP;
-    this.paper = null;
-    this.history.push(won);
-    if (minute && (!this.champion || won > this.champion.won)) this.champion = { weights, won, minute };
+    const minute = pupil.history.length * SKIP;
+    pupil.paper = null;
+    pupil.history.push(won);
+    if (minute && (!pupil.champion || won > pupil.champion.won)) pupil.champion = { weights, won, minute };
   }
 
   /** One frame of practice. */
-  practice() {
-    this.training.step();
-    this.grade(20);
-    if (this.training.frames % (SKIP * FRAMES_PER_MINUTE) === 0) this.examine();
+  practice(pupil = this.pupils[this.followed]!) {
+    const { training } = pupil;
+    training.step();
+    this.grade(pupil, 20);
+    if (training.frames % (SKIP * FRAMES_PER_MINUTE) === 0) this.examine(pupil);
   }
 
-  /** A piece of a skip. */
+  /** A piece of a skip. The agent with the least practice always goes next, so they advance together. */
   private hurry(milliseconds: number) {
     const until = performance.now() + milliseconds;
-    while (this.skipTo && performance.now() < until) {
-      const exams = this.history.length;
-      if (this.paper) this.grade(500);
-      else for (let i = 0; i < 30 && !this.paper; i++) this.practice();
-      if (this.history.length === exams) continue;
-
-      const minute = (this.history.length - 1) * SKIP;
-      const won = this.history[this.history.length - 1];
-      if (this.untilGood && won >= GOOD) {
-        this.skipTo = 0;
-        this.news = `Done. After ${minute} minutes of practice, it won ${won} of ${EXAM_BALLS} new balls. Tap Start to watch it, or play against it.`;
-      } else if (this.training.frames >= this.skipTo) {
-        this.skipTo = 0;
-        if (this.untilGood) this.news = `This one is slow to learn: ${minute} minutes, and its best is ${this.champion!.won} of ${EXAM_BALLS} balls. Tap the button again, or forget everything and try a new one.`;
-      }
+    while (performance.now() < until) {
+      let next: Pupil | null = null;
+      for (const pupil of this.active) if (pupil.skipTo && (!next || pupil.training.frames < next.training.frames)) next = pupil;
+      if (!next) return;
+      const exams = next.history.length;
+      if (next.paper) this.grade(next, 500);
+      else for (let i = 0; i < 30 && !next.paper; i++) this.practice(next);
+      if (next.history.length === exams) continue;
+      const good = this.untilGood && next.history[exams] >= GOOD;
+      if (good || next.training.frames >= next.skipTo) next.skipTo = 0;
+      if (this.untilGood && !this.skipping) this.news = this.results();
     }
+  }
+
+  /** What to say at the end of a skip until they play well. */
+  private results(): string {
+    const { active } = this;
+    const latest = active.map((pupil) => ({
+      pupil, name: RULES[pupil.name].name, minute: (pupil.history.length - 1) * SKIP, won: pupil.history[pupil.history.length - 1],
+    }));
+    if (active.length === 1) {
+      const [{ pupil, minute, won }] = latest;
+      return won >= GOOD
+        ? `Done. After ${minute} minutes of practice, it won ${won} of ${EXAM_BALLS} new balls. Tap Start to watch it, or play against it.`
+        : `This one is slow to learn: ${minute} minutes, and its best is ${pupil.champion!.won} of ${EXAM_BALLS} balls. Tap the button again, forget everything and try a new one, or pick another reward.`;
+    }
+    const good = latest.filter(({ won }) => won >= GOOD).sort((a, b) => a.minute - b.minute);
+    const slow = latest.filter(({ won }) => won < GOOD);
+    return [
+      good.length ? `They play well: ${good.map(({ name, minute }) => `${name} after ${minute} minutes`).join(', ')}.` : 'None of them plays well yet.',
+      ...slow.map(({ name, minute, pupil }) => `${name} didn’t get there in ${minute} minutes. Its best is ${pupil.champion!.won} of ${EXAM_BALLS} balls.`),
+    ].join(' ');
   }
 
   // Playing
 
   private newMatch() {
     this.match = new Game(random(Math.floor(Math.random() * 1e9)));
-    this.rival = new Agent(new Network(this.chosen === 'yours' ? this.champion!.weights : trained[this.chosen].weights));
+    this.rival = new Agent(new Network(typeof this.chosen === 'number' ? trained[this.chosen].weights : this.pupils[this.chosen]!.champion!.weights));
     this.pointer = null;
     this.keys.clear();
   }
@@ -314,14 +428,14 @@ export class DeepPong extends HTMLElement {
   // The clock
 
   // A skip is short and somebody asked for it, so it also runs off the screen.
-  private busy() { return !document.hidden && (this.skipTo > 0 || (this.playing && this.visible)); }
+  private busy() { return !document.hidden && (this.skipping || (this.playing && this.visible)); }
 
   private wake() {
     cancelAnimationFrame(this.request);
     clearTimeout(this.timer);
     if (!this.busy()) return;
     this.last = performance.now();
-    if (this.skipTo) this.timer = window.setTimeout(this.rush);
+    if (this.skipping) this.timer = window.setTimeout(this.rush);
     else this.request = requestAnimationFrame(this.tick);
   }
 
@@ -330,11 +444,11 @@ export class DeepPong extends HTMLElement {
   private rush = () => {
     this.hurry(30);
     const now = performance.now();
-    if (!this.skipTo || now - this.last > 250) {
+    if (!this.skipping || now - this.last > 250) {
       this.last = now;
       this.show();
     }
-    if (this.skipTo && this.busy()) this.timer = window.setTimeout(this.rush);
+    if (this.skipping && this.busy()) this.timer = window.setTimeout(this.rush);
   };
 
   private tick = (time: number) => {
@@ -344,7 +458,7 @@ export class DeepPong extends HTMLElement {
     while (this.owed >= FRAME && this.playing) {
       this.owed -= FRAME;
       if (this.mode === 'play') this.stepMatch();
-      else for (let i = 0; i < (this.fast ? 4 : 1); i++) this.practice();
+      else for (let i = 0; i < (this.fast ? 4 : 1); i++) for (const pupil of this.active) this.practice(pupil);
     }
     this.show();
     if (this.busy()) this.request = requestAnimationFrame(this.tick);
@@ -364,7 +478,9 @@ export class DeepPong extends HTMLElement {
     this.$('.game').tabIndex = learn ? -1 : 0;
     this.$('.game').classList.toggle('playing', !learn && this.playing);
 
-    const skipping = this.skipTo > 0;
+    const { skipping, active } = this;
+    this.$('.courts').hidden = !learn;
+    this.$('.game').hidden = learn;
     text(button('start'), skipping ? 'Stop' : this.playing ? 'Pause' : !learn && this.over ? 'Play again' : 'Start');
     button('good').hidden = !learn;
     button('good').disabled = skipping;
@@ -374,18 +490,44 @@ export class DeepPong extends HTMLElement {
     button('speed').setAttribute('aria-pressed', String(this.fast));
     text(button('speed'), this.fast ? 'Normal speed' : '4x speed');
     text(button('again'), learn ? 'Forget everything' : 'New game');
-    button('again').disabled = learn ? !this.training.frames : !this.match.frames && !this.match.score.left && !this.match.score.right;
+    button('again').disabled = learn ? !active.some(({ training }) => training.frames) : !this.match.frames && !this.match.score.left && !this.match.score.right;
 
     text(this.$('.status'), this.status());
-    this.$('.chart').hidden = !learn || this.history.length < 2;
+    this.$('.chart').hidden = !learn || !active.some(({ history }) => history.length > 1);
     this.$('.rivals').hidden = learn;
+    this.$('.rewards').hidden = !learn;
+    this.$('.rules').hidden = !learn;
+    this.root.querySelectorAll<HTMLButtonElement>('[data-reward]').forEach((choice) => {
+      choice.setAttribute('aria-pressed', String(this.on.has(choice.dataset.reward as RewardName)));
+    });
+    const list = (element: HTMLElement, lines: string[]) => {
+      const words = lines.map((line) => `<li>${line}</li>`).join('');
+      if (element.dataset.words !== words) { element.innerHTML = words; element.dataset.words = words; }
+    };
+    list(this.$('.rules'), active.map(({ name }) => `${active.length > 1 ? mark(name) : ''}<b>${RULES[name].name}:</b> ${RULES[name].words}`));
+    this.$('.courts').classList.toggle('many', active.length > 1);
+    for (const name of NAMES) {
+      const court = this.$(`[data-court=${name}]`);
+      court.hidden = !this.on.has(name);
+      if (!court.hidden) text(court.querySelector('span')!, this.caption(this.pupils[name]!));
+    }
+    list(this.$('.chart ul'), active.length < 2 ? [] : active.map(({ name, champion }) => `${mark(name)}<b>${RULES[name].name}:</b> ${champion
+      ? `best ${champion.won}, after ${champion.minute} minutes.`
+      : 'no exam yet.'}`));
     if (!learn) {
       this.root.querySelectorAll<HTMLButtonElement>('[data-rival]').forEach((rival) => {
         rival.setAttribute('aria-pressed', String(rival.dataset.rival === String(this.chosen)));
       });
-      const yours = this.$<HTMLButtonElement>('[data-rival=yours]');
-      text(yours, this.champion ? `Yours, ${this.champion.minute} minutes` : 'Yours, not trained yet');
-      yours.disabled = !this.champion;
+      let trainedHere = false;
+      for (const name of NAMES) {
+        const yours = this.$<HTMLButtonElement>(`[data-rival=${name}]`);
+        const champion = this.pupils[name]?.champion;
+        yours.hidden = !champion;
+        if (!champion) continue;
+        trainedHere = true;
+        text(yours, `Yours, ${RULES[name].name.toLowerCase()}, ${champion.minute} minutes`);
+      }
+      this.$('[data-rival=none]').hidden = trainedHere;
     }
     this.draw();
   }
@@ -398,105 +540,166 @@ export class DeepPong extends HTMLElement {
       if (this.playing || left || right) return `You ${left}, agent ${right}. The first with ${GOAL} wins.`;
       return `You are on the left. Move your finger or the mouse over the game, or use the arrow keys. The first with ${GOAL} wins.`;
     }
-    const { frames, last, learner } = this.training;
+    const { active, skipping } = this;
+    if (this.news) return this.news;
+    if (active.length > 1) {
+      const minutes = active.map(({ training }) => Math.floor(training.frames / FRAMES_PER_MINUTE));
+      const [least, most] = [Math.min(...minutes), Math.max(...minutes)];
+      if (skipping) {
+        const good = active.filter(({ history }) => history[history.length - 1] >= GOOD).length;
+        return this.untilGood
+          ? `Learning without pictures. Each agent stops when it wins ${GOOD} of ${EXAM_BALLS} balls in an exam. ${good} of ${active.length} got there.`
+          : `Learning without pictures, up to minute ${Math.max(...active.map(({ skipTo }) => skipTo)) / FRAMES_PER_MINUTE}.`;
+      }
+      if (!most) return 'The agents are on the right, and they know nothing about Pong. Tap Start.';
+      return `${least === most ? `Minute ${most} of practice for all of them.` : `They have ${least} to ${most} minutes of practice.`} Each one plays against its own computer.`;
+    }
+    const [{ training: { frames, last, learner }, history, skipTo }] = active;
     if (!frames) return 'The agent is on the right, and it knows nothing about Pong. Tap Start.';
     const minute = Math.floor(frames / FRAMES_PER_MINUTE);
-    if (this.skipTo) {
-      const latest = this.history[this.history.length - 1];
+    if (skipping) {
       return this.untilGood
-        ? `Learning without pictures: minute ${minute}. It won ${latest} of ${EXAM_BALLS} balls in its last exam, and it stops at ${GOOD}.`
-        : `Learning without pictures: minute ${minute} of ${this.skipTo / FRAMES_PER_MINUTE}.`;
+        ? `Learning without pictures: minute ${minute}. It won ${history[history.length - 1]} of ${EXAM_BALLS} balls in its last exam, and it stops at ${GOOD}.`
+        : `Learning without pictures: minute ${minute} of ${skipTo / FRAMES_PER_MINUTE}.`;
     }
-    if (this.news) return this.news;
     const back = last.filter(Boolean).length;
     return `Minute ${minute} of practice. It sent back ${back} of the last ${last.length} balls. ${Math.round(learner.curiosity * 100)}% of its moves are random tries.`;
   }
 
+  /** The line under a small court. */
+  private caption({ training, history }: Pupil): string {
+    if (!training.frames) return 'Not trained yet';
+    const won = history[history.length - 1];
+    const minute = Math.floor(training.frames / FRAMES_PER_MINUTE);
+    if (history.length < 2) return `Minute ${minute}`;
+    return `Minute ${minute}. ${won >= GOOD ? 'Plays well' : 'Last exam'}: ${won} of ${EXAM_BALLS}`;
+  }
+
   private draw() {
-    const { canvas, context: c } = this.canvas('.game', WIDTH, HEIGHT);
-    const learn = this.mode === 'learn';
-    if (learn) this.drawChart();
-    c.textAlign = 'center';
-
-    if (this.skipTo) {
-      // No flashing pictures while it learns fast. The counter is enough.
-      const part = SKIP * FRAMES_PER_MINUTE;
-      const done = this.untilGood
-        ? this.history[this.history.length - 1] / GOOD
-        : 1 - (this.skipTo - this.training.frames) / part;
-      c.fillStyle = this.colors['--ink-1'];
-      c.font = '600 28px "Work Sans", sans-serif';
-      c.fillText(`Minute ${Math.floor(this.training.frames / FRAMES_PER_MINUTE)}`, WIDTH / 2, HEIGHT / 2 - 8);
-      c.fillStyle = this.colors['--rule'];
-      c.fillRect(WIDTH / 2 - 90, HEIGHT / 2 + 14, 180, 6);
-      c.fillStyle = this.colors['--bird'];
-      c.fillRect(WIDTH / 2 - 90, HEIGHT / 2 + 14, 180 * Math.max(0, Math.min(1, done)), 6);
-      canvas.setAttribute('aria-label', 'The agent is learning without pictures.');
-      return;
+    if (this.mode === 'play') { this.drawGame(this.canvas('.game', WIDTH, HEIGHT), this.match, null); return; }
+    this.drawChart();
+    for (const pupil of this.active) {
+      const court = this.canvas(`[data-court=${pupil.name}] canvas`, WIDTH, HEIGHT);
+      if (this.skipping) this.drawCounter(court, pupil);
+      else this.drawGame(court, pupil.training.game, pupil);
     }
+  }
 
-    const game = learn ? this.training.game : this.match;
+  /** No flashing pictures while they learn fast. The counter is enough. */
+  private drawCounter({ canvas, context: c }: { canvas: HTMLCanvasElement; context: CanvasRenderingContext2D }, pupil: Pupil) {
+    const { training, history, skipTo } = pupil;
+    const latest = history[history.length - 1];
+    const part = SKIP * FRAMES_PER_MINUTE;
+    const done = !skipTo ? 1 : this.untilGood ? latest / GOOD : 1 - (skipTo - training.frames) / part;
+    const big = this.on.size > 1 ? 1.7 : 1;
+    c.textAlign = 'center';
+    c.fillStyle = this.colors['--ink-1'];
+    c.font = `600 ${28 * big}px "Work Sans", sans-serif`;
+    c.fillText(!skipTo && this.untilGood && latest >= GOOD ? 'Plays well' : `Minute ${Math.floor(training.frames / FRAMES_PER_MINUTE)}`, WIDTH / 2, HEIGHT / 2 - 8);
+    c.fillStyle = this.colors['--rule'];
+    c.fillRect(WIDTH / 2 - 90 * big, HEIGHT / 2 + 14 * big, 180 * big, 6 * big);
+    c.fillStyle = RULES[pupil.name].color;
+    c.fillRect(WIDTH / 2 - 90 * big, HEIGHT / 2 + 14 * big, 180 * big * Math.max(0, Math.min(1, done)), 6 * big);
+    canvas.setAttribute('aria-label', `The agent with the reward ${RULES[pupil.name].name} is learning without pictures.`);
+  }
+
+  /** The reader's match, or the practice of an agent. */
+  private drawGame({ canvas, context: c }: { canvas: HTMLCanvasElement; context: CanvasRenderingContext2D }, game: Game, pupil: Pupil | null) {
+    const small = pupil !== null && this.on.size > 1;
+    // In a small court, the ball and the paddles are a bit bigger than they are, so that you can see them.
+    const extra = small ? 1.6 : 1;
+    c.textAlign = 'center';
     c.fillStyle = this.colors['--rule'];
     for (let y = 6; y < HEIGHT; y += 20) c.fillRect(WIDTH / 2 - 1, y, 2, 10);
     c.fillStyle = this.colors['--ink-3'];
-    c.font = '500 17px "Work Sans", sans-serif';
-    c.fillText(learn ? 'Computer' : 'You', WIDTH / 4, 26);
-    c.fillText('Agent', (WIDTH * 3) / 4, 26);
-    c.font = '600 34px "Work Sans", sans-serif';
-    c.fillText(String(game.score.left), WIDTH / 4, 62);
-    c.fillText(String(game.score.right), (WIDTH * 3) / 4, 62);
+    if (!small) {
+      c.font = '500 17px "Work Sans", sans-serif';
+      c.fillText(pupil ? 'Computer' : 'You', WIDTH / 4, 26);
+      c.fillText('Agent', (WIDTH * 3) / 4, 26);
+    }
+    c.font = `600 ${small ? 44 : 34}px "Work Sans", sans-serif`;
+    c.fillText(String(game.score.left), WIDTH / 4, small ? 52 : 62);
+    c.fillText(String(game.score.right), (WIDTH * 3) / 4, small ? 52 : 62);
 
-    c.fillStyle = this.colors[learn ? '--pipe' : '--ink-1'];
-    c.fillRect(FRONT - PADDLE_W, game.left - PADDLE_H / 2, PADDLE_W, PADDLE_H);
-    c.fillStyle = this.colors['--bird'];
-    c.fillRect(WIDTH - FRONT, game.right - PADDLE_H / 2, PADDLE_W, PADDLE_H);
+    c.fillStyle = this.colors[pupil ? '--ink-3' : '--ink-1'];
+    c.fillRect(FRONT - PADDLE_W * extra, game.left - PADDLE_H / 2, PADDLE_W * extra, PADDLE_H);
+    c.fillStyle = pupil ? RULES[pupil.name].color : this.colors['--bird'];
+    c.fillRect(WIDTH - FRONT, game.right - PADDLE_H / 2, PADDLE_W * extra, PADDLE_H);
     c.fillStyle = this.colors['--ink-1'];
     c.beginPath();
-    c.arc(game.ball.x, game.ball.y, BALL_R, 0, Math.PI * 2);
+    c.arc(game.ball.x, game.ball.y, BALL_R * extra, 0, Math.PI * 2);
     c.fill();
-    canvas.setAttribute('aria-label', learn
-      ? 'A game of Pong. The computer has the paddle on the left, and the agent that is learning has the one on the right.'
+    canvas.setAttribute('aria-label', pupil
+      ? `A game of Pong. The computer has the paddle on the left, and the agent that learns with the reward ${RULES[pupil.name].name} has the one on the right.`
       : 'A game of Pong. You have the paddle on the left, and the agent has the one on the right.');
   }
 
   private drawChart() {
-    if (this.history.length < 2) return;
-    const latest = this.history[this.history.length - 1];
-    const minute = (this.history.length - 1) * SKIP;
-    const best = this.champion!;
-    this.$('.chart p').textContent = `Exam after ${minute} minutes: it won ${latest} of ${EXAM_BALLS} new balls against the computer. Its best is ${best.won}, after ${best.minute} minutes.`;
+    const { active } = this;
+    const longest = Math.max(...active.map(({ history }) => history.length - 1));
+    if (longest < 1) return;
+    const [{ history, champion }] = active;
+    this.$('.chart p').textContent = active.length > 1
+      ? `Balls won in each exam, of ${EXAM_BALLS} new ones against the computer. There is an exam every ${SKIP} minutes of practice.`
+      : `Exam after ${longest * SKIP} minutes: it won ${history[longest]} of ${EXAM_BALLS} new balls against the computer. Its best is ${champion!.won}, after ${champion!.minute} minutes.`;
     const width = this.$('.chart canvas').clientWidth || WIDTH;
-    const height = 96;
+    const height = 128;
     const { canvas, context: c } = this.canvas('.chart canvas', width, height);
     const left = 30;
-    const y = (value: number) => 8 + (1 - value / EXAM_BALLS) * (height - 16);
+    const bottom = height - 26;
+    const parts = Math.max(12, longest);
+    const x = (exam: number) => left + 5 + (exam / parts) * (width - left - 14);
+    const y = (value: number) => 8 + (1 - value / EXAM_BALLS) * (bottom - 8);
     c.font = '12px "Work Sans", sans-serif';
-    c.textAlign = 'right';
     c.textBaseline = 'middle';
+    c.textAlign = 'right';
     for (const value of [0, EXAM_BALLS / 2, EXAM_BALLS]) {
       c.fillStyle = this.colors['--ink-3'];
       c.fillText(String(value), left - 6, y(value));
       c.fillStyle = this.colors['--rule'];
       c.fillRect(left, y(value), width - left, 1);
     }
-    const step = (width - left - 6) / Math.max(12, this.history.length - 1);
-    c.strokeStyle = this.colors['--bird'];
-    c.lineWidth = 2;
-    c.lineJoin = 'round';
-    c.beginPath();
-    this.history.forEach((value, i) => c.lineTo(left + i * step, y(value)));
-    c.stroke();
-    c.fillStyle = this.colors['--bird'];
-    c.beginPath();
-    c.arc(left + (this.history.length - 1) * step, y(latest), 3.5, 0, Math.PI * 2);
-    c.fill();
-    canvas.setAttribute('aria-label', `Line chart. Balls won in each exam, one every ${SKIP} minutes of practice: ${this.history.join(', ')}.`);
+    c.fillStyle = this.colors['--ink-3'];
+    c.fillText(`${parts * SKIP} minutes`, width - 1, height - 7);
+    c.textAlign = 'left';
+    c.fillText('0', x(0) - 3, height - 7);
+    for (const pupil of active) {
+      c.strokeStyle = RULES[pupil.name].color;
+      c.lineWidth = 2;
+      c.lineJoin = 'round';
+      c.beginPath();
+      pupil.history.forEach((value, i) => c.lineTo(x(i), y(value)));
+      c.stroke();
+    }
+    // The shapes go on top of all the lines, with a small gap around them.
+    for (const pupil of active) {
+      const { color, shape } = RULES[pupil.name];
+      pupil.history.forEach((value, i) => {
+        const latest = i === pupil.history.length - 1;
+        if (active.length === 1 && !latest) return;
+        const size = latest ? 4.5 : 3;
+        c.fillStyle = this.colors['--sky'];
+        draw(c, shape, x(i), y(value), size + 1.5);
+        c.fillStyle = color;
+        draw(c, shape, x(i), y(value), size);
+      });
+    }
+    canvas.setAttribute('aria-label', `Line chart. Balls won in each exam, one every ${SKIP} minutes of practice. ${active.map((pupil) => `${RULES[pupil.name].name}: ${pupil.history.join(', ')}.`).join(' ')}`);
   }
 
   private canvas(selector: string, width: number, height: number) {
     const canvas = this.$<HTMLCanvasElement>(selector);
     return { canvas, context: prepare(canvas, width, height) };
   }
+}
+
+function draw(c: CanvasRenderingContext2D, shape: Shape, x: number, y: number, size: number) {
+  c.beginPath();
+  if (shape === 'circle') c.arc(x, y, size, 0, Math.PI * 2);
+  else if (shape === 'square') c.rect(x - size * 0.9, y - size * 0.9, size * 1.8, size * 1.8);
+  else if (shape === 'triangle') { c.moveTo(x, y - size * 1.1); c.lineTo(x + size * 1.1, y + size * 0.9); c.lineTo(x - size * 1.1, y + size * 0.9); }
+  else { c.moveTo(x, y - size * 1.25); c.lineTo(x + size * 1.25, y); c.lineTo(x, y + size * 1.25); c.lineTo(x - size * 1.25, y); }
+  c.fill();
 }
 
 if (!customElements.get('deep-pong')) customElements.define('deep-pong', DeepPong);

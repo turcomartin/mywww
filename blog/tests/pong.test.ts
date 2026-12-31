@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { EXPLORE_END, EXPLORE_STEPS, HOLD, Network, WARM_UP } from '../src/pong/dqn.ts';
+import type { RewardName } from '../src/pong/training.ts';
 import { Computer, Game, HEIGHT, PADDLE_H, PADDLE_SPEED, random } from '../src/pong/game.ts';
 import { trained } from '../src/pong/trained.ts';
-import { Agent, Exam, FRAMES_PER_MINUTE, Training, exam } from '../src/pong/training.ts';
+import { Agent, Exam, FRAMES_PER_MINUTE, REWARDS, Training, exam } from '../src/pong/training.ts';
 
 test('the same seed gives the same practice, and another seed gives another one', () => {
   const run = (seed: number) => {
@@ -82,4 +83,34 @@ test('the loop in the post is true: when the weights change, when an episode end
   assert.ok(ends > 10);
   assert.ok(Math.abs(learner.curiosity - (1 - (1 - EXPLORE_END) * (3000 / EXPLORE_STEPS))) < 1e-3);
   assert.equal((EXPLORE_STEPS * HOLD) / FRAMES_PER_MINUTE, 20);
+});
+
+test('each reward counts what the page says that it counts', () => {
+  for (const name of Object.keys(REWARDS) as RewardName[]) {
+    const training = new Training(8, name);
+    const { learner } = training;
+    const ends = { won: 0, lost: 0 };
+    while (learner.steps < 4000) {
+      const { steps } = learner;
+      training.step();
+      if (learner.steps === steps) continue;
+      const { reward, hit, end } = training.outcome;
+      const rule = REWARDS[name];
+      const points = (hit ? rule.hit : 0) + (end === 'won' ? rule.win : end === 'lost' ? rule.miss : 0);
+      if (end === 'won' || end === 'lost') ends[end]++;
+      // What is left comes from the closeness: from nothing to all of it, and nothing after the end.
+      const close = reward - points;
+      assert.ok(close >= -1e-9 && close <= (end ? 0 : rule.close) + 1e-9, `${name}: ${close}`);
+    }
+    assert.ok(ends.lost > 0, name);
+  }
+});
+
+test('an agent learns with each of the rewards', () => {
+  for (const name of Object.keys(REWARDS) as RewardName[]) {
+    const training = new Training(11, name);
+    while (training.frames < 25 * FRAMES_PER_MINUTE) training.step();
+    const { won } = exam(training.learner.network, 200, 77);
+    assert.ok(won >= 40, `${name} won ${won}`);
+  }
 });

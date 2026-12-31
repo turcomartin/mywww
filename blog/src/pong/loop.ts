@@ -26,6 +26,10 @@ const css = `
 .words { margin: 0; padding: 0 1rem; min-height: 6.2em; color: var(--ink-1); font-variant-numeric: tabular-nums; }
 .words b { font-weight: 600; }
 .controls .main { min-width: 6.5rem; }
+.agents { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 0; padding: .8rem 1rem 0; border: 0; }
+.agents legend { float: left; padding: 0; margin-right: .2rem; font-size: .92rem; }
+.agents button[aria-pressed=true] { border-color: var(--bird); box-shadow: inset 0 0 0 1px var(--bird); }
+.mark { width: .72em; height: .72em; margin-right: .4em; }
 .fall { padding: .8rem 1rem 1rem; border-top: 1px solid var(--rule); }
 .fall p { margin: 0 0 .5rem; font-size: .92rem; font-variant-numeric: tabular-nums; }
 .fall canvas { height: 130px; }
@@ -34,6 +38,7 @@ const css = `
 
 const html = `
 <div class="box" style="container-type: inline-size">
+  <fieldset class="agents" hidden></fieldset>
   <canvas class="stage" role="img"></canvas>
   <p class="words"></p>
   <div class="controls">
@@ -112,9 +117,13 @@ export class PongLoop extends HTMLElement {
     // One agent can't practice in two places, so the game above stops this one.
     const other = () => { if (this.playing) this.pause(); };
     document.addEventListener('pong-start', other);
+    // The reader turned an agent on or off, or picked another one for this loop.
+    const agents = () => { this.pause(); this.showAgents(); };
+    document.addEventListener('pong-agents', agents);
     this.observers = [seen, size, onTheme(recolor), { disconnect() {
       document.removeEventListener('visibilitychange', hidden);
       document.removeEventListener('pong-start', other);
+      document.removeEventListener('pong-agents', agents);
     } }];
     recolor();
     this.show();
@@ -257,6 +266,21 @@ export class PongLoop extends HTMLElement {
     this.draw();
   }
 
+  /** With more than one agent, the reader picks the one to look at. */
+  private showAgents() {
+    const { pong } = this;
+    const box = this.$('.agents');
+    const agents = pong?.agents ?? [];
+    box.hidden = agents.length < 2;
+    box.innerHTML = `<legend>Agent:</legend>${agents.map(({ name, label }) => `<button data-agent="${name}" aria-pressed="${name === pong!.followed}">${label}</button>`).join('')}`;
+    box.querySelectorAll<HTMLButtonElement>('button').forEach((button, i) => {
+      button.onclick = () => {
+        pong!.follow(agents[i].name);
+        this.$(`[data-agent=${agents[i].name}]`).focus();
+      };
+    });
+  }
+
   private get fast() { return this.playing && (this.quick || this.rushing) && !this.turn?.outcome.end; }
 
   private words(): string {
@@ -271,12 +295,23 @@ export class PongLoop extends HTMLElement {
         : `<b>Action: ${MOVES[turn.move]}.</b> It exploits: this is the best move that it knows.`;
       case 'watch': return `<b>Environment.</b> The paddle and the ball move for ${HOLD} frames.`;
       case 'signal':
-        if (!end) return `<b>Reward: ${signed(reward)}.</b> ${reward ? 'It sent the ball back.' : 'Nothing special happened.'} The next state goes to the agent too.`;
-        return `<b>Episode ${turn.episode} ends: ${{ won: 'the agent wins the point', lost: 'the agent misses the ball', time: 'one minute without a point' }[end]}.</b> Reward: ${signed(reward)}. There is no next state, so no future reward counts.`;
+        if (!end) return `<b>Reward: ${signed(reward)}.</b> ${this.reason(turn.outcome)} The next state goes to the agent too.`;
+        return `<b>Episode ${turn.episode} ends: ${{ won: 'the agent wins the point', lost: 'the agent misses the ball', time: 'one minute without a point' }[end]}.</b> Reward: ${signed(reward)}. ${this.reason(turn.outcome)} There is no next state, so no future reward counts.`;
       case 'learn': return turn.learned
         ? `<b>Feedback.</b> The weights change now, after this one move. It learns from ${BATCH} random memories.`
         : `<b>Feedback.</b> The move goes to the memory. It starts to learn at ${WARM_UP.toLocaleString('en')} moves, and it has ${turn.memories.toLocaleString('en')}. Skip some minutes in the game above.`;
     }
+  }
+
+  /** Why the agent got this reward. It depends on the reward that the reader picked. */
+  private reason({ hit, end }: Outcome): string {
+    const { rule } = this.pong!.training;
+    if (end === 'won' && !rule.win) return 'This reward doesn’t count the points that it wins.';
+    if (end === 'lost' && !rule.miss) return 'This reward doesn’t count goals.';
+    if (end) return '';
+    if (hit && rule.hit) return 'It sent the ball back.';
+    if (rule.close) return 'The closer its paddle is to the ball, the more it gets.';
+    return hit ? 'It sent the ball back, but this reward counts only goals.' : 'Nothing special happened.';
   }
 
   private draw() {
@@ -484,9 +519,9 @@ export class PongLoop extends HTMLElement {
     c.rect(0, 0, w, HEIGHT * scale);
     c.clip();
     c.scale(scale, scale);
-    c.fillStyle = this.colors['--pipe'];
+    c.fillStyle = this.colors['--ink-3'];
     c.fillRect(FRONT - PADDLE_W, picture.left - PADDLE_H / 2, PADDLE_W + 4, PADDLE_H);
-    c.fillStyle = this.colors['--bird'];
+    c.fillStyle = this.pong?.color ?? this.colors['--bird'];
     c.fillRect(WIDTH - FRONT - 4, picture.right - PADDLE_H / 2, PADDLE_W + 4, PADDLE_H);
     c.fillStyle = this.colors['--ink-1'];
     c.beginPath();
@@ -531,7 +566,7 @@ export class PongLoop extends HTMLElement {
   }
 }
 
-const signed = (reward: number) => (reward > 0 ? '+' : reward < 0 ? '−' : '') + String(Math.abs(Math.round(reward * 10) / 10));
+const signed = (reward: number) => (reward >= 0.005 ? '+' : reward <= -0.005 ? '−' : '') + String(Math.abs(Math.round(reward * 100) / 100));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
 /** A point on a curve with two handles. */
