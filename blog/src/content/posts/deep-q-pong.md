@@ -10,6 +10,8 @@ While I was taking classes at ITBA, I noticed that nobody around me was doing an
 
 So I took matters into my own hands and started a project, around 2019: an agent that learns to play [Pong](https://en.wikipedia.org/wiki/Pong).
 
+<p><a class="button" href="#do-you-want-to-train-one">Want to see it in action? Scroll down and train your own agent <span aria-hidden="true">↓</span></a></p>
+
 ## What did I have to start with?
 
 A crappy laptop and a lot of tutorials.
