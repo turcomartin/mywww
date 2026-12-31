@@ -77,6 +77,31 @@ Only a post with the first tag loads the code. The code is in `src/flappy`, and 
 
 To add a bot to the race, follow the comment in `src/flappy/bots/index.ts`.
 
+## Put the Pong in a post
+
+Write this in the Markdown, on its own lines:
+
+```html
+<deep-pong>
+<p>This game needs JavaScript.</p>
+</deep-pong>
+```
+
+The agent learns in the reader's browser with a Deep Q-Network, with no library. The code is in `src/pong`, and the page, the script and the tests all use the same `game.ts`, `dqn.ts` and `training.ts`.
+
+To show the learning loop of that agent, one move at a time, add this below it:
+
+```html
+<pong-loop>
+<p>This animation needs JavaScript.</p>
+</pong-loop>
+```
+
+It has no agent of its own, so it needs a `<deep-pong>` on the same page. Its layout is based on [a diagram by Megajuice](https://commons.wikimedia.org/wiki/File:Reinforcement_learning_diagram.svg) (CC0).
+
+- `npm run pong:test` checks the game and the learning.
+- `npm run pong:train -- --out blog/src/pong/trained.ts` trains again the agents that readers can play against at once. Do this after any change to the game or to the learning.
+
 ## Put small pictures side by side
 
 Copy the `<div class="shots">` block from `src/content/posts/cli-vs-mcp.md`, with its empty lines, and repeat the `<figure>` for each picture. A `<figcaption>` after the picture is optional. On a phone the pictures go one under the other.
