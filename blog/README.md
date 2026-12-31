@@ -99,6 +99,8 @@ To show the learning loop of that agent, one move at a time, add this below it:
 
 It has no agent of its own, so it needs a `<deep-pong>` on the same page. Its layout is based on [a diagram by Megajuice](https://commons.wikimedia.org/wiki/File:Reinforcement_learning_diagram.svg) (CC0).
 
+The reader can train up to four agents at the same time, each with its own reward. They are in `REWARDS`, in `training.ts`, and their names are in `RULES`, in `element.ts`.
+
 - `npm run pong:test` checks the game and the learning.
 - `npm run pong:train -- --out blog/src/pong/trained.ts` trains again the agents that readers can play against at once. Do this after any change to the game or to the learning.
 

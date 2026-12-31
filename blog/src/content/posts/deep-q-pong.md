@@ -70,12 +70,22 @@ Now open **Play against it**. The agent with 10 minutes of practice misses half 
 
 More practice is not always better. In a test, 12 of these agents practiced for one hour each. Then the best one won 98 of 100 balls against the computer, and the worst one won 34. Pretty good, sometimes.
 
+## What happens if you change the reward?
+
+You can train up to four agents at the same time. Each one plays in its own court, and each one gets a different reward. The one above gets points. The other three are the ones that I played with: closeness to the ball, fewest goals, and both together.
+
+Turn on all four, tap **Skip until it plays well**, and see who gets there first.
+
+In a test, 12 agents practiced with each reward. With closeness and goals together, half of them played well after about 20 minutes. With only the goals, it took almost twice as long. And with only the closeness, one of them never got there, not even in 100 minutes.
+
+The corner is still there too. After 5 minutes, a typical agent that only counts goals spends two thirds of its time stuck at the top or at the bottom. If it also counts the closeness, it is only a third.
+
 ## What is inside the new agent?
 
 A small [DQN](https://en.wikipedia.org/wiki/Q-learning). The one I built at university was pretty much like this, but these numbers are from the new version.
 
 - **State:** six numbers, and never the picture. They are the position and the velocity of the ball, in x and y, and the positions of the two paddles.
-- **Reward:** +1 when it wins a point, −1 when it misses the ball, and +0.2 each time it sends the ball back.
+- **Reward:** +1 when it wins a point, −1 when it misses the ball, and +0.2 each time it sends the ball back. This is the one called **Points**.
 - **Network:** two hidden layers of 32 neurons with ReLU, 1,379 weights in total. It gives one Q-value for each move: up, stay or down.
 - **Training:** a replay memory of 40,000 moves, a target network, Huber loss and Adam, with γ = 0.98. Random moves go from 100% down to 5%.
 
