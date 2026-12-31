@@ -1,0 +1,11 @@
+---
+// The scripts behind <deep-pong> and <pong-loop>. Only a post that has the first tag in its text gets them.
+---
+<style is:inline>
+  deep-pong:not(:defined) { display: block; min-height: 36rem; }
+  pong-loop:not(:defined) { display: block; min-height: 46rem; }
+</style>
+<script>
+  import './element.ts';
+  import './loop.ts';
+</script>

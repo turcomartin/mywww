@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import FlappyBirds from '../flappy/FlappyBirds.astro';
+import DeepPong from '../pong/DeepPong.astro';
 import TableCard from '../table-card/TableCard.astro';
 import Subscribe from '../components/Subscribe.astro';
 import { getPosts, formatDate } from '../posts';
@@ -32,4 +33,5 @@ const { Content } = await render(post);
     <Subscribe />
   </article>
   {post.body?.includes('<flappy-birds') && <FlappyBirds />}
+  {post.body?.includes('<deep-pong') && <DeepPong />}
 </Base>
