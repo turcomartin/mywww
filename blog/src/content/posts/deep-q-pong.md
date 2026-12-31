@@ -18,6 +18,8 @@ At that time I was deep into [Daniel Shiffman’s tutorials](https://thecodingtr
 
 I managed to build a simplified version of the game, where the agent could learn.
 
+I went against the CNN approach. The agent got the positions, not the pixels. A bit of a cheat, but still a realistic measure of the environment.
+
 ## How does an agent learn to play?
 
 Nobody explains the game to the agent. It moves, it gets a reward or it doesn’t, and it tries again. Many times. That is [reinforcement learning](https://en.wikipedia.org/wiki/Reinforcement_learning).
@@ -27,6 +29,10 @@ Nobody explains the game to the agent. It moves, it gets a reward or it doesn’
 Against the computer, and also against a human.
 
 The agent became pretty good sometimes.
+
+At first it got stuck in a corner and wouldn’t move. It was a genius in some runs and useless in others. I bet that rings a bell if you are an avid AI user.
+
+So I played around with the reward: how close it was to the ball, how few goals it let in, and both together.
 
 ## Who believed in it?
 
