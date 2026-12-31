@@ -87,6 +87,7 @@ nav .nav-contact { color: var(--orange); }
 .prose > * { margin-block: 0 1.4rem; }
 .prose h2, .prose h3 { color: var(--ink); line-height: 1.2; letter-spacing: -.03em; font-weight: 580; }
 .prose h2 { margin-top: 3rem; scroll-margin-top: 1.5rem; font-size: 1.75rem; }
+.prose h2:focus { outline: 0; }
 .prose h3 { margin-top: 2.2rem; font-size: 1.3rem; }
 .prose strong { color: var(--ink); }
 .prose a { color: var(--blue-text); }
